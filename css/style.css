@@ -1,0 +1,363 @@
+/* =========================================================
+   Identidade "Editor rock"
+   Variáveis: mude a cor/fonte aqui e ela muda no site todo.
+   ========================================================= */
+:root {
+  --cor-fundo: #151515;
+  --cor-superficie: #1E1E1E;
+  --cor-texto: #F4F1EA;
+  --cor-texto-2: #A39E93;
+  --cor-destaque: #F5B700;
+  --cor-borda: #3A3A3A;
+
+  --fonte-titulo: "Oswald", "Arial Narrow", sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --largura-max: 68rem;
+  --raio: 2px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Rolagem suave só para quem não pediu "reduzir movimento" no sistema */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 65ch; /* linhas longas demais cansam a leitura */
+}
+
+a {
+  color: var(--cor-destaque);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--cor-texto);
+}
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Largura máxima centralizada + respiro nas laterais */
+.container {
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ---------- Pular para o conteúdo ---------- */
+.pular-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--cor-destaque);
+  color: var(--cor-fundo);
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+}
+
+.pular-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Aviso "em construção" (remover quando o site estiver pronto) ---------- */
+.aviso-construcao {
+  margin: 0;
+  max-width: none;
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--cor-destaque);
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--cor-destaque);
+  text-align: center;
+}
+
+/* ---------- Detalhes reaproveitados ---------- */
+.comentario {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  color: var(--cor-destaque);
+  margin-bottom: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  color: var(--cor-texto-2);
+  white-space: nowrap;
+}
+
+/* ---------- Topo ---------- */
+.topo {
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+}
+
+.topo h1 {
+  font-size: clamp(2.75rem, 11vw, 5.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  font-family: var(--fonte-mono);
+  color: var(--cor-texto-2);
+  margin-bottom: 2rem;
+}
+
+.menu,
+.links-externos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.9rem;
+}
+
+.menu {
+  margin-bottom: 0.75rem;
+}
+
+.menu a {
+  color: var(--cor-texto);
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+.menu a::before {
+  content: "./";
+  color: var(--cor-texto-2);
+}
+
+.menu a:hover {
+  color: var(--cor-destaque);
+}
+
+/* ---------- Seções ---------- */
+main section {
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+main h2 {
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filtros button {
+  min-height: 2.75rem; /* ~44px: área de toque confortável no celular */
+  padding: 0.5rem 1rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  text-transform: lowercase;
+  color: var(--cor-texto-2);
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+}
+
+.filtros button:hover {
+  color: var(--cor-texto);
+  border-color: var(--cor-texto-2);
+}
+
+.filtros button[aria-pressed="true"] {
+  color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+}
+
+.contagem {
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--cor-texto-2);
+}
+
+/* ---------- Grade e cards ---------- */
+/* Sem media query: o navegador cabe quantas colunas de 20rem couberem */
+.grade-projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.card .comentario,
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+}
+
+.card-imagem {
+  border: 1px solid var(--cor-borda);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card-descricao {
+  color: var(--cor-texto-2);
+}
+
+.card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* Barra de progresso fina */
+.barra {
+  height: 4px;
+  background: var(--cor-borda);
+}
+
+.barra-preenchida {
+  height: 100%;
+  background: var(--cor-destaque);
+}
+
+.status-texto {
+  margin-top: 0.5rem !important;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--cor-destaque);
+}
+
+/* "Ver detalhes" usa <details>: abre/fecha sem JavaScript */
+.card details summary {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  color: var(--cor-texto-2);
+  cursor: pointer;
+}
+
+.card details summary:hover {
+  color: var(--cor-texto);
+}
+
+.card dl {
+  margin: 1rem 0 0;
+}
+
+.card dt {
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  color: var(--cor-destaque);
+  text-transform: lowercase;
+}
+
+.card dd {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.card-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto !important; /* empurra os links para o fim do card */
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+}
+
+.aviso {
+  font-family: var(--fonte-mono);
+  color: var(--cor-texto-2);
+}
+
+/* ---------- Estudos e contato ---------- */
+.lista-estudos li,
+.lista-contato li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.rotulo {
+  min-width: 5rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--cor-texto-2);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding-block: 2rem;
+  border-top: 1px solid var(--cor-borda);
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  color: var(--cor-texto-2);
+}

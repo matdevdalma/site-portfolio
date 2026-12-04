@@ -1,0 +1,32 @@
+[
+  {
+    "titulo": "Painel de sazonalidade do sangue",
+    "descricao": "Painel interativo que mostra em quais meses os estoques de sangue ficam críticos e quais tipos faltam mais. Projeto de extensão da GRAN Faculdade com um hemocentro parceiro (ODS 3).",
+    "problema": "A doação costuma acontecer só em emergências, mas os estoques caem em períodos previsíveis: verão, carnaval, inverno e fim de ano.",
+    "solucao": "Um painel mês a mês com o nível típico do estoque e o motivo, níveis por tipo sanguíneo, comparativo sazonal e orientações para doar, incentivando a doação preventiva.",
+    "stack": ["HTML", "CSS", "JavaScript", "i18n (PT/ES/EN)", "Acessibilidade"],
+    "categoria": "dados",
+    "status": {
+      "texto": "aguardando dados do hemocentro",
+      "progresso": 70
+    },
+    "aprendizados": "Separar os dados da interface (dados.js) para receber as informações validadas sem mexer no código; traduzir a página para três idiomas; acessibilidade com teclado, leitor de tela e modo claro/escuro.",
+    "github": "https://github.com/matdevdalma/painel-sangue",
+    "demo": "https://matdevdalma.github.io/painel-sangue/"
+  },
+  {
+    "titulo": "Chef Dalma · sushi para eventos",
+    "descricao": "Site de vendas do meu serviço de sushi para jantares em casa, festas e casamentos, com pacotes, cardápio, perguntas frequentes e contato pelo WhatsApp.",
+    "problema": "Os orçamentos de eventos privados aconteciam conversa por conversa, repetindo sempre as mesmas respostas: preço por número de pessoas, antecedência e área de atendimento.",
+    "solucao": "Um site que mostra os pacotes por pessoas ou por quantidade de peças, o cardápio e as dúvidas comuns, e leva o cliente direto ao WhatsApp. Preços e cardápio ficam em um único arquivo de dados.",
+    "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
+    "categoria": "web",
+    "status": {
+      "texto": "aguardando preços e fotos reais",
+      "progresso": 60
+    },
+    "aprendizados": "Transformar um negócio real em produto web; centralizar os dados do negócio para atualizar preços sem tocar no HTML; tema claro/escuro salvo no navegador.",
+    "github": "https://github.com/matdevdalma/sushi-com-dalma",
+    "demo": "https://matdevdalma.github.io/sushi-com-dalma/"
+  }
+]

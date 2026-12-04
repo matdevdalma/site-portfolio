@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Matheus Dalmacio, estudante de ADS com foco em JavaScript e IA.">
+  <title>Matheus Dalmacio · Portfólio</title>
+
+  <!-- Fontes: Oswald (títulos) e JetBrains Mono (detalhes/código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: o script só roda depois que o HTML inteiro foi lido -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Link escondido que aparece ao apertar Tab: deixa quem usa teclado pular o menu -->
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="aviso-construcao">
+    <span aria-hidden="true">⚠</span> site em construção · conteúdo sendo atualizado
+  </p>
+
+  <header class="topo container">
+    <p class="comentario" aria-hidden="true">// hello_world</p>
+    <h1>Matheus Dalmacio</h1>
+    <p class="subtitulo">Estudante de ADS | JavaScript e IA</p>
+
+    <nav aria-label="Navegação principal">
+      <ul class="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#estudos">Estudos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <ul class="links-externos">
+      <li><a href="https://github.com/matdevdalma">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/matheusdalmacio">LinkedIn</a></li>
+    </ul>
+  </header>
+
+  <main id="conteudo" class="container">
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <p class="comentario" aria-hidden="true">// 01_sobre</p>
+      <h2 id="titulo-sobre">Sobre mim</h2>
+      <p>
+        Sou estudante de Análise e Desenvolvimento de Sistemas na GRAN Faculdade
+        (2025–2028), em Niterói/RJ. Antes da programação, fiz o técnico em Estruturas
+        Navais e trabalhei como assistente administrativo em comércio exterior e em um
+        delivery de sushi, organizando pedidos, planilhas e rotinas que precisavam funcionar
+        todo dia.
+      </p>
+      <p>
+        Hoje estudo JavaScript, Python com Pandas e noções de back-end em C#, sempre
+        aprendendo com projetos reais. Neste site, cada projeto mostra o problema,
+        a solução e o que aprendi no caminho.
+      </p>
+    </section>
+
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <p class="comentario" aria-hidden="true">// 02_projetos</p>
+      <h2 id="titulo-projetos">Projetos</h2>
+      <!-- O main.js cria os botões de filtro e os cards a partir de data/projetos.json -->
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar projetos por categoria"></div>
+      <!-- aria-live: o leitor de tela anuncia quando esse texto muda (ex.: ao filtrar) -->
+      <p id="contagem" class="contagem" aria-live="polite"></p>
+      <div id="lista-projetos" class="grade-projetos"></div>
+    </section>
+
+    <section id="estudos" aria-labelledby="titulo-estudos">
+      <p class="comentario" aria-hidden="true">// 03_estudos</p>
+      <h2 id="titulo-estudos">Estudos</h2>
+      <ul class="lista-estudos">
+        <li><span class="tag">cursando</span> Tecnólogo em ADS · GRAN Faculdade (2025–2028)</li>
+        <li><span class="tag">em andamento</span> JavaScript: lógica, DOM, eventos e fetch</li>
+        <li><span class="tag">em andamento</span> Python com Pandas para manipulação de dados</li>
+        <li><span class="tag">em andamento</span> C#: noções de back-end</li>
+        <li><span class="tag">em andamento</span> Git e GitHub: versionamento e organização de repositórios</li>
+        <li><span class="tag">concluído</span> Técnico em Estruturas Navais · ETE Henrique Lage – FAETEC (2014–2017)</li>
+      </ul>
+    </section>
+
+    <section id="contato" aria-labelledby="titulo-contato">
+      <p class="comentario" aria-hidden="true">// 04_contato</p>
+      <h2 id="titulo-contato">Contato</h2>
+      <p>Procurando estágio em desenvolvimento e dados. Também aberto a projetos de extensão e trocas sobre JavaScript e IA.</p>
+      <ul class="lista-contato">
+        <li><span class="rotulo">e-mail</span> <a href="mailto:matdevdalma@gmail.com">matdevdalma@gmail.com</a></li>
+        <li><span class="rotulo">github</span> <a href="https://github.com/matdevdalma">github.com/matdevdalma</a></li>
+        <li><span class="rotulo">linkedin</span> <a href="https://www.linkedin.com/in/matheusdalmacio">linkedin.com/in/matheusdalmacio</a></li>
+        <li><span class="rotulo">local</span> Niterói / RJ</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape container">
+    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+  </footer>
+</body>
+</html>
