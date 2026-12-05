@@ -18,23 +18,28 @@ const ORIGENS_PERMITIDAS = [
   'http://localhost:8000', // python -m http.server
 ];
 
+// Modelo do Claude. Para gastar muito menos, troque por 'claude-haiku-5-5'.
+const MODELO = 'claude-opus-5-5';
+
 // Limites para proteger o crédito da API
 const MAX_CARACTERES = 500;        // tamanho máximo de uma pergunta
 const MAX_MENSAGENS = 10;          // histórico enviado ao Claude
-const LIMITE_POR_HORA = 20;        // perguntas por visitante (por IP) por hora
+const LIMITE_PERGUNTAS = 5;        // perguntas por visitante (por IP)...
+const JANELA_MS = 24 * 60 * 60 * 1000; // ...a cada 24 horas
 
 // Contador simples em memória. Atenção: a Vercel pode rodar várias cópias da função
-// e zerar a memória entre chamadas, então isto é só uma primeira barreira.
-// A proteção de verdade é o limite de gasto mensal configurado no Console da Anthropic.
+// e zerar a memória entre chamadas, então isto é só uma barreira a mais
+// (o navegador também conta as 5 perguntas). A proteção de verdade é o crédito
+// pré-pago sem recarga automática + o limite de gasto no Console da Anthropic.
 const pedidosPorIp = new Map();
 
 function passouDoLimite(ip) {
   const agora = Date.now();
-  const umaHora = 60 * 60 * 1000;
-  const recentes = (pedidosPorIp.get(ip) || []).filter((t) => agora - t < umaHora);
+  const recentes = (pedidosPorIp.get(ip) || []).filter((t) => agora - t < JANELA_MS);
+  if (recentes.length >= LIMITE_PERGUNTAS) return true;
   recentes.push(agora);
   pedidosPorIp.set(ip, recentes);
-  return recentes.length > LIMITE_POR_HORA;
+  return false;
 }
 
 // Os projetos vêm do mesmo JSON que o site usa
@@ -93,7 +98,7 @@ export default async function handler(req, res) {
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'desconhecido';
   if (passouDoLimite(ip)) {
-    return res.status(429).json({ erro: 'Muitas perguntas em pouco tempo. Tente de novo daqui a pouco.' });
+    return res.status(429).json({ erro: `Você chegou ao limite de ${LIMITE_PERGUNTAS} perguntas por dia. Para continuar a conversa, fale com o Matheus pelo e-mail matdevdalma@gmail.com.`, limite: true });
   }
 
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -107,7 +112,7 @@ export default async function handler(req, res) {
 
   try {
     const resposta = await obterCliente().beta.messages.create({
-      model: 'claude-opus-5-5',
+      model: MODELO,
       max_tokens: 1024,                  // respostas curtas: também limita o custo
       output_config: { effort: 'low' },  // perguntas simples não precisam de raciocínio longo
       // Se o modelo recusar por política de segurança, a API tenta de novo em outro modelo

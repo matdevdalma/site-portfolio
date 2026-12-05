@@ -23,18 +23,18 @@ Os cards são gerados a partir de `data/projetos.json`. Inclua um novo objeto ne
 ## Laboratório de erros (`erros.html` + `js/erros.js`)
 Sete testes reais: arquivo inexistente (fetch 404), JSON inválido, timeout com `AbortController`, novas tentativas com espera crescente (backoff), validação de formulário acessível, rede de segurança global (`error` e `unhandledrejection`) e detecção de queda de conexão. Cada teste mostra o trecho de código que trata o erro.
 
-## Assistente de IA (`js/assistente.js` + `api/`)
-O navegador nunca fala direto com o Claude: a chave da API fica numa função serverless (`api/assistente.js`), com limite de tamanho, limite de perguntas por hora e lista de sites permitidos (CORS). O que o assistente sabe está em `api/_conhecimento.js` e `data/projetos.json`.
+## Assistente de IA: a Sinapse (`js/assistente.js` + `api/`)
+A mascote **Sinapse** (um neurônio holográfico desenhado em SVG) abre uma conversa com o Claude. O navegador nunca fala direto com o Claude: a chave da API fica numa função serverless (`api/assistente.js`), com limite de tamanho por pergunta, lista de sites permitidos (CORS) e **limite de 5 perguntas por visitante a cada 24 horas**, contado no navegador e no servidor. O que ela sabe está em `api/_conhecimento.js` e `data/projetos.json`.
 
-**Está desligado** até o passo a passo abaixo: com `ENDPOINT_ASSISTENTE` vazio em `js/assistente.js`, o botão nem aparece.
+**Está desligada** enquanto `ENDPOINT_ASSISTENTE` estiver vazio em `js/assistente.js`. Para ver a mascote sem IA, acrescente `?demo-assistente` ao link de qualquer página (respostas fixas).
 
 Para ligar:
-1. Crie uma chave em https://console.anthropic.com (Settings → API Keys) e, em **Limits**, defina um **limite de gasto mensal** baixo. Essa é a proteção principal do seu crédito.
-2. Em https://vercel.com, entre com o GitHub e importe este repositório (Add New → Project). Não precisa mudar nenhuma configuração de build.
-3. Em Settings → Environment Variables, crie `ANTHROPIC_API_KEY` com a chave. Faça um novo deploy (Deployments → Redeploy).
-4. Copie o endereço do projeto (ex.: `https://site-portfolio-xxxx.vercel.app`) e cole em `ENDPOINT_ASSISTENTE`, terminando em `/api/assistente`. Commit e push.
+1. Em https://console.anthropic.com: crie a conta, compre o crédito mínimo **com a recarga automática desligada**, defina um limite de gasto mensal e crie uma chave de API.
+2. Em https://vercel.com: entre com o GitHub e importe este repositório (Add New → Project). Não precisa mudar a configuração de build.
+3. Na Vercel, em Settings → Environment Variables, crie `ANTHROPIC_API_KEY` com a chave e faça um novo deploy.
+4. Cole o endereço da Vercel terminando em `/api/assistente` em `ENDPOINT_ASSISTENTE`. Commit e push.
 
-Modelo: `claude-opus-5-5` com esforço baixo e respostas curtas. Para gastar bem menos, troque por `claude-haiku-5-5` em `api/assistente.js`.
+Modelo: `claude-opus-5-5` com esforço baixo e respostas curtas. Para gastar bem menos, troque a constante `MODELO` em `api/assistente.js` por `claude-haiku-5-5`.
 
 ## Currículo em PDF
 `assets/curriculo-matheus-dalmacio.pdf` é gerado a partir de `cv/curriculo.html` (abra no navegador → Ctrl+P → Salvar como PDF). **Sem telefone de propósito.**
