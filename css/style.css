@@ -1221,3 +1221,20 @@ main h2 {
   flex: 1;
   min-width: 0;
 }
+
+/* ---------- Ajustes depois de ver o site publicado ---------- */
+/* Celular: a foto não precisa ocupar a tela inteira */
+.foto-perfil {
+  max-width: 18rem;
+}
+
+/* 404: espaço entre o número grande e o título */
+.erro-404 .codigo {
+  margin-bottom: 1.25rem;
+}
+
+/* Laboratório: quadro de resultado vazio mostra que está esperando o teste */
+.lab-saida:empty::before {
+  content: "// aguardando teste";
+  color: rgba(138, 163, 179, 0.6);
+}
