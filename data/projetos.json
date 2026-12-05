@@ -1,5 +1,34 @@
 [
   {
+    "titulo": "SecureLab · laboratório de segurança web",
+    "descricao": "Site em que cada funcionalidade existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida. Você executa o ataque, vê funcionar, troca para o modo seguro e vê ser bloqueado.",
+    "problema": "Falhas como SQL injection, senhas mal guardadas e controle de acesso quebrado continuam entre as mais comuns, e só ler sobre elas não mostra como acontecem nem como se corrige.",
+    "solucao": "Três módulos (login, cofre de senhas e painel admin), cada um com a versão vulnerável e a corrigida lado a lado, e um botão que executa o ataque pelo navegador. Cada ataque também é um teste automatizado: precisa funcionar na versão vulnerável e falhar na segura.",
+    "stack": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "React",
+      "Vitest",
+      "OWASP Top 10"
+    ],
+    "categoria": "back-end",
+    "status": {
+      "texto": "3 de 5 módulos prontos",
+      "progresso": 60
+    },
+    "aprendizados": "Hash de senha com argon2id e salt; queries parametrizadas; JWT com refresh token rotativo em cookie httpOnly; rate limit e bloqueio de conta; criptografia AES-256-GCM; RBAC e log de auditoria; 60 testes que provam cada ataque e cada correção.",
+    "ia": {
+      "fez": "Escreveu o código da API, do site e dos 60 testes, propôs os ataques de cada módulo e me deu uma aula sobre cada conceito, que virou um material de estudo com flashcards.",
+      "eu": "Pedi um projeto focado em back-end e segurança, escolhi juntar as ideias num site só no formato vulnerável × corrigido, defini a stack (TypeScript e React) e o escopo em fases, testei os ataques no navegador e estudo cada parte para saber explicar.",
+      "corrigi": "Os testes acharam um bug no próprio laboratório: o log não registrava quando uma conta comum se promovia a admin, porque o papel era conferido depois da mudança. Uma mensagem de erro da API saía em inglês e foi traduzida."
+    },
+    "imagem": "assets/securelab.jpg",
+    "imagemAlt": "Tela inicial do SecureLab: título 'Ataque. Veja quebrar. Veja a correção.', seletor Vulnerável/Seguro e os módulos Cadastro e login, Cofre de senhas e Painel admin com seus ataques.",
+    "github": "https://github.com/matdevdalma/securelab"
+  },
+  {
     "titulo": "Painel de sazonalidade do sangue",
     "descricao": "Painel interativo que mostra em quais meses os estoques de sangue ficam críticos e quais tipos faltam mais. Projeto de extensão da GRAN Faculdade com um hemocentro parceiro (ODS 3).",
     "problema": "A doação costuma acontecer só em emergências, mas os estoques caem em períodos previsíveis: verão, carnaval, inverno e fim de ano.",
