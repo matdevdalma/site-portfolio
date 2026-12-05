@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projetos de Matheus Dalmacio: painel de dados para hemocentro, site de vendas de sushi e cartão de visita digital.">
+  <meta name="theme-color" content="#05080d">
+  <!-- Prévia do link (LinkedIn, WhatsApp, etc.): título, texto e imagem do cartão -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Matheus Dalmacio · Portfólio">
+  <meta property="og:title" content="Projetos · Matheus Dalmacio">
+  <meta property="og:description" content="Projetos de Matheus Dalmacio: painel de dados para hemocentro, site de vendas de sushi e cartão de visita digital.">
+  <meta property="og:url" content="https://matdevdalma.github.io/site-portfolio/projetos.html">
+  <meta property="og:image" content="https://matdevdalma.github.io/site-portfolio/assets/og-imagem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Matheus Dalmacio, estudante de ADS, JavaScript e IA">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Projetos · Matheus Dalmacio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/hud.js" defer></script>
+  <script src="js/atualizacao.js" defer></script>
+  <script src="js/assistente.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo" aria-hidden="true"></canvas>
+  <div id="boot" class="boot" aria-hidden="true" hidden>
+    <ol id="boot-linhas"></ol>
+    <button type="button" tabindex="-1">pular ⏎</button>
+  </div>
+
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="aviso-construcao">
+    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+  </p>
+
+  <header class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <div class="marca-bloco">
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="index.html">início</a></li>
+          <li><a href="sobre.html">sobre mim</a></li>
+          <li><a href="projetos.html" aria-current="page">projetos</a></li>
+          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
+          <li><a href="erros.html">erros</a></li>
+          <li><a href="contato.html">contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <p class="comentario" aria-hidden="true">// 02_projetos</p>
+    <h1>Projetos</h1>
+    <p>
+      Cada projeto mostra o problema, a solução e o que aprendi. Clique na imagem ou no título
+      para abrir o projeto publicado, ou em "código" para ver o repositório no GitHub.
+    </p>
+
+    <!-- O main.js cria os botões de filtro e os cards a partir de data/projetos.json -->
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar projetos por categoria"></div>
+    <!-- aria-live: o leitor de tela anuncia quando esse texto muda (ex.: ao filtrar) -->
+    <p id="contagem" class="contagem" aria-live="polite"></p>
+    <div id="lista-projetos" class="grade-projetos"></div>
+  </main>
+
+  <footer class="rodape container">
+    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+  </footer>
+</body>
+</html>

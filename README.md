@@ -4,21 +4,69 @@ Estudante de ADS | JavaScript e IA
 
 🔗 **Site:** https://matdevdalma.github.io/site-portfolio/
 
-Feito com HTML, CSS e JavaScript puro, sem framework e sem build.
+Feito com HTML, CSS e JavaScript puro, sem framework e sem build. O site é estático (GitHub Pages); só o assistente de IA precisa de um servidor (função na Vercel).
+
+## Páginas
+| Página | O que tem |
+|---|---|
+| `index.html` | apresentação curta + projetos em destaque |
+| `sobre.html` | sobre mim: texto, foto e resumo |
+| `projetos.html` | todos os projetos, com filtro e o bloco "como usei IA" |
+| `trajetoria.html` | estudos e trabalhos (currículo em página) + PDF para baixar |
+| `erros.html` | laboratório de erros: o visitante provoca falhas e vê o tratamento |
+| `contato.html` | e-mail, LinkedIn e GitHub |
+| `404.html` | página de "não encontrado" (o GitHub Pages usa automaticamente) |
 
 ## Como adicionar um projeto
-Os cards são gerados a partir de `data/projetos.json`. Para adicionar um projeto, inclua um novo objeto nesse arquivo; não é preciso mexer no HTML.
+Os cards são gerados a partir de `data/projetos.json`. Inclua um novo objeto nesse arquivo; não é preciso mexer no HTML. O campo `ia` (`fez`, `eu`, `corrigi`) alimenta o bloco "como usei IA" e é opcional. O assistente de IA também lê esse arquivo.
+
+## Laboratório de erros (`erros.html` + `js/erros.js`)
+Sete testes reais: arquivo inexistente (fetch 404), JSON inválido, timeout com `AbortController`, novas tentativas com espera crescente (backoff), validação de formulário acessível, rede de segurança global (`error` e `unhandledrejection`) e detecção de queda de conexão. Cada teste mostra o trecho de código que trata o erro.
+
+## Assistente de IA (`js/assistente.js` + `api/`)
+O navegador nunca fala direto com o Claude: a chave da API fica numa função serverless (`api/assistente.js`), com limite de tamanho, limite de perguntas por hora e lista de sites permitidos (CORS). O que o assistente sabe está em `api/_conhecimento.js` e `data/projetos.json`.
+
+**Está desligado** até o passo a passo abaixo: com `ENDPOINT_ASSISTENTE` vazio em `js/assistente.js`, o botão nem aparece.
+
+Para ligar:
+1. Crie uma chave em https://console.anthropic.com (Settings → API Keys) e, em **Limits**, defina um **limite de gasto mensal** baixo. Essa é a proteção principal do seu crédito.
+2. Em https://vercel.com, entre com o GitHub e importe este repositório (Add New → Project). Não precisa mudar nenhuma configuração de build.
+3. Em Settings → Environment Variables, crie `ANTHROPIC_API_KEY` com a chave. Faça um novo deploy (Deployments → Redeploy).
+4. Copie o endereço do projeto (ex.: `https://site-portfolio-xxxx.vercel.app`) e cole em `ENDPOINT_ASSISTENTE`, terminando em `/api/assistente`. Commit e push.
+
+Modelo: `claude-opus-5-5` com esforço baixo e respostas curtas. Para gastar bem menos, troque por `claude-haiku-5-5` em `api/assistente.js`.
+
+## Currículo em PDF
+`assets/curriculo-matheus-dalmacio.pdf` é gerado a partir de `cv/curriculo.html` (abra no navegador → Ctrl+P → Salvar como PDF). **Sem telefone de propósito.**
+
+## Prévia no LinkedIn
+As tags `og:*` de cada página e `assets/og-imagem.png` (1200×630) definem o cartão que aparece ao colar o link. Depois de mudar, use o https://www.linkedin.com/post-inspector/ para o LinkedIn buscar a versão nova.
+
+## Última atualização
+`js/atualizacao.js` mostra no cabeçalho a data do último commit, lida da API pública do GitHub. Atualiza sozinha a cada push.
+
+## Acessibilidade e desempenho
+Os efeitos respeitam o "reduzir movimento" do sistema (`prefers-reduced-motion`): o fundo fica parado e a abertura e a inclinação dos cards são desligadas. A inclinação só existe em aparelhos com mouse.
+
+## Cabeçalho repetido
+Sem build, cada página tem a sua cópia do cabeçalho e do rodapé. Ao mudar o menu, mude nas 7 páginas (o link da página atual leva `aria-current="page"`).
 
 ## Rodar localmente
-O `fetch` do JSON não funciona abrindo o `index.html` com dois cliques. Use um servidor local, como a extensão Live Server do VS Code.
+O `fetch` do JSON não funciona abrindo o `index.html` com dois cliques. Use um servidor local, como a extensão Live Server do VS Code, ou `python -m http.server 8000`.
 
 ## Estrutura
 ```
-index.html          estrutura da página
-css/style.css       visual (identidade "Editor rock")
-js/main.js          lê o JSON e monta filtros e cards
+*.html              páginas (ver tabela acima)
+css/style.css       visual (identidade "HUD": painéis holográficos)
+js/main.js          lê o JSON e monta os cards (e os filtros, se a página tiver)
+js/hud.js           efeitos: abertura, brilho/inclinação dos painéis e fundo animado
+js/erros.js         testes do laboratório de erros
+js/assistente.js    janela do assistente de IA (navegador)
+js/atualizacao.js   "última atualização" no cabeçalho
+api/                função serverless do assistente (Vercel)
+cv/curriculo.html   fonte do currículo em PDF
 data/projetos.json  dados dos projetos
-assets/             imagens
+assets/             foto, capturas dos projetos, imagem de prévia e currículo
 ```
 
 ## Uso de inteligência artificial

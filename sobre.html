@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quem é Matheus Dalmacio: estudante de ADS, interessado pela mente humana, sushiman e motorista no Rio de Janeiro.">
+  <meta name="theme-color" content="#05080d">
+  <!-- Prévia do link (LinkedIn, WhatsApp, etc.): título, texto e imagem do cartão -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Matheus Dalmacio · Portfólio">
+  <meta property="og:title" content="Sobre mim · Matheus Dalmacio">
+  <meta property="og:description" content="Quem é Matheus Dalmacio: estudante de ADS, interessado pela mente humana, sushiman e motorista no Rio de Janeiro.">
+  <meta property="og:url" content="https://matdevdalma.github.io/site-portfolio/sobre.html">
+  <meta property="og:image" content="https://matdevdalma.github.io/site-portfolio/assets/og-imagem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Matheus Dalmacio, estudante de ADS, JavaScript e IA">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Sobre mim · Matheus Dalmacio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/hud.js" defer></script>
+  <script src="js/atualizacao.js" defer></script>
+  <script src="js/assistente.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo" aria-hidden="true"></canvas>
+  <div id="boot" class="boot" aria-hidden="true" hidden>
+    <ol id="boot-linhas"></ol>
+    <button type="button" tabindex="-1">pular ⏎</button>
+  </div>
+
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="aviso-construcao">
+    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+  </p>
+
+  <header class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <div class="marca-bloco">
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="index.html">início</a></li>
+          <li><a href="sobre.html" aria-current="page">sobre mim</a></li>
+          <li><a href="projetos.html">projetos</a></li>
+          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
+          <li><a href="erros.html">erros</a></li>
+          <li><a href="contato.html">contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <p class="comentario" aria-hidden="true">// 01_sobre_mim</p>
+    <h1>Sobre mim</h1>
+
+    <div class="sobre">
+      <figure class="painel foto-perfil">
+        <img src="assets/foto.jpg" alt="Matheus Dalmacio, de camisa escura, sorrindo levemente" width="480" height="640">
+        <figcaption>Matheus Dalmacio · Niterói/RJ</figcaption>
+      </figure>
+
+      <div class="painel painel-texto texto-longo">
+        <p>
+          Sempre tive curiosidade sobre como as pessoas pensam. Essa curiosidade me levou a estudar
+          filosofia, psicologia, psicanálise e neurociência. Não por obrigação, mas porque gosto de
+          entender por que sentimos, decidimos e agimos do jeito que agimos. Acho que foi por esse
+          caminho que cheguei à tecnologia: programar também é organizar um raciocínio de um jeito
+          que outra coisa consiga seguir.
+        </p>
+        <p>
+          Hoje curso Análise e Desenvolvimento de Sistemas na GRAN Faculdade e estudo desenvolvimento
+          com um objetivo claro: trabalhar na área. Enquanto isso, a minha semana tem outras duas
+          frentes. Dirijo pela cidade do Rio de Janeiro como motorista de Uber e faço sushi para
+          eventos: jantares em casa, festas e casamentos. Conciliar faculdade, volante, cozinha e
+          projetos me ensinou a usar bem o tempo e a não deixar o estudo para "quando sobrar tempo".
+        </p>
+        <p>
+          Fora do trabalho, gosto de me mexer. Academia, corrida e futebol fazem parte da rotina.
+          Também gosto de jogos, tanto de tabuleiro quanto online, de fazer trilha e de sair com os
+          amigos. A convivência com amigos e família é uma parte grande de quem eu sou: são relações
+          que me fazem bem e de onde vem boa parte da minha energia.
+        </p>
+        <p>
+          Sou uma pessoa entusiasmada com o que estou aprendendo, e é esse entusiasmo que coloco
+          nos projetos deste site. Cada um nasceu de uma necessidade real, e faço questão de
+          entender e conseguir explicar cada parte do que publico.
+        </p>
+      </div>
+    </div>
+
+    <section aria-labelledby="titulo-resumo">
+      <p class="comentario" aria-hidden="true">// em_poucas_palavras</p>
+      <h2 id="titulo-resumo">Em poucas palavras</h2>
+      <dl class="painel resumo">
+        <div><dt>onde</dt><dd>Niterói / RJ</dd></div>
+        <div><dt>estudo</dt><dd>ADS na GRAN Faculdade (2025–2028)</dd></div>
+        <div><dt>procuro</dt><dd>estágio em desenvolvimento e dados</dd></div>
+        <div><dt>trabalho</dt><dd>motorista de Uber e sushi para eventos</dd></div>
+        <div><dt>me interessa</dt><dd>a mente humana: filosofia, psicologia, psicanálise e neurociência</dd></div>
+        <div><dt>fora do código</dt><dd>academia, corrida, futebol, jogos, trilha, amigos e família</dd></div>
+      </dl>
+    </section>
+
+    <p class="botoes">
+      <a class="botao botao-cheio" href="projetos.html">ver meus projetos</a>
+      <a class="botao" href="contato.html">falar comigo</a>
+    </p>
+  </main>
+
+  <footer class="rodape container">
+    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+  </footer>
+</body>
+</html>

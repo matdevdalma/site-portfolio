@@ -1,5 +1,7 @@
 // Monta os filtros e os cards de projeto a partir de data/projetos.json.
 // Para adicionar um projeto, edite só o JSON.
+// Usado em index.html (só os cards) e projetos.html (cards + filtros):
+// se a página não tiver o elemento #filtros, os filtros são pulados.
 
 const CAMINHO_DADOS = 'data/projetos.json';
 
@@ -19,7 +21,7 @@ async function carregarProjetos() {
     // Guarda a posição original para o "// projeto_01" não mudar ao filtrar
     todosProjetos = projetos.map((projeto, i) => ({ ...projeto, numero: i + 1 }));
 
-    montarFiltros();
+    if (filtrosEl) montarFiltros();
     mostrarProjetos('todos');
   } catch (erro) {
     console.error('Erro ao carregar projetos:', erro);
@@ -65,19 +67,31 @@ function criarCard(p) {
   const numero = String(p.numero).padStart(2, '0');
   const progresso = Math.min(100, Math.max(0, Number(p.status.progresso) || 0));
 
+  // Para onde o card leva: o projeto publicado; se não houver, o repositório
+  const destino = p.demo || p.github;
+  // target="_blank" abre em outra aba (o visitante não perde o portfólio);
+  // rel="noopener" impede a página aberta de controlar esta aba
+  const abrirFora = 'target="_blank" rel="noopener"';
+
+  // A "mini tela" também é um link para o projeto. tabindex="-1" e aria-hidden:
+  // o título já leva ao mesmo lugar, então teclado e leitor de tela não passam duas vezes
   const imagem = p.imagem
-    ? `<img class="card-imagem" src="${p.imagem}" alt="${p.imagemAlt || ''}" loading="lazy">`
+    ? `<a class="card-tela" href="${destino}" ${abrirFora} tabindex="-1" aria-hidden="true">
+         <img src="${p.imagem}" alt="${p.imagemAlt || ''}" loading="lazy" width="800" height="450">
+         <span class="card-tela-rotulo">abrir projeto ↗</span>
+       </a>`
     : '';
 
   const tags = p.stack.map((tec) => `<li class="tag">${tec}</li>`).join('');
 
-  const demo = p.demo ? `<a href="${p.demo}">demo ↗</a>` : '';
+  const demo = p.demo ? `<a href="${p.demo}" ${abrirFora}>ver projeto ↗</a>` : '';
+  const completo = progresso === 100 ? ' status-ok' : '';
 
   return `
-    <article class="card">
+    <article class="painel card">
       ${imagem}
       <p class="comentario" aria-hidden="true">// projeto_${numero}</p>
-      <h3>${p.titulo}</h3>
+      <h3><a class="card-titulo" href="${destino}" ${abrirFora}>${p.titulo}</a></h3>
       <p class="card-descricao">${p.descricao}</p>
 
       <ul class="card-stack" aria-label="Tecnologias">${tags}</ul>
@@ -87,7 +101,7 @@ function criarCard(p) {
              aria-valuenow="${progresso}" aria-valuemin="0" aria-valuemax="100">
           <div class="barra-preenchida" style="width: ${progresso}%"></div>
         </div>
-        <p class="status-texto">${progresso}% · ${p.status.texto}</p>
+        <p class="status-texto${completo}">${progresso}% · ${p.status.texto}</p>
       </div>
 
       <details>
@@ -102,12 +116,34 @@ function criarCard(p) {
         </dl>
       </details>
 
+      ${criarBlocoIA(p.ia)}
+
       <p class="card-links">
-        <a href="${p.github}">github ↗</a>
         ${demo}
+        <a href="${p.github}" ${abrirFora}>código ↗</a>
       </p>
     </article>
   `;
 }
 
-carregarProjetos();
+// "Como usei IA": o que a IA fez, o que eu fiz e o que precisei corrigir.
+// Se o projeto não tiver o campo "ia" no JSON, o bloco simplesmente não aparece.
+function criarBlocoIA(ia) {
+  if (!ia) return '';
+  return `
+    <details class="card-ia">
+      <summary>como usei IA</summary>
+      <dl>
+        <dt>o que a IA fez</dt>
+        <dd>${ia.fez}</dd>
+        <dt>o que eu fiz</dt>
+        <dd>${ia.eu}</dd>
+        <dt>o que precisei corrigir</dt>
+        <dd>${ia.corrigi}</dd>
+      </dl>
+    </details>
+  `;
+}
+
+// Só carrega se a página tiver onde mostrar os projetos
+if (listaEl) carregarProjetos();

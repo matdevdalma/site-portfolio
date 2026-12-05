@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formação, estudos e experiência profissional de Matheus Dalmacio.">
+  <meta name="theme-color" content="#05080d">
+  <!-- Prévia do link (LinkedIn, WhatsApp, etc.): título, texto e imagem do cartão -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Matheus Dalmacio · Portfólio">
+  <meta property="og:title" content="Estudos e trabalhos · Matheus Dalmacio">
+  <meta property="og:description" content="Formação, estudos e experiência profissional de Matheus Dalmacio.">
+  <meta property="og:url" content="https://matdevdalma.github.io/site-portfolio/trajetoria.html">
+  <meta property="og:image" content="https://matdevdalma.github.io/site-portfolio/assets/og-imagem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Matheus Dalmacio, estudante de ADS, JavaScript e IA">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Estudos e trabalhos · Matheus Dalmacio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/hud.js" defer></script>
+  <script src="js/atualizacao.js" defer></script>
+  <script src="js/assistente.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo" aria-hidden="true"></canvas>
+  <div id="boot" class="boot" aria-hidden="true" hidden>
+    <ol id="boot-linhas"></ol>
+    <button type="button" tabindex="-1">pular ⏎</button>
+  </div>
+
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="aviso-construcao">
+    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+  </p>
+
+  <header class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <div class="marca-bloco">
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="index.html">início</a></li>
+          <li><a href="sobre.html">sobre mim</a></li>
+          <li><a href="projetos.html">projetos</a></li>
+          <li><a href="trajetoria.html" aria-current="page">estudos e trabalhos</a></li>
+          <li><a href="erros.html">erros</a></li>
+          <li><a href="contato.html">contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Currículo em formato de página. Sem telefone: contato só por e-mail e LinkedIn -->
+  <main id="conteudo" class="container pagina">
+    <p class="comentario" aria-hidden="true">// 03_estudos_e_trabalhos</p>
+    <h1>Estudos e trabalhos</h1>
+
+    <div class="painel painel-texto destaque-texto">
+      <p>
+        Hoje divido a semana entre a faculdade, o volante, os eventos de sushi e os meus projetos.
+        Não é a rotina mais fácil, mas é a que escolhi para chegar à tecnologia sem parar de trabalhar.
+        Cada período da faculdade e cada projeto publicado aqui é um passo concreto nessa direção.
+      </p>
+    </div>
+    <p class="botoes">
+      <a class="botao botao-cheio" href="assets/curriculo-matheus-dalmacio.pdf" download>baixar currículo (PDF)</a>
+    </p>
+
+    <section aria-labelledby="titulo-experiencia">
+      <p class="comentario" aria-hidden="true">// experiencia</p>
+      <h2 id="titulo-experiencia">Experiência</h2>
+      <ol class="linha-tempo">
+        <li class="painel">
+          <p class="periodo">atual</p>
+          <h3>Chef Dalma · sushiman e empreendedor</h3>
+          <p>Sushi para jantares em casa, festas e casamentos: orçamentos, planejamento dos eventos e atendimento direto ao cliente. Também fiz o site de vendas do serviço.</p>
+        </li>
+        <li class="painel">
+          <p class="periodo">atual</p>
+          <h3>Motorista de aplicativo · Uber</h3>
+          <p>Trabalho pela cidade do Rio de Janeiro, conciliado com a faculdade e os projetos. Atendimento a passageiros, pontualidade e organização da própria agenda.</p>
+        </li>
+        <li class="painel">
+          <p class="periodo">2018 – 2020</p>
+          <h3>Orikiro Sushi Delivery · assistente administrativo</h3>
+          <p>Controle operacional de pedidos, organização de rotinas administrativas, atendimento ao cliente e resolução ágil de imprevistos na operação diária.</p>
+        </li>
+        <li class="painel">
+          <p class="periodo">2016 – 2018</p>
+          <h3>Diex Comércio Exterior · assistente administrativo</h3>
+          <p>Conferência de documentos, alimentação de planilhas e sistemas internos, controle de arquivos e suporte às rotinas de comércio exterior.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="titulo-formacao">
+      <p class="comentario" aria-hidden="true">// formacao</p>
+      <h2 id="titulo-formacao">Formação</h2>
+      <ul class="painel lista-estudos">
+        <li><span class="tag">cursando</span> Tecnólogo em Análise e Desenvolvimento de Sistemas · GRAN Faculdade (2025–2028)</li>
+        <li><span class="tag tag-ok">concluído</span> Ensino Médio Técnico em Estruturas Navais · ETE Henrique Lage – FAETEC (2014–2017)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-estudos">
+      <p class="comentario" aria-hidden="true">// estudos</p>
+      <h2 id="titulo-estudos">Estudos</h2>
+      <ul class="painel lista-estudos">
+        <li><span class="tag">em andamento</span> JavaScript: lógica, DOM, eventos, fetch e async/await</li>
+        <li><span class="tag">em andamento</span> Python com Pandas para manipulação de dados</li>
+        <li><span class="tag">em andamento</span> Git e GitHub: versionamento e organização de repositórios</li>
+        <li><span class="tag">em andamento</span> Desenvolvimento assistido por IA: escrever instruções, revisar e testar o código gerado</li>
+        <li><span class="tag tag-neutra">estudado</span> Node.js: contador de palavras em linha de comando com leitura e escrita de arquivos (2025)</li>
+        <li><span class="tag tag-neutra">estudado</span> C#: noções de back-end</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-competencias">
+      <p class="comentario" aria-hidden="true">// competencias</p>
+      <h2 id="titulo-competencias">Competências</h2>
+      <dl class="painel resumo">
+        <div><dt>javascript</dt><dd>DOM e eventos, fetch e async/await, arrays e objetos (map, filter, reduce), JSON, localStorage</dd></div>
+        <div><dt>front-end</dt><dd>HTML semântico, CSS (Grid, Flexbox, variáveis, temas claro/escuro), layout responsivo, acessibilidade, páginas em vários idiomas</dd></div>
+        <div><dt>dados</dt><dd>Python com Pandas (básico), organização de dados separada da interface</dd></div>
+        <div><dt>ferramentas</dt><dd>Git, GitHub, GitHub Pages, VS Code, Claude (IA)</dd></div>
+        <div><dt>além do código</dt><dd>atendimento ao cliente, rotinas administrativas, orçamentos e organização de eventos</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape container">
+    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+  </footer>
+</body>
+</html>

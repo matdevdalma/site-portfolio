@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Currículo · Matheus Dalmacio</title>
+  <!--
+    Fonte do PDF em assets/curriculo-matheus-dalmacio.pdf.
+    Visual sóbrio e de fundo branco de propósito: currículo é impresso e lido por
+    sistemas de recrutamento (ATS), que leem melhor texto simples em uma coluna.
+    SEM TELEFONE: contato por e-mail e LinkedIn.
+    Para gerar o PDF de novo: abra no navegador > Ctrl+P > "Salvar como PDF".
+  -->
+  <style>
+    @page { size: A4; margin: 14mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 50rem;
+      padding: 1.5rem;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+      color: #1b1f24;
+    }
+    @media print { body { padding: 0; max-width: none; } }
+    h1 { font-size: 22pt; margin: 0; letter-spacing: 0.01em; }
+    .cargo { margin: 0.15rem 0 0.4rem; font-size: 11.5pt; color: #0b6e8a; font-weight: 600; }
+    .contato { margin: 0; color: #444; font-size: 9.5pt; }
+    .contato a { color: inherit; text-decoration: none; }
+    h2 {
+      margin: 1.1rem 0 0.45rem;
+      padding-bottom: 0.2rem;
+      font-size: 10.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0b6e8a;
+      border-bottom: 1.5px solid #0b6e8a;
+    }
+    h3 { margin: 0; font-size: 10.5pt; }
+    p { margin: 0 0 0.35rem; }
+    ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+    li { margin-bottom: 0.15rem; }
+    .item { margin-bottom: 0.65rem; break-inside: avoid; }
+    .linha { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+    .data { font-size: 9.5pt; color: #555; white-space: nowrap; }
+    .meta { font-size: 9.5pt; color: #555; margin: 0.05rem 0 0.2rem; }
+    .stack { font-size: 9pt; color: #0b6e8a; margin-top: 0.2rem; }
+    .competencias p { margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Matheus Dalmacio</h1>
+    <p class="cargo">Estudante de ADS | JavaScript e IA · em busca de estágio</p>
+    <p class="contato">
+      Niterói / RJ ·
+      <a href="mailto:matdevdalma@gmail.com">matdevdalma@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/matheusdalmacio">linkedin.com/in/matheusdalmacio</a> ·
+      <a href="https://github.com/matdevdalma">github.com/matdevdalma</a> ·
+      <a href="https://matdevdalma.github.io/site-portfolio/">matdevdalma.github.io/site-portfolio</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Perfil</h2>
+    <p>
+      Estudante de Análise e Desenvolvimento de Sistemas (GRAN Faculdade) que aprende construindo
+      projetos reais: um painel web para um projeto de extensão com hemocentro, o site de vendas do
+      meu serviço de sushi para eventos e um cartão de visita digital. Desenvolvo em HTML, CSS e
+      JavaScript puro, com foco em acessibilidade, tratamento de erros e separação entre dados e
+      interface. Uso IA (Claude) como assistente de desenvolvimento e mantenho comigo as decisões,
+      os testes e a validação. Concilio a faculdade com trabalho como motorista e sushiman, o que me
+      deu disciplina, organização e experiência de atendimento ao cliente.
+    </p>
+  </section>
+
+  <section>
+    <h2>Projetos</h2>
+    <div class="item">
+      <div class="linha"><h3>Painel de Sazonalidade do Sangue · projeto de extensão</h3><span class="data">2026</span></div>
+      <p class="meta">GRAN Faculdade · parceria com hemocentro · ODS 3 · github.com/matdevdalma/painel-sangue</p>
+      <ul>
+        <li>Painel interativo com o nível típico dos estoques mês a mês, níveis por tipo sanguíneo e comparativo sazonal, para incentivar a doação preventiva.</li>
+        <li>Dados separados da interface, prontos para receber as informações validadas pelo hemocentro sem alterar o código.</li>
+        <li>Três idiomas (PT/ES/EN), modo claro/escuro, navegação por teclado e suporte a leitor de tela.</li>
+      </ul>
+      <p class="stack">HTML · CSS · JavaScript puro</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Chef Dalma · site de vendas de sushi para eventos</h3><span class="data">2026</span></div>
+      <p class="meta">Projeto próprio · github.com/matdevdalma/sushi-com-dalma</p>
+      <ul>
+        <li>Pacotes por número de pessoas ou de peças, cardápio, perguntas frequentes e contato direto pelo WhatsApp.</li>
+        <li>Preços e cardápio centralizados em um único arquivo de dados: atualizar o negócio não exige mexer no HTML.</li>
+      </ul>
+      <p class="stack">HTML · CSS · JavaScript · localStorage</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Cartão de visita digital</h3><span class="data">2026</span></div>
+      <p class="meta">Projeto próprio · github.com/matdevdalma/cartao-matheus-dalmacio</p>
+      <ul>
+        <li>Página para celular com ações rápidas (ligar, WhatsApp com mensagem pronta, copiar Pix), em português e inglês.</li>
+        <li>Clipboard API com plano B para navegadores sem suporte; tema e idioma salvos no navegador.</li>
+      </ul>
+      <p class="stack">HTML · CSS · JavaScript · Clipboard API</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Portfólio pessoal</h3><span class="data">2026</span></div>
+      <p class="meta">github.com/matdevdalma/site-portfolio</p>
+      <ul>
+        <li>Projetos gerados a partir de um JSON com fetch e filtro por categoria; seção "como usei IA" em cada projeto.</li>
+        <li>Laboratório de erros interativo: falha de rede (404), JSON inválido, timeout com AbortController, novas tentativas com espera crescente, validação de formulário e captura global de erros.</li>
+      </ul>
+      <p class="stack">HTML · CSS · JavaScript (fetch, async/await) · JSON · GitHub Pages</p>
+    </div>
+  </section>
+
+  <section class="competencias">
+    <h2>Competências técnicas</h2>
+    <p><strong>JavaScript:</strong> DOM e eventos, fetch e async/await, tratamento de erros (try/catch, AbortController), arrays e objetos (map, filter, reduce), JSON, localStorage; noções de Node.js.</p>
+    <p><strong>Front-end:</strong> HTML semântico, CSS (Grid, Flexbox, variáveis, temas), layout responsivo, acessibilidade, páginas em vários idiomas.</p>
+    <p><strong>IA:</strong> desenvolvimento assistido por IA (Claude): escrever instruções, revisar e testar o código gerado.</p>
+    <p><strong>Outros:</strong> Python com Pandas (básico), noções de C#, Git e GitHub, GitHub Pages, VS Code.</p>
+  </section>
+
+  <section>
+    <h2>Experiência profissional</h2>
+    <div class="item">
+      <div class="linha"><h3>Chef Dalma · sushiman e empreendedor</h3><span class="data">atual</span></div>
+      <p>Sushi para jantares, festas e casamentos: orçamentos, planejamento de eventos e atendimento direto ao cliente.</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Motorista de aplicativo · Uber</h3><span class="data">atual</span></div>
+      <p>Atendimento a passageiros no Rio de Janeiro, com pontualidade e organização da própria agenda, conciliado com a faculdade.</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Orikiro Sushi Delivery · assistente administrativo</h3><span class="data">2018 – 2020</span></div>
+      <p>Controle operacional de pedidos, organização de rotinas administrativas, atendimento ao cliente e resolução de imprevistos na operação diária.</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Diex Comércio Exterior · assistente administrativo</h3><span class="data">2016 – 2018</span></div>
+      <p>Conferência de documentos, alimentação de planilhas e sistemas internos, controle de arquivos e suporte às rotinas de comércio exterior.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formação</h2>
+    <div class="item">
+      <div class="linha"><h3>Tecnólogo em Análise e Desenvolvimento de Sistemas · GRAN Faculdade</h3><span class="data">2025 – 2028</span></div>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>Ensino Médio Técnico em Estruturas Navais · ETE Henrique Lage – FAETEC</h3><span class="data">2014 – 2017</span></div>
+    </div>
+  </section>
+</body>
+</html>

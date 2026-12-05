@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!--
+    O GitHub Pages mostra esta página para qualquer endereço que não existe,
+    inclusive em subpastas (ex.: /site-portfolio/a/b/c). Por isso este script,
+    ANTES de tudo, define a "base" dos links: sem ele, "css/style.css" seria
+    procurado dentro da pasta errada e a página apareceria sem estilo.
+  -->
+  <script>
+    (function () {
+      var raiz = location.pathname.indexOf('/site-portfolio/') === 0 ? '/site-portfolio/' : '/';
+      var base = document.createElement('base');
+      base.href = raiz;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#05080d">
+  <title>Página não encontrada · Matheus Dalmacio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/hud.js" defer></script>
+  <script src="js/atualizacao.js" defer></script>
+  <script src="js/assistente.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo" aria-hidden="true"></canvas>
+  <div id="boot" class="boot" aria-hidden="true" hidden>
+    <ol id="boot-linhas"></ol>
+    <button type="button" tabindex="-1">pular ⏎</button>
+  </div>
+
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <div class="marca-bloco">
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="index.html">início</a></li>
+          <li><a href="sobre.html">sobre mim</a></li>
+          <li><a href="projetos.html">projetos</a></li>
+          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
+          <li><a href="erros.html">erros</a></li>
+          <li><a href="contato.html">contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container erro-404">
+    <p class="comentario" aria-hidden="true">// erro: HTTP 404</p>
+    <p class="codigo" aria-hidden="true">404</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço <span class="caminho" id="caminho">que você abriu</span> não existe por aqui. Pode ser um link antigo ou um erro de digitação.</p>
+    <p class="botoes">
+      <a class="botao botao-cheio" href="index.html">voltar ao início</a>
+      <a class="botao" href="projetos.html">ver projetos</a>
+      <a class="botao" href="erros.html">ver outros erros tratados</a>
+    </p>
+  </main>
+
+  <footer class="rodape container">
+    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+  </footer>
+
+  <script>
+    // Mostra o endereço que a pessoa tentou abrir. textContent: nunca interpreta como HTML
+    document.getElementById('caminho').textContent = '"' + decodeURIComponent(location.pathname) + '"';
+  </script>
+</body>
+</html>

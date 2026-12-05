@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratório de erros: provoque falhas de verdade e veja como o site trata cada uma.">
+  <meta name="theme-color" content="#05080d">
+  <!-- Prévia do link (LinkedIn, WhatsApp, etc.): título, texto e imagem do cartão -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Matheus Dalmacio · Portfólio">
+  <meta property="og:title" content="Laboratório de erros · Matheus Dalmacio">
+  <meta property="og:description" content="Laboratório de erros: provoque falhas de verdade e veja como o site trata cada uma.">
+  <meta property="og:url" content="https://matdevdalma.github.io/site-portfolio/erros.html">
+  <meta property="og:image" content="https://matdevdalma.github.io/site-portfolio/assets/og-imagem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Matheus Dalmacio, estudante de ADS, JavaScript e IA">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Laboratório de erros · Matheus Dalmacio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/erros.js" defer></script>
+  <script src="js/hud.js" defer></script>
+  <script src="js/atualizacao.js" defer></script>
+  <script src="js/assistente.js" defer></script>
+</head>
+<body>
+  <canvas id="fundo" aria-hidden="true"></canvas>
+  <div id="boot" class="boot" aria-hidden="true" hidden>
+    <ol id="boot-linhas"></ol>
+    <button type="button" tabindex="-1">pular ⏎</button>
+  </div>
+
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="aviso-construcao">
+    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+  </p>
+
+  <header class="barra-topo">
+    <div class="container barra-topo-conteudo">
+      <div class="marca-bloco">
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="index.html">início</a></li>
+          <li><a href="sobre.html">sobre mim</a></li>
+          <li><a href="projetos.html">projetos</a></li>
+          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
+          <li><a href="erros.html" aria-current="page">erros</a></li>
+          <li><a href="contato.html">contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina">
+    <p class="comentario" aria-hidden="true">// 05_laboratorio_de_erros</p>
+    <h1>Laboratório de erros</h1>
+    <p>
+      Todo sistema falha em algum momento: o arquivo some, a internet cai, o servidor demora,
+      alguém digita algo inesperado. O que muda é o que acontece depois. Aqui você pode
+      <strong>provocar cada erro de propósito</strong> e ver como o site reage. Tudo é JavaScript
+      puro, e o código de cada tratamento está logo abaixo do teste.
+    </p>
+
+    <!-- Placar: atualizado pelo erros.js a cada teste -->
+    <dl class="painel placar" aria-label="Placar do laboratório">
+      <div><dt>erros provocados</dt><dd id="placar-provocados">0</dd></div>
+      <div><dt>tratados</dt><dd id="placar-tratados">0</dd></div>
+      <div><dt>pegos pela rede de segurança</dt><dd id="placar-globais">0</dd></div>
+      <div><dt>conexão</dt><dd id="placar-rede">verificando…</dd></div>
+    </dl>
+
+    <div class="grade-lab">
+
+      <!-- 1. Arquivo que não existe -->
+      <article class="painel lab" id="lab-404">
+        <p class="comentario" aria-hidden="true">// teste_01</p>
+        <h2>Arquivo que não existe</h2>
+        <p>O site pede um arquivo de dados que não está no servidor. O <code>fetch</code> não avisa sozinho: ele "dá certo" mesmo com erro 404.</p>
+        <p class="lab-acoes">
+          <button type="button" class="botao" data-teste="arquivo-ok">buscar arquivo real</button>
+          <button type="button" class="botao botao-perigo" data-teste="arquivo-404">buscar arquivo inexistente</button>
+        </p>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>const resposta = await fetch(caminho);
+// fetch só falha sozinho se a rede cair.
+// 404 e 500 precisam ser checados à mão:
+if (!resposta.ok) {
+  throw new Error(`HTTP ${resposta.status}`);
+}</code></pre>
+        </details>
+      </article>
+
+      <!-- 2. JSON quebrado -->
+      <article class="painel lab" id="lab-json">
+        <p class="comentario" aria-hidden="true">// teste_02</p>
+        <h2>Dados mal formatados</h2>
+        <p>Os projetos deste site vêm de um JSON. Uma vírgula a mais quebra tudo. Edite o texto e valide:</p>
+        <label class="rotulo-campo" for="json-entrada">JSON para validar</label>
+        <textarea id="json-entrada" class="campo" rows="5" spellcheck="false">{
+  "titulo": "Meu projeto",
+  "stack": ["HTML", "CSS",],
+}</textarea>
+        <p class="lab-acoes">
+          <button type="button" class="botao" data-teste="json">validar JSON</button>
+        </p>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>try {
+  const dados = JSON.parse(texto);
+  mostrar(`válido: ${Object.keys(dados).length} campos`);
+} catch (erro) {
+  // SyntaxError: a mensagem diz onde quebrou
+  mostrar(`inválido: ${erro.message}`);
+}</code></pre>
+        </details>
+      </article>
+
+      <!-- 3. Timeout -->
+      <article class="painel lab" id="lab-timeout">
+        <p class="comentario" aria-hidden="true">// teste_03</p>
+        <h2>Servidor que demora demais</h2>
+        <p>Um pedido sem limite de tempo pode deixar a pessoa esperando para sempre. Aqui o limite é de <strong>2 segundos</strong>; depois disso, o pedido é cancelado.</p>
+        <label class="rotulo-campo" for="timeout-demora">o servidor vai demorar: <span id="timeout-valor">3</span>s</label>
+        <input id="timeout-demora" class="faixa" type="range" min="0.5" max="5" step="0.5" value="3">
+        <p class="lab-acoes">
+          <button type="button" class="botao" data-teste="timeout">fazer pedido</button>
+        </p>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>const controle = new AbortController();
+const limite = setTimeout(() =&gt; controle.abort(), 2000);
+try {
+  await pedido({ signal: controle.signal });
+} catch (erro) {
+  if (erro.name === 'AbortError') {
+    mostrar('cancelado: passou de 2s');
+  }
+} finally {
+  clearTimeout(limite); // limpa nos dois casos
+}</code></pre>
+        </details>
+      </article>
+
+      <!-- 4. Retry -->
+      <article class="painel lab" id="lab-retry">
+        <p class="comentario" aria-hidden="true">// teste_04</p>
+        <h2>Servidor instável</h2>
+        <p>Às vezes a falha é passageira. Em vez de desistir na primeira, o site tenta de novo até 4 vezes, esperando cada vez mais entre as tentativas.</p>
+        <label class="rotulo-campo" for="retry-chance">chance de falha em cada tentativa: <span id="retry-valor">60</span>%</label>
+        <input id="retry-chance" class="faixa" type="range" min="0" max="100" step="10" value="60">
+        <p class="lab-acoes">
+          <button type="button" class="botao" data-teste="retry">chamar servidor</button>
+        </p>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>for (let tentativa = 1; tentativa &lt;= 4; tentativa++) {
+  try {
+    return await chamarServidor();
+  } catch (erro) {
+    if (tentativa === 4) throw erro; // desiste
+    // espera 0,5s, 1s, 2s... (backoff exponencial)
+    await esperar(500 * 2 ** (tentativa - 1));
+  }
+}</code></pre>
+        </details>
+      </article>
+
+      <!-- 5. Formulário -->
+      <article class="painel lab" id="lab-form">
+        <p class="comentario" aria-hidden="true">// teste_05</p>
+        <h2>Formulário com dados errados</h2>
+        <p>Tente enviar vazio, com um e-mail sem "@" ou com uma mensagem curta. Nada é enviado de verdade.</p>
+        <!-- novalidate: desliga os balões do navegador para mostrar mensagens próprias -->
+        <form id="form-lab" novalidate>
+          <label class="rotulo-campo" for="form-email">e-mail</label>
+          <input id="form-email" class="campo" type="email" autocomplete="off" aria-describedby="form-email-erro">
+          <p id="form-email-erro" class="campo-erro"></p>
+
+          <label class="rotulo-campo" for="form-mensagem">mensagem (mínimo 10 caracteres)</label>
+          <textarea id="form-mensagem" class="campo" rows="3" aria-describedby="form-mensagem-erro"></textarea>
+          <p id="form-mensagem-erro" class="campo-erro"></p>
+
+          <p class="lab-acoes">
+            <button type="submit" class="botao">enviar (simulado)</button>
+          </p>
+        </form>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>// Mensagem ligada ao campo: o leitor de tela lê junto
+campo.setAttribute('aria-invalid', 'true');
+erroEl.textContent = 'Falta o "@" no e-mail.';
+// Leva o cursor ao primeiro campo com problema
+primeiroInvalido.focus();</code></pre>
+        </details>
+      </article>
+
+      <!-- 6. Erro não tratado -->
+      <article class="painel lab" id="lab-global">
+        <p class="comentario" aria-hidden="true">// teste_06</p>
+        <h2>Erro que ninguém previu</h2>
+        <p>E se um erro escapar de todos os <code>try/catch</code>? Esses botões disparam erros <strong>sem tratamento nenhum</strong>. Uma rede de segurança global os registra no console abaixo, e o site continua funcionando.</p>
+        <p class="lab-acoes">
+          <button type="button" class="botao botao-perigo" data-teste="global-erro">lançar erro solto</button>
+          <button type="button" class="botao botao-perigo" data-teste="global-promessa">promessa rejeitada</button>
+        </p>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>// Pega o que escapou de todo o resto
+window.addEventListener('error', (evento) =&gt; {
+  registrar('erro não tratado', evento.message);
+});
+window.addEventListener('unhandledrejection', (evento) =&gt; {
+  registrar('promessa sem catch', evento.reason);
+});</code></pre>
+        </details>
+      </article>
+
+      <!-- 7. Sem internet -->
+      <article class="painel lab" id="lab-rede">
+        <p class="comentario" aria-hidden="true">// teste_07</p>
+        <h2>Internet caiu</h2>
+        <p>O site percebe quando a conexão cai e volta. Para testar, desligue o Wi-Fi ou, no DevTools (F12), abra <em>Network</em> e escolha <em>Offline</em>. Veja o placar lá em cima mudar.</p>
+        <output class="lab-saida" aria-live="polite"></output>
+        <details>
+          <summary>ver como tratei</summary>
+<pre><code>window.addEventListener('offline', () =&gt; {
+  avisar('sem conexão: pedidos vão falhar');
+});
+window.addEventListener('online', () =&gt; {
+  avisar('conexão de volta');
+});</code></pre>
+        </details>
+      </article>
+    </div>
+
+    <!-- Console: registro de tudo o que aconteceu nos testes -->
+    <section aria-labelledby="titulo-console">
+      <p class="comentario" aria-hidden="true">// console_do_sistema</p>
+      <h2 id="titulo-console">Console</h2>
+      <div class="painel console">
+        <ol id="console-lista" class="console-lista" aria-live="polite" aria-label="Registro dos testes"></ol>
+        <p class="lab-acoes"><button type="button" class="botao" id="console-limpar">limpar console</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape container">
+    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+  </footer>
+</body>
+</html>

@@ -4,13 +4,26 @@
     "descricao": "Painel interativo que mostra em quais meses os estoques de sangue ficam críticos e quais tipos faltam mais. Projeto de extensão da GRAN Faculdade com um hemocentro parceiro (ODS 3).",
     "problema": "A doação costuma acontecer só em emergências, mas os estoques caem em períodos previsíveis: verão, carnaval, inverno e fim de ano.",
     "solucao": "Um painel mês a mês com o nível típico do estoque e o motivo, níveis por tipo sanguíneo, comparativo sazonal e orientações para doar, incentivando a doação preventiva.",
-    "stack": ["HTML", "CSS", "JavaScript", "i18n (PT/ES/EN)", "Acessibilidade"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "i18n (PT/ES/EN)",
+      "Acessibilidade"
+    ],
     "categoria": "dados",
     "status": {
       "texto": "aguardando dados do hemocentro",
       "progresso": 70
     },
     "aprendizados": "Separar os dados da interface (dados.js) para receber as informações validadas sem mexer no código; traduzir a página para três idiomas; acessibilidade com teclado, leitor de tela e modo claro/escuro.",
+    "ia": {
+      "fez": "Escreveu o código (HTML, CSS e JavaScript), os textos e as traduções para espanhol e inglês, e propôs alguns estilos visuais para eu escolher.",
+      "eu": "Trouxe o tema e as informações do projeto de extensão com o hemocentro, escolhi o visual \"bio-tech\", pedi o eletrocardiograma animado e a separação entre \"onde eu doei\" e \"onde doar\", e testei cada versão.",
+      "corrigi": "O \"g\" do título era cortado na quebra de linha; o eletrocardiograma passava rápido demais e mostrava um bpm exato, que tirei para não parecer dado real de paciente (e acrescentei a legenda \"ilustrativo\"); troquei as fontes, que não combinavam com o tema. Recusei as sugestões de mudar os dados: isso depende da validação do hemocentro."
+    },
+    "imagem": "assets/painel-sangue.jpg",
+    "imagemAlt": "Tela inicial do painel: título 'Painel de sazonalidade dos níveis de sangue' com ilustração de hemácias num microscópio.",
     "github": "https://github.com/matdevdalma/painel-sangue",
     "demo": "https://matdevdalma.github.io/painel-sangue/"
   },
@@ -19,14 +32,54 @@
     "descricao": "Site de vendas do meu serviço de sushi para jantares em casa, festas e casamentos, com pacotes, cardápio, perguntas frequentes e contato pelo WhatsApp.",
     "problema": "Os orçamentos de eventos privados aconteciam conversa por conversa, repetindo sempre as mesmas respostas: preço por número de pessoas, antecedência e área de atendimento.",
     "solucao": "Um site que mostra os pacotes por pessoas ou por quantidade de peças, o cardápio e as dúvidas comuns, e leva o cliente direto ao WhatsApp. Preços e cardápio ficam em um único arquivo de dados.",
-    "stack": ["HTML", "CSS", "JavaScript", "localStorage"],
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "localStorage"
+    ],
     "categoria": "web",
     "status": {
       "texto": "aguardando preços e fotos reais",
       "progresso": 60
     },
     "aprendizados": "Transformar um negócio real em produto web; centralizar os dados do negócio para atualizar preços sem tocar no HTML; tema claro/escuro salvo no navegador.",
+    "ia": {
+      "fez": "Converteu a versão anterior do site para JavaScript com comentários no meu nível, montou o layout interativo (dragão, carrosséis de fotos) e reorganizou o código quando pedi.",
+      "eu": "Defini a marca (@chef.dalma, \"Shokunin Sushiman\"), o cardápio, os pacotes e a ordem das seções, e revisei o site página por página com capturas de tela.",
+      "corrigi": "A árvore era cortada no modo celular; as seções não cabiam na tela e ficavam desalinhadas ao rolar com Page Down; havia contatos demais espalhados, então simplifiquei tudo para um único caminho até o WhatsApp."
+    },
+    "imagem": "assets/sushi-com-dalma.jpg",
+    "imagemAlt": "Tela inicial do site Chef Dalma: título 'Sushi artesanal do seu jeito' ao lado de um dragão sobre um sol vermelho.",
     "github": "https://github.com/matdevdalma/sushi-com-dalma",
     "demo": "https://matdevdalma.github.io/sushi-com-dalma/"
+  },
+  {
+    "titulo": "Cartão de visita digital",
+    "descricao": "Cartão de visita em uma página para o meu serviço de motorista executivo. O cliente liga, chama no WhatsApp ou copia a chave Pix com um toque, e vê os serviços oferecidos.",
+    "problema": "Telefone, chave Pix e a lista de serviços eram passados para cada cliente um por um, por mensagem ou cartão de papel.",
+    "solucao": "Uma página leve, pensada para o celular e compartilhada por link ou QR code, com botões de ação rápida, mensagem pronta no WhatsApp, serviços e diferenciais, em português e inglês.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "i18n (PT/EN)",
+      "Clipboard API"
+    ],
+    "categoria": "web",
+    "status": {
+      "texto": "publicado",
+      "progresso": 100
+    },
+    "aprendizados": "Copiar texto com a Clipboard API e ter um plano B quando ela não está disponível; trocar idioma e tema sem recarregar, salvando a escolha no localStorage; aplicar o tema antes de desenhar a página para a tela não 'piscar'.",
+    "ia": {
+      "fez": "Escreveu o código, a troca de idioma e tema e o botão de copiar Pix com um plano B para navegadores sem a Clipboard API.",
+      "eu": "Defini o conteúdo, a paleta (verde-esmeralda com latão) e os botões, e testei sempre no celular, pelo site publicado.",
+      "corrigi": "O botão \"Salvar contato\" baixava um arquivo de contato que não funcionava no celular: removi e depois voltou como atalho para o discador. Também apareceu um bloco cinza no botão Pix no celular, e o formato da foto passou por algumas tentativas até voltar a ser redondo."
+    },
+    "imagem": "assets/cartao-visita.jpg",
+    "imagemAlt": "Cartão de visita digital: foto de Matheus Dalmacio, cargo 'Motorista executivo' e botões Ligar, WhatsApp, Copiar Pix e Salvar contato.",
+    "github": "https://github.com/matdevdalma/cartao-matheus-dalmacio",
+    "demo": "https://matdevdalma.github.io/cartao-matheus-dalmacio/"
   }
 ]
