@@ -4,7 +4,7 @@ Estudante de ADS | JavaScript e IA
 
 🔗 **Site:** https://matdevdalma.github.io/site-portfolio/
 
-Feito com HTML, CSS e JavaScript puro, sem framework e sem build. O site é estático (GitHub Pages); só o assistente de IA precisa de um servidor (função na Vercel).
+Feito com HTML, CSS e JavaScript puro, sem framework e sem build. Site 100% estático, publicado no GitHub Pages.
 
 ## Páginas
 | Página | O que tem |
@@ -18,23 +18,10 @@ Feito com HTML, CSS e JavaScript puro, sem framework e sem build. O site é est�
 | `404.html` | página de "não encontrado" (o GitHub Pages usa automaticamente) |
 
 ## Como adicionar um projeto
-Os cards são gerados a partir de `data/projetos.json`. Inclua um novo objeto nesse arquivo; não é preciso mexer no HTML. O campo `ia` (`fez`, `eu`, `corrigi`) alimenta o bloco "como usei IA" e é opcional. O assistente de IA também lê esse arquivo.
+Os cards são gerados a partir de `data/projetos.json`. Inclua um novo objeto nesse arquivo; não é preciso mexer no HTML. O campo `ia` (`fez`, `eu`, `corrigi`) alimenta o bloco "como usei IA" e é opcional.
 
 ## Laboratório de erros (`erros.html` + `js/erros.js`)
 Sete testes reais: arquivo inexistente (fetch 404), JSON inválido, timeout com `AbortController`, novas tentativas com espera crescente (backoff), validação de formulário acessível, rede de segurança global (`error` e `unhandledrejection`) e detecção de queda de conexão. Cada teste mostra o trecho de código que trata o erro.
-
-## Assistente de IA: a Sinapse (`js/assistente.js` + `api/`)
-A mascote **Sinapse** (um neurônio holográfico desenhado em SVG) abre uma conversa com o Claude. O navegador nunca fala direto com o Claude: a chave da API fica numa função serverless (`api/assistente.js`), com limite de tamanho por pergunta, lista de sites permitidos (CORS) e **limite de 5 perguntas por visitante a cada 24 horas**, contado no navegador e no servidor. O que ela sabe está em `api/_conhecimento.js` e `data/projetos.json`.
-
-**Está desligada** enquanto `ENDPOINT_ASSISTENTE` estiver vazio em `js/assistente.js`. Para ver a mascote sem IA, acrescente `?demo-assistente` ao link de qualquer página (respostas fixas).
-
-Para ligar:
-1. Em https://console.anthropic.com: crie a conta, compre o crédito mínimo **com a recarga automática desligada**, defina um limite de gasto mensal e crie uma chave de API.
-2. Em https://vercel.com: entre com o GitHub e importe este repositório (Add New → Project). Não precisa mudar a configuração de build.
-3. Na Vercel, em Settings → Environment Variables, crie `ANTHROPIC_API_KEY` com a chave e faça um novo deploy.
-4. Cole o endereço da Vercel terminando em `/api/assistente` em `ENDPOINT_ASSISTENTE`. Commit e push.
-
-Modelo: `claude-opus-5-5` com esforço baixo e respostas curtas. Para gastar bem menos, troque a constante `MODELO` em `api/assistente.js` por `claude-haiku-5-5`.
 
 ## Currículo em PDF
 `assets/curriculo-matheus-dalmacio.pdf` é gerado a partir de `cv/curriculo.html` (abra no navegador → Ctrl+P → Salvar como PDF). **Sem telefone de propósito.**
@@ -61,9 +48,7 @@ css/style.css       visual (identidade "HUD": painéis holográficos)
 js/main.js          lê o JSON e monta os cards (e os filtros, se a página tiver)
 js/hud.js           efeitos: abertura, brilho/inclinação dos painéis e fundo animado
 js/erros.js         testes do laboratório de erros
-js/assistente.js    janela do assistente de IA (navegador)
 js/atualizacao.js   "última atualização" no cabeçalho
-api/                função serverless do assistente (Vercel)
 cv/curriculo.html   fonte do currículo em PDF
 data/projetos.json  dados dos projetos
 assets/             foto, capturas dos projetos, imagem de prévia e currículo

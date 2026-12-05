@@ -1,9 +1,0 @@
-{
-  "name": "site-portfolio",
-  "private": true,
-  "description": "Portfólio de Matheus Dalmacio. O site é estático (GitHub Pages); só a pasta api/ roda na Vercel.",
-  "type": "module",
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
-  }
-}
