@@ -18,7 +18,7 @@ Feito com HTML, CSS e JavaScript puro, sem framework e sem build. Site 100% est�
 | `404.html` | página de "não encontrado" (o GitHub Pages usa automaticamente) |
 
 ## Como adicionar um projeto
-Os cards são gerados a partir de `data/projetos.json`. Inclua um novo objeto nesse arquivo; não é preciso mexer no HTML. O campo `ia` (`fez`, `eu`, `corrigi`) alimenta o bloco "como usei IA" e é opcional.
+Os cards são gerados a partir de `data/projetos.json`. Inclua um novo objeto **sempre no fim da lista** (a posição no arquivo define o número do card: `// projeto_01`, `// projeto_02`...); não é preciso mexer no HTML. O campo `ia` (`fez`, `eu`, `corrigi`) alimenta o bloco "como usei IA" e é opcional.
 
 ## Laboratório de erros (`erros.html` + `js/erros.js`)
 Sete testes reais: arquivo inexistente (fetch 404), JSON inválido, timeout com `AbortController`, novas tentativas com espera crescente (backoff), validação de formulário acessível, rede de segurança global (`error` e `unhandledrejection`) e detecção de queda de conexão. Cada teste mostra o trecho de código que trata o erro.

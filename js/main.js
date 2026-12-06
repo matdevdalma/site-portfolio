@@ -1,5 +1,6 @@
 // Monta os filtros e os cards de projeto a partir de data/projetos.json.
-// Para adicionar um projeto, edite só o JSON.
+// Para adicionar um projeto, edite só o JSON e coloque o novo SEMPRE no fim da lista:
+// a posição no arquivo é o número do card (projeto_01, projeto_02...).
 // Usado em index.html (só os cards) e projetos.html (cards + filtros):
 // se a página não tiver o elemento #filtros, os filtros são pulados.
 
@@ -126,19 +127,19 @@ function criarCard(p) {
   `;
 }
 
-// "Como usei IA": o que a IA fez, o que eu fiz e o que precisei corrigir.
+// "Como trabalhei com IA": minha parte, o que a IA fez e o que encontrei e corrigi.
 // Se o projeto não tiver o campo "ia" no JSON, o bloco simplesmente não aparece.
 function criarBlocoIA(ia) {
   if (!ia) return '';
   return `
     <details class="card-ia">
-      <summary>como usei IA</summary>
+      <summary>como trabalhei com IA</summary>
       <dl>
+        <dt>minha parte</dt>
+        <dd>${ia.eu}</dd>
         <dt>o que a IA fez</dt>
         <dd>${ia.fez}</dd>
-        <dt>o que eu fiz</dt>
-        <dd>${ia.eu}</dd>
-        <dt>o que precisei corrigir</dt>
+        <dt>o que encontrei e corrigi</dt>
         <dd>${ia.corrigi}</dd>
       </dl>
     </details>

@@ -1,34 +1,5 @@
 [
   {
-    "titulo": "SecureLab · laboratório de segurança web",
-    "descricao": "Site em que cada funcionalidade existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida. Você executa o ataque, vê funcionar, troca para o modo seguro e vê ser bloqueado.",
-    "problema": "Falhas como SQL injection, senhas mal guardadas e controle de acesso quebrado continuam entre as mais comuns, e só ler sobre elas não mostra como acontecem nem como se corrige.",
-    "solucao": "Três módulos (login, cofre de senhas e painel admin), cada um com a versão vulnerável e a corrigida lado a lado, e um botão que executa o ataque pelo navegador. Cada ataque também é um teste automatizado: precisa funcionar na versão vulnerável e falhar na segura.",
-    "stack": [
-      "Node.js",
-      "TypeScript",
-      "Express",
-      "PostgreSQL",
-      "React",
-      "Vitest",
-      "OWASP Top 10"
-    ],
-    "categoria": "back-end",
-    "status": {
-      "texto": "3 de 5 módulos prontos",
-      "progresso": 60
-    },
-    "aprendizados": "Hash de senha com argon2id e salt; queries parametrizadas; JWT com refresh token rotativo em cookie httpOnly; rate limit e bloqueio de conta; criptografia AES-256-GCM; RBAC e log de auditoria; 60 testes que provam cada ataque e cada correção.",
-    "ia": {
-      "fez": "Escreveu o código da API, do site e dos 60 testes, propôs os ataques de cada módulo e me deu uma aula sobre cada conceito, que virou um material de estudo com flashcards.",
-      "eu": "Pedi um projeto focado em back-end e segurança, escolhi juntar as ideias num site só no formato vulnerável × corrigido, defini a stack (TypeScript e React) e o escopo em fases, testei os ataques no navegador e estudo cada parte para saber explicar.",
-      "corrigi": "Os testes acharam um bug no próprio laboratório: o log não registrava quando uma conta comum se promovia a admin, porque o papel era conferido depois da mudança. Uma mensagem de erro da API saía em inglês e foi traduzida."
-    },
-    "imagem": "assets/securelab.jpg",
-    "imagemAlt": "Tela inicial do SecureLab: título 'Ataque. Veja quebrar. Veja a correção.', seletor Vulnerável/Seguro e os módulos Cadastro e login, Cofre de senhas e Painel admin com seus ataques.",
-    "github": "https://github.com/matdevdalma/securelab"
-  },
-  {
     "titulo": "Painel de sazonalidade do sangue",
     "descricao": "Painel interativo que mostra em quais meses os estoques de sangue ficam críticos e quais tipos faltam mais. Projeto de extensão da GRAN Faculdade com um hemocentro parceiro (ODS 3).",
     "problema": "A doação costuma acontecer só em emergências, mas os estoques caem em períodos previsíveis: verão, carnaval, inverno e fim de ano.",
@@ -47,8 +18,8 @@
     },
     "aprendizados": "Separar os dados da interface (dados.js) para receber as informações validadas sem mexer no código; traduzir a página para três idiomas; acessibilidade com teclado, leitor de tela e modo claro/escuro.",
     "ia": {
+      "eu": "Trouxe o tema e as informações do projeto de extensão com o hemocentro e conduzi o projeto: escolhi o visual \"bio-tech\" entre as opções, pedi o eletrocardiograma animado e a separação entre \"onde eu doei\" e \"onde doar\", testei cada versão e voltei com o que precisava mudar. Também decidi o que não mudar: os dados só mudam com a validação do hemocentro.",
       "fez": "Escreveu o código (HTML, CSS e JavaScript), os textos e as traduções para espanhol e inglês, e propôs alguns estilos visuais para eu escolher.",
-      "eu": "Trouxe o tema e as informações do projeto de extensão com o hemocentro, escolhi o visual \"bio-tech\", pedi o eletrocardiograma animado e a separação entre \"onde eu doei\" e \"onde doar\", e testei cada versão.",
       "corrigi": "O \"g\" do título era cortado na quebra de linha; o eletrocardiograma passava rápido demais e mostrava um bpm exato, que tirei para não parecer dado real de paciente (e acrescentei a legenda \"ilustrativo\"); troquei as fontes, que não combinavam com o tema. Recusei as sugestões de mudar os dados: isso depende da validação do hemocentro."
     },
     "imagem": "assets/painel-sangue.jpg",
@@ -74,8 +45,8 @@
     },
     "aprendizados": "Transformar um negócio real em produto web; centralizar os dados do negócio para atualizar preços sem tocar no HTML; tema claro/escuro salvo no navegador.",
     "ia": {
+      "eu": "O negócio é meu: defini a marca (@chef.dalma, \"Shokunin Sushiman\"), o cardápio e os pacotes, e escolhi o que o site precisava responder a partir das perguntas que eu repetia aos clientes no WhatsApp. Decidi a ordem das seções e revisei o site página por página com capturas de tela, apontando cada problema.",
       "fez": "Converteu a versão anterior do site para JavaScript com comentários no meu nível, montou o layout interativo (dragão, carrosséis de fotos) e reorganizou o código quando pedi.",
-      "eu": "Defini a marca (@chef.dalma, \"Shokunin Sushiman\"), o cardápio, os pacotes e a ordem das seções, e revisei o site página por página com capturas de tela.",
       "corrigi": "A árvore era cortada no modo celular; as seções não cabiam na tela e ficavam desalinhadas ao rolar com Page Down; havia contatos demais espalhados, então simplifiquei tudo para um único caminho até o WhatsApp."
     },
     "imagem": "assets/sushi-com-dalma.jpg",
@@ -102,13 +73,42 @@
     },
     "aprendizados": "Copiar texto com a Clipboard API e ter um plano B quando ela não está disponível; trocar idioma e tema sem recarregar, salvando a escolha no localStorage; aplicar o tema antes de desenhar a página para a tela não 'piscar'.",
     "ia": {
+      "eu": "O serviço é meu: defini o conteúdo, os serviços, a paleta (verde-esmeralda com latão) e os botões de que o cliente precisa. Testei sempre no celular, pelo site publicado, que é onde o cartão é usado de verdade, e voltei com o que não funcionava.",
       "fez": "Escreveu o código, a troca de idioma e tema e o botão de copiar Pix com um plano B para navegadores sem a Clipboard API.",
-      "eu": "Defini o conteúdo, a paleta (verde-esmeralda com latão) e os botões, e testei sempre no celular, pelo site publicado.",
       "corrigi": "O botão \"Salvar contato\" baixava um arquivo de contato que não funcionava no celular: removi e depois voltou como atalho para o discador. Também apareceu um bloco cinza no botão Pix no celular, e o formato da foto passou por algumas tentativas até voltar a ser redondo."
     },
     "imagem": "assets/cartao-visita.jpg",
     "imagemAlt": "Cartão de visita digital: foto de Matheus Dalmacio, cargo 'Motorista executivo' e botões Ligar, WhatsApp, Copiar Pix e Salvar contato.",
     "github": "https://github.com/matdevdalma/cartao-matheus-dalmacio",
     "demo": "https://matdevdalma.github.io/cartao-matheus-dalmacio/"
+  },
+  {
+    "titulo": "SecureLab · laboratório de segurança web",
+    "descricao": "Site em que cada funcionalidade existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida. Você executa o ataque, vê funcionar, troca para o modo seguro e vê ser bloqueado.",
+    "problema": "Falhas como SQL injection, senhas mal guardadas e controle de acesso quebrado continuam entre as mais comuns, e só ler sobre elas não mostra como acontecem nem como se corrige.",
+    "solucao": "Três módulos (login, cofre de senhas e painel admin), cada um com a versão vulnerável e a corrigida lado a lado, e um botão que executa o ataque pelo navegador. Cada ataque também é um teste automatizado: precisa funcionar na versão vulnerável e falhar na segura.",
+    "stack": [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "React",
+      "Vitest",
+      "OWASP Top 10"
+    ],
+    "categoria": "back-end",
+    "status": {
+      "texto": "3 de 5 módulos prontos",
+      "progresso": 60
+    },
+    "aprendizados": "Hash de senha com argon2id e salt; queries parametrizadas; JWT com refresh token rotativo em cookie httpOnly; rate limit e bloqueio de conta; criptografia AES-256-GCM; RBAC e log de auditoria; 60 testes que provam cada ataque e cada correção.",
+    "ia": {
+      "eu": "Pedi um projeto focado em back-end e segurança e decidi o formato: um site só, com a versão vulnerável e a corrigida lado a lado. Defini a stack (TypeScript e React) e o escopo em fases, testei cada ataque no navegador e estudo cada parte com aulas e flashcards para saber explicar.",
+      "fez": "Escreveu o código da API, do site e dos 60 testes, propôs os ataques de cada módulo e me deu uma aula sobre cada conceito, que virou um material de estudo com flashcards.",
+      "corrigi": "Os testes acharam um bug no próprio laboratório: o log não registrava quando uma conta comum se promovia a admin, porque o papel era conferido depois da mudança. Uma mensagem de erro da API saía em inglês e foi traduzida."
+    },
+    "imagem": "assets/securelab.jpg",
+    "imagemAlt": "Tela inicial do SecureLab: título 'Ataque. Veja quebrar. Veja a correção.', seletor Vulnerável/Seguro e os módulos Cadastro e login, Cofre de senhas e Painel admin com seus ataques.",
+    "github": "https://github.com/matdevdalma/securelab"
   }
 ]
