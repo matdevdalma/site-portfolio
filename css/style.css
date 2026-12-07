@@ -880,9 +880,47 @@ main h2 {
 
 /* ---------- "Como usei IA" nos cards ---------- */
 .card details.card-ia {
+  margin-top: auto; /* fica preso no fim do card, logo acima dos links */
   padding: 0.6rem 0.75rem;
   border: 1px dashed var(--cor-hud-fraca);
   background: rgba(63, 216, 255, 0.03);
+  interpolate-size: allow-keywords; /* permite animar a altura até "auto" */
+}
+
+/* Com o bloco de IA presente, é ele que empurra tudo para baixo */
+.card details.card-ia + .card-links {
+  margin-top: 0 !important;
+}
+
+/* Abrir/fechar: o conteúdo cresce de 0 até a altura real. Como o bloco
+   está preso embaixo, o crescimento acontece para cima ("subindo") */
+.card details.card-ia::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size 0.4s ease, opacity 0.3s ease, content-visibility 0.4s allow-discrete;
+}
+
+.card details.card-ia[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Navegadores sem ::details-content: o texto ao menos entra subindo */
+@supports not selector(::details-content) {
+  .card details.card-ia[open] dl {
+    animation: ia-subir 0.4s ease;
+  }
+}
+
+@keyframes ia-subir {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card details.card-ia::details-content { transition: none; }
+  .card details.card-ia[open] dl { animation: none; }
 }
 
 .card details.card-ia summary {
