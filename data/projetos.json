@@ -1,5 +1,51 @@
 [
   {
+    "titulo": "John Burgers · hamburgueria cinematográfica",
+    "descricao": "Site de uma hamburgueria fictícia contado como um filme: ao rolar, um vídeo real do burger sendo virado na grelha avança quadro a quadro, a fumaça conta a história do blend e os clássicos passam numa galeria horizontal. O cardápio vira um app de delivery com pedido pelo WhatsApp.",
+    "problema": "Sites de restaurante costumam ser uma lista de fotos e um telefone: não passam a sensação do produto, e o pedido ainda depende de conversa no WhatsApp para acertar itens, endereço e pagamento.",
+    "solucao": "Uma home em cenas controladas pelo scroll, que vira carrossel no celular, e um cardápio separado, objetivo como um app de delivery: sacola que não se perde ao recarregar, entrega ou retirada, pedido mínimo e a mensagem do pedido pronta no WhatsApp.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GSAP + ScrollTrigger",
+      "Canvas",
+      "View Transitions API",
+      "localStorage"
+    ],
+    "categoria": "web",
+    "status": {
+      "texto": "publicado",
+      "progresso": 100
+    },
+    "aprendizados": "Animar vídeo pelo scroll desenhando frames num canvas (preparados com ffmpeg); travar seções e transformar o scroll vertical em horizontal; carregar dados com fetch e tratar o erro; salvar a sacola no localStorage; validar formulários com mensagens acessíveis; transição entre páginas com a View Transitions API.",
+    "ia": {
+      "eu": "Criei o conceito e dirigi cada cena: pedi o fundo preto com fogo, a espátula virando o burger e as abas da hamburgueria. Quando a primeira versão desenhada não pareceu real, pedi cinema de verdade e escolhi o vídeo no Pexels. Escolhi as ideias das cenas seguintes (a fumaça, o letreiro entre as cenas, a galeria), pedi o burger fritando com a página parada, as chamas no fundo e a troca de abas em carrossel, e decidi o que o cardápio precisava ter.",
+      "fez": "Escreveu o código, extraiu e tratou os frames do vídeo com ffmpeg, propôs opções para cada cena para eu escolher, montou o cardápio com sacola e pedido no WhatsApp e testou cada etapa com capturas de tela automáticas.",
+      "corrigi": "O vídeo não aparecia na primeira versão (o canvas era medido escondido, com tamanho zero); tirei o aviso \"role para virar o burger\"; as cenas ficavam grudadas uma na outra, então entrou o letreiro entre elas; o título da cena 2 sumia ao rolar e pedi que ficasse fixo, em branco e laranja; o final da página estava sem fundo e ganhou as chamas. Os testes ainda pegaram acentos cortados nos títulos e uma foto que deixava de aparecer na galeria."
+    },
+    "imagem": "assets/site-burger.jpg",
+    "imagemAlt": "Tela inicial do John Burgers: título 'John Burgers' sobre um close de burger na grelha em chamas, com os botões Ver cardápio e Nossas lojas.",
+    "github": "https://github.com/matdevdalma/site-burger",
+    "demo": "https://matdevdalma.github.io/site-burger/",
+    "en": {
+      "titulo": "John Burgers · cinematic burger joint",
+      "descricao": "Website for a fictional burger joint told like a film: as you scroll, real footage of a burger being flipped on the grill moves frame by frame, smoke tells the story of the blend and the classics glide through a horizontal gallery. The menu turns into a delivery app with ordering via WhatsApp.",
+      "problema": "Restaurant websites are usually a list of photos and a phone number: they don't convey how the food feels, and ordering still depends on a WhatsApp chat to sort out items, address and payment.",
+      "solucao": "A home page made of scroll-driven scenes that becomes a carousel on mobile, and a separate menu as straightforward as a delivery app: a bag that survives a page reload, delivery or pickup, a minimum order and the order message ready to send on WhatsApp.",
+      "status": {
+        "texto": "published"
+      },
+      "aprendizados": "Driving video with scroll by drawing frames on a canvas (prepared with ffmpeg); pinning sections and turning vertical scroll into horizontal movement; loading data with fetch and handling errors; saving the bag in localStorage; validating forms with accessible messages; page-to-page transitions with the View Transitions API.",
+      "ia": {
+        "eu": "I came up with the concept and directed every scene: I asked for the black background with fire, the spatula flipping the burger and the restaurant's tabs. When the first hand-drawn version didn't look real, I asked for real cinema and picked the footage on Pexels. I chose the ideas for the next scenes (the smoke, the marquee between scenes, the gallery), asked for the burger sizzling while the page sits still, the flames in the background and the carousel-style tab switch, and decided what the menu needed.",
+        "fez": "Wrote the code, extracted and color-graded the video frames with ffmpeg, proposed options for each scene for me to choose from, built the menu with the bag and WhatsApp ordering, and tested each step with automated screenshots.",
+        "corrigi": "The video didn't show up in the first version (the canvas was measured while hidden, at zero size); I removed the \"scroll to flip the burger\" hint; the scenes were stuck to each other, so the marquee went in between; the scene 2 title disappeared while scrolling and I asked for it to stay, in white and orange; the end of the page had no background and got the flames. The tests also caught accents cut off in titles and a photo that stopped rendering in the gallery."
+      },
+      "imagemAlt": "John Burgers home screen: the title 'John Burgers' over a close-up of a burger on a flaming grill, with the buttons See menu and Our stores."
+    }
+  },
+  {
     "titulo": "Painel de sazonalidade do sangue",
     "descricao": "Painel interativo que mostra em quais meses os estoques de sangue ficam críticos e quais tipos faltam mais. Projeto de extensão da GRAN Faculdade com um hemocentro parceiro (ODS 3).",
     "problema": "A doação costuma acontecer só em emergências, mas os estoques caem em períodos previsíveis: verão, carnaval, inverno e fim de ano.",
