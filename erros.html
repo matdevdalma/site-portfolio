@@ -31,43 +31,69 @@
   <script src="js/erros.js" defer></script>
   <script src="js/hud.js" defer></script>
   <script src="js/atualizacao.js" defer></script>
+  <!-- Kit cinema: marca o <html> antes de pintar, para nada "piscar" antes da animação -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine');
+      setTimeout(() => {
+        if (!window.cineIniciado) document.documentElement.classList.remove('cine');
+      }, 4000);
+    }
+  </script>
+  <link rel="stylesheet" href="css/cine.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/cine.js" defer></script>
+  <link rel="stylesheet" href="css/cena-erros.css">
+  <script src="js/cena-erros.js" defer></script>
+  <link rel="stylesheet" href="css/idioma.css">
 </head>
-<body>
+<body data-pagina="erros">
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="boot" class="boot" aria-hidden="true" hidden>
     <ol id="boot-linhas"></ol>
-    <button type="button" tabindex="-1">pular ⏎</button>
+    <button type="button" tabindex="-1" data-i18n="comum.pular_boot">pular ⏎</button>
   </div>
 
-  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-link" href="#conteudo" data-i18n="comum.pular">Pular para o conteúdo</a>
 
   <p class="aviso-construcao">
-    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+    <span class="ponto-status" aria-hidden="true"></span> <span data-i18n="comum.aviso">site em construção · conteúdo sendo atualizado</span>
   </p>
 
   <header class="barra-topo">
     <div class="container barra-topo-conteudo">
       <div class="marca-bloco">
-        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
-        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início" data-i18n-aria="comum.marca_aria">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado"><span data-i18n="comum.atualizado">última atualização:</span> <time id="ultima-atualizacao">carregando…</time></p>
       </div>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Navegação principal" data-i18n-aria="comum.nav_aria">
         <ul class="menu">
-          <li><a href="index.html">início</a></li>
-          <li><a href="sobre.html">sobre mim</a></li>
-          <li><a href="projetos.html">projetos</a></li>
-          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
-          <li><a href="erros.html" aria-current="page">erros</a></li>
-          <li><a href="contato.html">contato</a></li>
+          <li><a href="index.html" data-i18n="comum.menu_inicio">início</a></li>
+          <li><a href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a></li>
+          <li><a href="projetos.html" data-i18n="comum.menu_projetos">projetos</a></li>
+          <li><a href="trajetoria.html" data-i18n="comum.menu_trajetoria">estudos e trabalhos</a></li>
+          <li><a href="erros.html" aria-current="page" data-i18n="comum.menu_erros">erros</a></li>
+          <li><a href="contato.html" data-i18n="comum.menu_contato">contato</a></li>
         </ul>
       </nav>
+      <!-- Chavinha de idioma (js/idioma.js). aria-checked="true" = inglês -->
+      <button type="button" class="chave-idioma" role="switch" aria-checked="false" aria-label="English">
+        <svg class="bandeira-pt" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27.5 10 15 18 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>
+        <span class="chave-trilho" aria-hidden="true"><span class="chave-bolinha"></span></span>
+        <svg class="bandeira-en" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="conteudo" class="container pagina">
-    <p class="comentario" aria-hidden="true">// 05_laboratorio_de_erros</p>
-    <h1>Laboratório de erros</h1>
-    <p>
+    <div class="cine-abertura">
+      <p class="cine-rotulo" aria-hidden="true"><span data-i18n="erros.rotulo">// 05_laboratorio_de_erros</span><span data-i18n="comum.rotulo_dir">matheus dalmacio · portfólio</span></p>
+      <h1 class="cine-titulo"><span class="cine-mascara"><span data-i18n="erros.titulo_1">Laboratório de</span></span><span class="cine-mascara"><span class="destaque" data-i18n-html="erros.titulo_2">erros<b aria-hidden="true">_</b></span></span></h1>
+      <div class="cine-regua" aria-hidden="true"></div>
+    </div>
+    <p data-i18n-html="erros.intro">
       Todo sistema falha em algum momento: o arquivo some, a internet cai, o servidor demora,
       alguém digita algo inesperado. O que muda é o que acontece depois. Aqui você pode
       <strong>provocar cada erro de propósito</strong> e ver como o site reage. Tudo é JavaScript
@@ -75,27 +101,27 @@
     </p>
 
     <!-- Placar: atualizado pelo erros.js a cada teste -->
-    <dl class="painel placar" aria-label="Placar do laboratório">
-      <div><dt>erros provocados</dt><dd id="placar-provocados">0</dd></div>
-      <div><dt>tratados</dt><dd id="placar-tratados">0</dd></div>
-      <div><dt>pegos pela rede de segurança</dt><dd id="placar-globais">0</dd></div>
-      <div><dt>conexão</dt><dd id="placar-rede">verificando…</dd></div>
+    <dl class="painel placar" aria-label="Placar do laboratório" data-i18n-aria="erros.placar_aria">
+      <div><dt data-i18n="erros.placar_provocados">erros provocados</dt><dd id="placar-provocados">0</dd></div>
+      <div><dt data-i18n="erros.placar_tratados">tratados</dt><dd id="placar-tratados">0</dd></div>
+      <div><dt data-i18n="erros.placar_globais">pegos pela rede de segurança</dt><dd id="placar-globais">0</dd></div>
+      <div><dt data-i18n="erros.placar_conexao">conexão</dt><dd id="placar-rede" data-i18n="erros.verificando">verificando…</dd></div>
     </dl>
 
     <div class="grade-lab">
 
       <!-- 1. Arquivo que não existe -->
       <article class="painel lab" id="lab-404">
-        <p class="comentario" aria-hidden="true">// teste_01</p>
-        <h2>Arquivo que não existe</h2>
-        <p>O site pede um arquivo de dados que não está no servidor. O <code>fetch</code> não avisa sozinho: ele "dá certo" mesmo com erro 404.</p>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t1">// teste_01</p>
+        <h2 data-i18n="erros.l1_titulo">Arquivo que não existe</h2>
+        <p data-i18n-html="erros.l1_texto">O site pede um arquivo de dados que não está no servidor. O <code>fetch</code> não avisa sozinho: ele "dá certo" mesmo com erro 404.</p>
         <p class="lab-acoes">
-          <button type="button" class="botao" data-teste="arquivo-ok">buscar arquivo real</button>
-          <button type="button" class="botao botao-perigo" data-teste="arquivo-404">buscar arquivo inexistente</button>
+          <button type="button" class="botao" data-teste="arquivo-ok" data-i18n="erros.l1_ok">buscar arquivo real</button>
+          <button type="button" class="botao botao-perigo" data-teste="arquivo-404" data-i18n="erros.l1_erro">buscar arquivo inexistente</button>
         </p>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>const resposta = await fetch(caminho);
 // fetch só falha sozinho se a rede cair.
 // 404 e 500 precisam ser checados à mão:
@@ -107,20 +133,20 @@ if (!resposta.ok) {
 
       <!-- 2. JSON quebrado -->
       <article class="painel lab" id="lab-json">
-        <p class="comentario" aria-hidden="true">// teste_02</p>
-        <h2>Dados mal formatados</h2>
-        <p>Os projetos deste site vêm de um JSON. Uma vírgula a mais quebra tudo. Edite o texto e valide:</p>
-        <label class="rotulo-campo" for="json-entrada">JSON para validar</label>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t2">// teste_02</p>
+        <h2 data-i18n="erros.l2_titulo">Dados mal formatados</h2>
+        <p data-i18n="erros.l2_texto">Os projetos deste site vêm de um JSON. Uma vírgula a mais quebra tudo. Edite o texto e valide:</p>
+        <label class="rotulo-campo" for="json-entrada" data-i18n="erros.l2_rotulo">JSON para validar</label>
         <textarea id="json-entrada" class="campo" rows="5" spellcheck="false">{
   "titulo": "Meu projeto",
   "stack": ["HTML", "CSS",],
 }</textarea>
         <p class="lab-acoes">
-          <button type="button" class="botao" data-teste="json">validar JSON</button>
+          <button type="button" class="botao" data-teste="json" data-i18n="erros.l2_botao">validar JSON</button>
         </p>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>try {
   const dados = JSON.parse(texto);
   mostrar(`válido: ${Object.keys(dados).length} campos`);
@@ -133,17 +159,17 @@ if (!resposta.ok) {
 
       <!-- 3. Timeout -->
       <article class="painel lab" id="lab-timeout">
-        <p class="comentario" aria-hidden="true">// teste_03</p>
-        <h2>Servidor que demora demais</h2>
-        <p>Um pedido sem limite de tempo pode deixar a pessoa esperando para sempre. Aqui o limite é de <strong>2 segundos</strong>; depois disso, o pedido é cancelado.</p>
-        <label class="rotulo-campo" for="timeout-demora">o servidor vai demorar: <span id="timeout-valor">3</span>s</label>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t3">// teste_03</p>
+        <h2 data-i18n="erros.l3_titulo">Servidor que demora demais</h2>
+        <p data-i18n-html="erros.l3_texto">Um pedido sem limite de tempo pode deixar a pessoa esperando para sempre. Aqui o limite é de <strong>2 segundos</strong>; depois disso, o pedido é cancelado.</p>
+        <label class="rotulo-campo" for="timeout-demora" data-i18n-html="erros.l3_rotulo">o servidor vai demorar: <span id="timeout-valor">3</span>s</label>
         <input id="timeout-demora" class="faixa" type="range" min="0.5" max="5" step="0.5" value="3">
         <p class="lab-acoes">
-          <button type="button" class="botao" data-teste="timeout">fazer pedido</button>
+          <button type="button" class="botao" data-teste="timeout" data-i18n="erros.l3_botao">fazer pedido</button>
         </p>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>const controle = new AbortController();
 const limite = setTimeout(() =&gt; controle.abort(), 2000);
 try {
@@ -160,17 +186,17 @@ try {
 
       <!-- 4. Retry -->
       <article class="painel lab" id="lab-retry">
-        <p class="comentario" aria-hidden="true">// teste_04</p>
-        <h2>Servidor instável</h2>
-        <p>Às vezes a falha é passageira. Em vez de desistir na primeira, o site tenta de novo até 4 vezes, esperando cada vez mais entre as tentativas.</p>
-        <label class="rotulo-campo" for="retry-chance">chance de falha em cada tentativa: <span id="retry-valor">60</span>%</label>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t4">// teste_04</p>
+        <h2 data-i18n="erros.l4_titulo">Servidor instável</h2>
+        <p data-i18n="erros.l4_texto">Às vezes a falha é passageira. Em vez de desistir na primeira, o site tenta de novo até 4 vezes, esperando cada vez mais entre as tentativas.</p>
+        <label class="rotulo-campo" for="retry-chance" data-i18n-html="erros.l4_rotulo">chance de falha em cada tentativa: <span id="retry-valor">60</span>%</label>
         <input id="retry-chance" class="faixa" type="range" min="0" max="100" step="10" value="60">
         <p class="lab-acoes">
-          <button type="button" class="botao" data-teste="retry">chamar servidor</button>
+          <button type="button" class="botao" data-teste="retry" data-i18n="erros.l4_botao">chamar servidor</button>
         </p>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>for (let tentativa = 1; tentativa &lt;= 4; tentativa++) {
   try {
     return await chamarServidor();
@@ -185,26 +211,26 @@ try {
 
       <!-- 5. Formulário -->
       <article class="painel lab" id="lab-form">
-        <p class="comentario" aria-hidden="true">// teste_05</p>
-        <h2>Formulário com dados errados</h2>
-        <p>Tente enviar vazio, com um e-mail sem "@" ou com uma mensagem curta. Nada é enviado de verdade.</p>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t5">// teste_05</p>
+        <h2 data-i18n="erros.l5_titulo">Formulário com dados errados</h2>
+        <p data-i18n="erros.l5_texto">Tente enviar vazio, com um e-mail sem "@" ou com uma mensagem curta. Nada é enviado de verdade.</p>
         <!-- novalidate: desliga os balões do navegador para mostrar mensagens próprias -->
         <form id="form-lab" novalidate>
-          <label class="rotulo-campo" for="form-email">e-mail</label>
+          <label class="rotulo-campo" for="form-email" data-i18n="erros.l5_email">e-mail</label>
           <input id="form-email" class="campo" type="email" autocomplete="off" aria-describedby="form-email-erro">
           <p id="form-email-erro" class="campo-erro"></p>
 
-          <label class="rotulo-campo" for="form-mensagem">mensagem (mínimo 10 caracteres)</label>
+          <label class="rotulo-campo" for="form-mensagem" data-i18n="erros.l5_mensagem">mensagem (mínimo 10 caracteres)</label>
           <textarea id="form-mensagem" class="campo" rows="3" aria-describedby="form-mensagem-erro"></textarea>
           <p id="form-mensagem-erro" class="campo-erro"></p>
 
           <p class="lab-acoes">
-            <button type="submit" class="botao">enviar (simulado)</button>
+            <button type="submit" class="botao" data-i18n="erros.l5_botao">enviar (simulado)</button>
           </p>
         </form>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>// Mensagem ligada ao campo: o leitor de tela lê junto
 campo.setAttribute('aria-invalid', 'true');
 erroEl.textContent = 'Falta o "@" no e-mail.';
@@ -215,16 +241,16 @@ primeiroInvalido.focus();</code></pre>
 
       <!-- 6. Erro não tratado -->
       <article class="painel lab" id="lab-global">
-        <p class="comentario" aria-hidden="true">// teste_06</p>
-        <h2>Erro que ninguém previu</h2>
-        <p>E se um erro escapar de todos os <code>try/catch</code>? Esses botões disparam erros <strong>sem tratamento nenhum</strong>. Uma rede de segurança global os registra no console abaixo, e o site continua funcionando.</p>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t6">// teste_06</p>
+        <h2 data-i18n="erros.l6_titulo">Erro que ninguém previu</h2>
+        <p data-i18n-html="erros.l6_texto">E se um erro escapar de todos os <code>try/catch</code>? Esses botões disparam erros <strong>sem tratamento nenhum</strong>. Uma rede de segurança global os registra no console abaixo, e o site continua funcionando.</p>
         <p class="lab-acoes">
-          <button type="button" class="botao botao-perigo" data-teste="global-erro">lançar erro solto</button>
-          <button type="button" class="botao botao-perigo" data-teste="global-promessa">promessa rejeitada</button>
+          <button type="button" class="botao botao-perigo" data-teste="global-erro" data-i18n="erros.l6_erro">lançar erro solto</button>
+          <button type="button" class="botao botao-perigo" data-teste="global-promessa" data-i18n="erros.l6_promessa">promessa rejeitada</button>
         </p>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>// Pega o que escapou de todo o resto
 window.addEventListener('error', (evento) =&gt; {
   registrar('erro não tratado', evento.message);
@@ -237,12 +263,12 @@ window.addEventListener('unhandledrejection', (evento) =&gt; {
 
       <!-- 7. Sem internet -->
       <article class="painel lab" id="lab-rede">
-        <p class="comentario" aria-hidden="true">// teste_07</p>
-        <h2>Internet caiu</h2>
-        <p>O site percebe quando a conexão cai e volta. Para testar, desligue o Wi-Fi ou, no DevTools (F12), abra <em>Network</em> e escolha <em>Offline</em>. Veja o placar lá em cima mudar.</p>
+        <p class="comentario" aria-hidden="true" data-i18n="erros.t7">// teste_07</p>
+        <h2 data-i18n="erros.l7_titulo">Internet caiu</h2>
+        <p data-i18n-html="erros.l7_texto">O site percebe quando a conexão cai e volta. Para testar, desligue o Wi-Fi ou, no DevTools (F12), abra <em>Network</em> e escolha <em>Offline</em>. Veja o placar lá em cima mudar.</p>
         <output class="lab-saida" aria-live="polite"></output>
         <details>
-          <summary>ver como tratei</summary>
+          <summary data-i18n="erros.ver_como">ver como tratei</summary>
 <pre><code>window.addEventListener('offline', () =&gt; {
   avisar('sem conexão: pedidos vão falhar');
 });
@@ -255,17 +281,20 @@ window.addEventListener('online', () =&gt; {
 
     <!-- Console: registro de tudo o que aconteceu nos testes -->
     <section aria-labelledby="titulo-console">
-      <p class="comentario" aria-hidden="true">// console_do_sistema</p>
-      <h2 id="titulo-console">Console</h2>
+      <p class="comentario" aria-hidden="true" data-i18n="erros.console_comentario">// console_do_sistema</p>
+      <h2 id="titulo-console" data-i18n="erros.console_titulo">Console</h2>
       <div class="painel console">
-        <ol id="console-lista" class="console-lista" aria-live="polite" aria-label="Registro dos testes"></ol>
-        <p class="lab-acoes"><button type="button" class="botao" id="console-limpar">limpar console</button></p>
+        <ol id="console-lista" class="console-lista" aria-live="polite" aria-label="Registro dos testes" data-i18n-aria="erros.console_aria"></ol>
+        <p class="lab-acoes"><button type="button" class="botao" id="console-limpar" data-i18n="erros.console_limpar">limpar console</button></p>
       </div>
     </section>
   </main>
 
   <footer class="rodape container">
-    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+    <p data-i18n="comum.rodape">© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
   </footer>
+  <!-- Idioma: no fim do body, para trocar os textos antes dos outros scripts rodarem -->
+  <script src="js/traducoes.js"></script>
+  <script src="js/idioma.js"></script>
 </body>
 </html>

@@ -1,0 +1,124 @@
+/* =========================================================
+   Chavinha de idioma: 🇧🇷 [ ●—— ] 🇺🇸
+   As bandeiras são SVG (emoji de bandeira não aparece no Windows).
+   ========================================================= */
+/* ---------- Lugar fixo no cabeçalho ----------
+   Antes o cabeçalho era uma fila "flex-wrap": quando o menu em português (mais largo)
+   não cabia, a chavinha caía para a linha de baixo. Com grade, cada coisa tem sua coluna:
+   [ marca ] [ menu ............ ] [ chave ]                                         */
+.barra-topo-conteudo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.5rem;
+  max-width: 80rem; /* o cabeçalho é mais largo que o conteúdo (68rem): o menu precisa de espaço */
+}
+
+.barra-topo-conteudo nav {
+  justify-self: end; /* menu encostado na chavinha */
+}
+
+.barra-topo-conteudo .menu {
+  justify-content: flex-end;
+  gap: 0.25rem 1rem;
+}
+
+/* Computador: o menu fica sempre em UMA linha (nada de "./contato" descendo) */
+@media (min-width: 70.01rem) {
+  .barra-topo-conteudo .menu {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+/* Telas menores: marca e chavinha na 1ª linha, menu inteiro embaixo
+   [ marca ............ chave ]
+   [ menu                     ]
+   70rem (~1120px) é a largura em que o menu em português ainda cabe numa linha só  */
+@media (max-width: 70rem) {
+  .barra-topo-conteudo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .barra-topo-conteudo nav {
+    grid-column: 1 / -1; /* ocupa a largura toda */
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .barra-topo-conteudo .menu {
+    justify-content: flex-start;
+  }
+
+  .chave-idioma {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.chave-idioma {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;          /* área de toque confortável */
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.chave-idioma svg {
+  display: block;
+  width: 1.4rem;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  transition: opacity 0.3s, filter 0.3s;
+}
+
+/* Trilho e bolinha */
+.chave-trilho {
+  position: relative;
+  width: 2.4rem;
+  height: 1.25rem;
+  border: 1px solid var(--cor-hud);
+  border-radius: 999px;
+  background: rgba(63, 216, 255, 0.08);
+}
+
+.chave-bolinha {
+  position: absolute;
+  top: 50%;
+  left: 0.2rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--cor-hud);
+  box-shadow: 0 0 8px var(--cor-hud);
+  translate: 0 -50%;
+  transition: translate 0.3s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* Inglês ligado: a bolinha vai para a direita */
+.chave-idioma[aria-checked="true"] .chave-bolinha {
+  translate: 1.15rem -50%;
+}
+
+/* A bandeira do idioma que NÃO está ativo fica apagada */
+.chave-idioma[aria-checked="false"] .bandeira-en,
+.chave-idioma[aria-checked="true"] .bandeira-pt {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+}
+
+.chave-idioma:hover .chave-trilho {
+  box-shadow: 0 0 12px rgba(63, 216, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chave-bolinha,
+  .chave-idioma svg {
+    transition: none;
+  }
+}

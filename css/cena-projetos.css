@@ -1,0 +1,21 @@
+/* =========================================================
+   CENA de "Projetos": cards que se reorganizam deslizando ao filtrar.
+   ========================================================= */
+
+/* Os cards (.painel) têm "transition: transform" para a inclinação no mouse.
+   Durante a animação do GSAP essa transição atrasaria tudo: desligamos por um instante. */
+.sem-transicao .card {
+  transition: none !important;
+}
+
+/* Botão de filtro ativo com um brilho a mais */
+.filtros button[aria-pressed="true"] {
+  box-shadow: 0 0 18px rgba(63, 216, 255, 0.35);
+}
+
+/* A contagem fica maior: vira um "placar" */
+#contagem {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}

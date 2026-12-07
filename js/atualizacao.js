@@ -6,8 +6,10 @@
 const REPOSITORIO = 'matdevdalma/site-portfolio';
 
 function formatarData(iso) {
+  // Formato do idioma da página (o idioma.js troca o <html lang>): 07/12/2026 ou 12/07/2026
+  const formato = document.documentElement.lang.startsWith('en') ? 'en-US' : 'pt-BR';
   // Sempre no horário de Brasília, mesmo para quem acessa de outro fuso
-  return new Date(iso).toLocaleString('pt-BR', {
+  return new Date(iso).toLocaleString(formato, {
     timeZone: 'America/Sao_Paulo',
     day: '2-digit', month: '2-digit', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
@@ -37,3 +39,9 @@ async function mostrarUltimaAtualizacao() {
 }
 
 mostrarUltimaAtualizacao();
+
+// Trocou o idioma: reescreve a data no formato novo (a data já está guardada, não busca de novo)
+document.addEventListener('idioma', () => {
+  const el = document.getElementById('ultima-atualizacao');
+  if (el && el.dateTime) el.textContent = formatarData(el.dateTime);
+});

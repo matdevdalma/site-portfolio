@@ -4,7 +4,19 @@ Estudante de ADS | JavaScript e IA
 
 🔗 **Site:** https://matdevdalma.github.io/site-portfolio/
 
-Feito com HTML, CSS e JavaScript puro, sem framework e sem build. Site 100% estático, publicado no GitHub Pages.
+Feito com HTML, CSS e JavaScript puro, sem framework e sem build. Site 100% estático, publicado no GitHub Pages. As animações cinematográficas usam GSAP + ScrollTrigger e Lenis (rolagem suave), carregados por CDN; sem eles, o site aparece completo e parado.
+
+## Português e inglês
+A chavinha 🇧🇷/🇺🇸 no cabeçalho troca o idioma sem recarregar, e a escolha fica salva no navegador. Na primeira visita, navegador em inglês entra em inglês.
+- Textos das páginas: `js/traducoes.js` (chaves pt/en) + atributos `data-i18n` no HTML. Corrigir texto = achar a chave, salvar, F5.
+- Projetos: campo `"en"` de cada projeto em `data/projetos.json` (sem ele, o card fica em português).
+- Mensagens criadas por JavaScript (cards, laboratório de erros, boot, data): dentro do próprio script.
+- `js/idioma.js` aplica tudo e avisa os outros scripts com o evento `idioma`.
+
+## Cenas (efeitos cinematográficos)
+- `js/cine.js` + `css/cine.css`: kit comum a todas as páginas (abertura do título, conteúdo entrando ao rolar, grão, vinheta, Lenis e transição entre páginas).
+- `js/cena-*.js` + `css/cena-*.css`: a cena própria de cada página (carrossel de projetos no início, linha do tempo na trajetória, foto na página sobre, Flip nos filtros, glitch no laboratório, ímã e letreiro no contato, "sinal perdido" na 404).
+- Tudo respeita o "reduzir movimento" do sistema e tem versão simplificada no celular.
 
 ## Páginas
 | Página | O que tem |
@@ -45,6 +57,13 @@ O `fetch` do JSON não funciona abrindo o `index.html` com dois cliques. Use um 
 ```
 *.html              páginas (ver tabela acima)
 css/style.css       visual (identidade "HUD": painéis holográficos)
+css/cine.css        kit cinematográfico comum (grão, vinheta, abertura, transições)
+css/idioma.css      chavinha de idioma e grade do cabeçalho
+css/cena-*.css      visual da cena de cada página
+js/cine.js          kit cinematográfico comum (Lenis, abertura, revelar ao rolar)
+js/cena-*.js        cena de cada página
+js/traducoes.js     textos pt/en
+js/idioma.js        troca de idioma
 js/main.js          lê o JSON e monta os cards (e os filtros, se a página tiver)
 js/hud.js           efeitos: abertura, brilho/inclinação dos painéis e fundo animado
 js/erros.js         testes do laboratório de erros

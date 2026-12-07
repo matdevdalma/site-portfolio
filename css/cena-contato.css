@@ -1,0 +1,59 @@
+/* =========================================================
+   CENA de "Contato": cards magnéticos + letreiro de créditos finais.
+   ========================================================= */
+
+/* O letreiro ocupa a largura da tela toda; "clip" corta a sobra sem criar barra de rolagem */
+body {
+  overflow-x: clip;
+}
+
+/* ---------- Cards magnéticos ---------- */
+/* "translate" é uma propriedade separada de "transform": assim o ímã não briga
+   com a inclinação do .painel (que usa transform) */
+.contato {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 0.35s ease-out, transform 0.2s ease-out, border-color 0.2s, box-shadow 0.2s;
+}
+
+/* O texto de dentro anda o dobro: dá sensação de profundidade */
+.contato-valor {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 0.35s ease-out;
+}
+
+/* Cards começam invisíveis e entram em sequência (o JS revela) */
+.cine .contatos > li {
+  opacity: 0;
+}
+
+/* ---------- Letreiro ---------- */
+.ct-letreiro {
+  width: 100vw;
+  margin: 3rem 0 0 calc(50% - 50vw); /* sai do container e encosta nas bordas da tela */
+  padding-block: 1.5rem;
+  overflow: hidden;
+  border-block: 1px solid var(--cor-hud-fraca);
+}
+
+.ct-trilha {
+  display: flex;
+  width: max-content; /* largura = o texto inteiro, sem quebrar linha */
+}
+
+.ct-trilha span {
+  padding-right: 0.3em;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cor-hud);
+}
+
+.ct-trilha i {
+  font-style: normal;
+  color: var(--cor-hud);
+  -webkit-text-stroke: 0;
+}

@@ -1,0 +1,111 @@
+/* =========================================================
+   CENA de "Estudos e trabalhos": linha do tempo que se desenha com o scroll.
+   Sem JS (ou com "reduzir movimento"), tudo aparece aceso e parado.
+   ========================================================= */
+
+/* Celular: só a linha do tempo. Computador: ano grande à esquerda + linha à direita */
+.tl-palco {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+.tl-ano {
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .tl-palco {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  }
+
+  /* sticky: o ano "gruda" na tela enquanto a linha do tempo passa ao lado */
+  .tl-ano {
+    display: block;
+    position: sticky;
+    top: 35vh;
+    align-self: start;
+  }
+}
+
+.tl-ano-mascara {
+  display: block;
+  overflow: hidden;            /* o ano novo sobe de baixo, como no título */
+}
+
+#tl-ano {
+  display: inline-block;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cor-hud);   /* só o contorno */
+  text-shadow: 0 0 40px rgba(63, 216, 255, 0.25);
+}
+
+#tl-detalhe {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cor-texto-2);
+}
+
+/* ---------- A linha que se desenha ---------- */
+.tl-trilho {
+  position: relative;
+}
+
+/* Fica exatamente em cima da linha fraca (border-left do .linha-tempo) */
+.tl-progresso {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--cor-hud);
+  box-shadow: 0 0 10px var(--cor-hud);
+  transform-origin: top;       /* cresce de cima para baixo */
+  transform: scaleY(0);
+}
+
+.cine .tl-progresso {
+  display: block;
+}
+
+/* ---------- Itens apagados até a linha chegar (só com animação ligada) ---------- */
+.cine .tl-trilho .linha-tempo > li {
+  /* repete as transições do .painel (style.css) e soma a opacidade */
+  transition: opacity 0.6s, transform 0.2s ease-out, border-color 0.4s, box-shadow 0.4s;
+}
+
+.cine .tl-trilho .linha-tempo > li:not(.ativo) {
+  opacity: 0.35;
+}
+
+/* A bolinha começa fraca e acende */
+.cine .tl-trilho .periodo::before {
+  background: var(--cor-hud-fraca);
+  box-shadow: none;
+  transition: background 0.4s, box-shadow 0.4s, scale 0.4s;
+}
+
+.cine .tl-trilho .ativo .periodo::before {
+  background: var(--cor-hud);
+  box-shadow: 0 0 8px var(--cor-hud);
+}
+
+/* O item onde a linha está agora ganha destaque extra */
+.cine .tl-trilho .linha-tempo > li.atual {
+  border-color: var(--cor-hud);
+  box-shadow: 0 0 0 1px var(--cor-hud-fraca), 0 0 32px rgba(63, 216, 255, 0.2);
+}
+
+.cine .tl-trilho .atual .periodo::before {
+  scale: 1.5;
+  box-shadow: 0 0 14px var(--cor-hud);
+}

@@ -1,0 +1,30 @@
+/* =========================================================
+   CENA de "Sobre mim": foto que se revela e fica presa ao lado do texto.
+   ========================================================= */
+
+/* Moldura da foto: esconde o que passa da borda (para o parallax da imagem) */
+.sb-foto {
+  overflow: hidden;
+}
+
+.sb-foto img {
+  scale: 1.15; /* imagem um pouco maior que a moldura: folga para ela "flutuar" */
+}
+
+/* Computador: a foto gruda na tela enquanto o texto ao lado passa */
+@media (min-width: 52rem) {
+  .sobre .foto-perfil {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+/* Começa "fechada" de baixo para cima; o JS abre como uma cortina */
+.cine .sb-foto {
+  clip-path: inset(100% 0 0 0);
+}
+
+/* Parágrafos e itens do resumo entram um por um (o JS revela) */
+.cine .texto-longo p {
+  opacity: 0;
+}

@@ -1,0 +1,152 @@
+/* =========================================================
+   KIT CINEMA: a "pegada" cinematográfica compartilhada por todas as páginas.
+   Carregar depois do style.css. Usa as variáveis de lá (--cor-hud etc.).
+   ========================================================= */
+
+/* ---------- Utilidades ---------- */
+/* Texto só para leitor de tela: existe, mas não aparece */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Lenis (rolagem suave) controla o scroll: desliga o smooth do CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Atmosfera: vinheta + grão em toda página ---------- */
+#fundo {
+  z-index: -2; /* o canvas desce um andar para a vinheta ficar por cima dele */
+}
+
+/* Vinheta: bordas escuras, centro claro (como lente de cinema) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(5, 8, 13, 0.8) 100%);
+  pointer-events: none;
+}
+
+/* Grão de filme por cima de tudo (SVG gerado no próprio CSS, sem baixar imagem) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none; /* não atrapalha clicar */
+}
+
+/* ---------- Abertura de página (título gigante) ---------- */
+.cine-abertura {
+  padding-block: clamp(2rem, 7vh, 4.5rem) clamp(2rem, 5vh, 3rem);
+}
+
+.cine-rotulo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: none;
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cor-texto-2);
+}
+
+.cine-rotulo span:first-child {
+  color: var(--cor-hud);
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.cine-titulo {
+  margin: 1.25rem 0 1.5rem;
+  font-size: clamp(3rem, 11vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+
+/* Máscara: cada linha é uma "janela"; o texto sobe de baixo dela */
+.cine-mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.cine-mascara > span {
+  display: inline-block;
+}
+
+/* Cursor piscando no fim do título ("piscar" vem do style.css) */
+.cine-titulo b {
+  font-weight: inherit;
+  color: var(--cor-hud);
+  animation: piscar 1.2s steps(1) infinite;
+}
+
+/* Régua de 1px que "corre" da esquerda para a direita */
+.cine-regua {
+  height: 1px;
+  background: linear-gradient(90deg, var(--cor-hud), var(--cor-hud-fraca) 60%, transparent);
+  transform-origin: left;
+  transform: scaleX(var(--regua, 1));
+}
+
+/* ---------- Estado inicial (só com a classe "cine", posta no <head>) ---------- */
+/* Sem JS ou com "reduzir movimento", a classe não existe e tudo aparece normal */
+.cine .cine-mascara > span { transform: translateY(110%); }
+.cine .cine-rotulo { opacity: 0; }
+.cine .cine-regua { --regua: 0; }
+/* Tudo o que vem depois da abertura começa invisível e entra ao rolar */
+.cine .pagina > :not(.cine-abertura) { opacity: 0; }
+
+/* ---------- Transição entre páginas (View Transitions API) ---------- */
+/* Funciona no Chrome/Edge; nos outros navegadores a troca é normal, sem erro */
+@view-transition {
+  navigation: auto;
+}
+
+/* Cabeçalho e aviso ficam parados: só o conteúdo troca */
+.barra-topo { view-transition-name: topo; }
+.aviso-construcao { view-transition-name: aviso; }
+
+::view-transition-old(root) {
+  animation: cine-sai 0.3s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: cine-entra 0.45s ease-out both;
+}
+
+@keyframes cine-sai {
+  to { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes cine-entra {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* ---------- Quem pediu menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cine-titulo b { animation: none; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

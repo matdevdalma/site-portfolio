@@ -1,0 +1,508 @@
+/* =========================================================
+   Novo hero cinematográfico (página de teste index.html)
+   Usa as variáveis do style.css (--cor-hud, --fonte-titulo...).
+   Regra de ouro: só animamos transform e opacity (não travam).
+   ========================================================= */
+
+/* .sr-only, Lenis, grão e transição entre páginas ficam no cine.css (kit comum) */
+
+/* ---------- A cena ---------- */
+.hc {
+  position: relative;
+  isolation: isolate;            /* as camadas com z-index ficam presas aqui dentro */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* ~tela inteira, descontando aviso + cabeçalho. svh = altura real no celular */
+  min-height: max(34rem, calc(100svh - 6.5rem));
+  --hc-pad: clamp(1.25rem, 4vw, 2.5rem);
+  padding: var(--hc-pad);
+}
+
+.hc-conteudo {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+/* ---------- Camadas de fundo ---------- */
+/* Luz ciano: um círculo de gradiente que o JS move com o mouse */
+.hc-luz {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 216, 255, 0.16), rgba(63, 216, 255, 0.04) 40%, transparent 65%);
+  transform: translate(calc(50vw - 50%), calc(40svh - 50%)); /* começa no centro */
+  pointer-events: none;
+}
+
+/* Vinheta: escurece as bordas, foca o olho no meio (como lente de cinema) */
+.hc-vinheta {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(5, 8, 13, 0.85) 100%),
+    linear-gradient(to bottom, transparent 70%, var(--cor-fundo));
+  pointer-events: none;
+}
+
+/* ---------- Moldura: 4 cantoneiras ---------- */
+.hc-moldura i {
+  position: absolute;
+  z-index: 2;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0 solid var(--cor-hud);
+}
+.hc-moldura i:nth-child(1) { top: 1rem;    left: 1rem;  border-width: 1px 0 0 1px; }
+.hc-moldura i:nth-child(2) { top: 1rem;    right: 1rem; border-width: 1px 1px 0 0; }
+.hc-moldura i:nth-child(3) { bottom: 1rem; left: 1rem;  border-width: 0 0 1px 1px; }
+.hc-moldura i:nth-child(4) { bottom: 1rem; right: 1rem; border-width: 0 1px 1px 0; }
+
+/* ---------- Rótulos pequenos em caixa alta ---------- */
+.hc-topo,
+.hc-regua {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cor-texto-2);
+}
+
+.hc-topo span:first-child {
+  color: var(--cor-hud);
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+/* ---------- Título gigante ---------- */
+.hc-titulo {
+  margin: auto 0 0;               /* empurra o título para baixo do espaço livre */
+  font-size: clamp(3.5rem, 15vw, 13rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+
+/* A máscara: o que sair da caixa fica invisível */
+.hc-mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;         /* não corta a base das letras */
+}
+
+.hc-mascara > span {
+  display: inline-block;          /* transform só funciona em bloco/inline-block */
+}
+
+.hc-titulo b {
+  font-weight: inherit;
+  color: var(--cor-hud);
+  animation: piscar 1.2s steps(1) infinite; /* "piscar" vem do style.css */
+}
+
+/* ---------- Régua de 1px ---------- */
+.hc-regua {
+  position: relative;
+  padding-top: 0.75rem;
+}
+
+/* A linha é um pseudo-elemento: o JS anima o scaleX do .hc-regua::before via classe */
+.hc-regua::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--cor-hud), var(--cor-hud-fraca) 60%, transparent);
+  transform-origin: left;
+  transform: scaleX(var(--regua, 1));
+}
+
+/* ---------- Base: texto + ações ---------- */
+.hc-base {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: end;
+}
+
+@media (min-width: 52rem) {
+  .hc-base {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.hc-papel {
+  font-family: var(--fonte-mono);
+  font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+  color: var(--cor-hud);
+  margin-bottom: 0.5rem;
+}
+
+.hc-texto {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--cor-texto-2);
+}
+
+.hc-acoes .botoes {
+  margin: 0;
+}
+
+.hc-status {
+  margin-bottom: 0.75rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cor-ok);
+}
+
+.ponto-ok {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--cor-ok);
+  box-shadow: 0 0 8px var(--cor-ok);
+  vertical-align: middle;
+  animation: piscar 1.6s ease-in-out infinite;
+}
+
+/* ---------- Indicador "role" ---------- */
+.hc-rolar {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  translate: -50% 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cor-texto-2);
+  text-decoration: none;
+}
+
+.hc-rolar i {
+  width: 1px;
+  height: 2.5rem;
+  background: var(--cor-hud);
+  transform-origin: top;
+  animation: escorrer 2s ease-in-out infinite;
+}
+
+@keyframes escorrer {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* No celular o indicador disputa espaço com os botões: some */
+@media (max-width: 52rem) {
+  .hc-rolar { display: none; }
+}
+
+/* =========================================================
+   CENA 2: carrossel de projetos
+   Padrão (celular / sem animação): trilho que rola de lado com o dedo.
+   Com .modo-cine (computador + JS): o palco fica preso e o scroll move o trilho.
+   ========================================================= */
+.hc-projetos {
+  position: relative;
+  z-index: 2;
+  margin-top: 4rem;
+}
+
+.hcp-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+.hcp-topo h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hcp-lado {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+
+.hcp-contador {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--cor-texto-2);
+}
+
+.hcp-contador b {
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
+  color: var(--cor-hud);
+}
+
+.hcp-mais {
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+}
+
+/* O trilho: uma fileira de slides. O padding centraliza o primeiro e o último */
+.hcp-trilho {
+  --slide-w: min(85vw, 58rem);
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-inline: calc(-1 * var(--hc-pad)); /* encosta nas bordas da tela */
+  padding: 1.5rem calc(50% - var(--slide-w) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;   /* no celular, o slide "gruda" no centro */
+  perspective: 1400px;             /* dá profundidade ao girar os slides */
+  scrollbar-width: none;
+}
+
+.hcp-trilho::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Um slide ---------- */
+.slide {
+  position: relative;
+  flex: 0 0 var(--slide-w);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  scroll-snap-align: center;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-hud-fraca);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(63, 216, 255, 0.06);
+}
+
+/* Cantoneiras (mesmo truque do .painel do style.css) */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --c: var(--cor-hud);
+  --t: 16px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--t) 2px,
+    linear-gradient(var(--c), var(--c)) top left / 2px var(--t),
+    linear-gradient(var(--c), var(--c)) top right / var(--t) 2px,
+    linear-gradient(var(--c), var(--c)) top right / 2px var(--t),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--t) 2px,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px var(--t),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--t) 2px,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--t);
+  background-repeat: no-repeat;
+}
+
+/* A "tela" do projeto: a imagem é 20% mais larga para ter folga no parallax */
+.slide-midia {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.slide-midia img {
+  width: 120%;
+  max-width: none;
+  height: 100%;
+  margin-left: -10%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Linhas de tela antiga + sombra que funde a imagem com o texto */
+.slide-midia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(5, 8, 13, 0.18) 0 1px, transparent 1px 3px),
+    linear-gradient(to bottom, transparent 55%, rgba(5, 8, 13, 0.7));
+  pointer-events: none;
+}
+
+.slide-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.slide-info p {
+  margin: 0;
+}
+
+.slide-rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--cor-hud);
+}
+
+.slide h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+}
+
+.slide h3 a {
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.slide h3 a:hover {
+  color: var(--cor-hud);
+}
+
+/* Corta a descrição em 4 linhas para todos os slides terem o mesmo tamanho */
+.slide-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.95rem;
+  color: var(--cor-texto-2);
+}
+
+/* Computador: imagem à esquerda, texto à direita */
+@media (min-width: 52rem) {
+  .slide {
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: none;
+    height: min(58svh, 32rem);
+  }
+
+  .slide-midia {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .slide-midia::after {
+    background:
+      repeating-linear-gradient(0deg, rgba(5, 8, 13, 0.18) 0 1px, transparent 1px 3px),
+      linear-gradient(to right, transparent 60%, rgba(5, 8, 13, 0.75));
+  }
+}
+
+/* Barra de progresso e número gigante: só no modo cinema */
+.hcp-progresso,
+.hcp-numero {
+  display: none;
+}
+
+/* ---------- Modo cinema (o JS liga no computador) ---------- */
+.hc.modo-cine {
+  height: calc(100svh - var(--topo-h, 4rem)); /* tela menos o cabeçalho fixo */
+  min-height: 0;
+}
+
+.modo-cine .hc-projetos {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 3rem 0 2.5rem;
+}
+
+.modo-cine .hcp-topo {
+  padding-inline: 3.5rem;
+}
+
+.modo-cine .hcp-trilho {
+  margin: 0;
+  padding-block: 0;
+  overflow: visible;        /* quem move agora é o scroll vertical, via transform */
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.modo-cine .slide {
+  will-change: transform, opacity;
+}
+
+.modo-cine .hcp-progresso {
+  display: block;
+  height: 1px;
+  margin-inline: 3.5rem;
+  background: var(--cor-hud-fraca);
+}
+
+.modo-cine .hcp-progresso i {
+  display: block;
+  height: 100%;
+  background: var(--cor-hud);
+  box-shadow: 0 0 8px var(--cor-hud);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Número do projeto atual, enorme e só no contorno, atrás de tudo */
+.modo-cine .hcp-numero {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  right: 2.5rem;
+  top: 50%;
+  margin: 0;
+  translate: 0 -50%;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 48svh;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(63, 216, 255, 0.16);
+  pointer-events: none;
+}
+
+/* ---------- Estado inicial (só com a classe "cine", posta no <head>) ---------- */
+/* Sem JS ou com "reduzir movimento", nada disso vale e tudo aparece normal */
+.cine .hc-mascara > span { transform: translateY(110%); }
+.cine .hc-revela,
+.cine .hc-moldura i { opacity: 0; }
+.cine .hc-regua { --regua: 0; }
+
+/* ---------- Quem pediu menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hc-titulo b,
+  .ponto-ok,
+  .hc-rolar i {
+    animation: none;
+  }
+}

@@ -30,43 +30,69 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/hud.js" defer></script>
   <script src="js/atualizacao.js" defer></script>
+  <!-- Kit cinema: marca o <html> antes de pintar, para nada "piscar" antes da animação -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine');
+      setTimeout(() => {
+        if (!window.cineIniciado) document.documentElement.classList.remove('cine');
+      }, 4000);
+    }
+  </script>
+  <link rel="stylesheet" href="css/cine.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/cine.js" defer></script>
+  <link rel="stylesheet" href="css/cena-contato.css">
+  <script src="js/cena-contato.js" defer></script>
+  <link rel="stylesheet" href="css/idioma.css">
 </head>
-<body>
+<body data-pagina="contato">
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="boot" class="boot" aria-hidden="true" hidden>
     <ol id="boot-linhas"></ol>
-    <button type="button" tabindex="-1">pular ⏎</button>
+    <button type="button" tabindex="-1" data-i18n="comum.pular_boot">pular ⏎</button>
   </div>
 
-  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-link" href="#conteudo" data-i18n="comum.pular">Pular para o conteúdo</a>
 
   <p class="aviso-construcao">
-    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+    <span class="ponto-status" aria-hidden="true"></span> <span data-i18n="comum.aviso">site em construção · conteúdo sendo atualizado</span>
   </p>
 
   <header class="barra-topo">
     <div class="container barra-topo-conteudo">
       <div class="marca-bloco">
-        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
-        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início" data-i18n-aria="comum.marca_aria">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado"><span data-i18n="comum.atualizado">última atualização:</span> <time id="ultima-atualizacao">carregando…</time></p>
       </div>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Navegação principal" data-i18n-aria="comum.nav_aria">
         <ul class="menu">
-          <li><a href="index.html">início</a></li>
-          <li><a href="sobre.html">sobre mim</a></li>
-          <li><a href="projetos.html">projetos</a></li>
-          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
-          <li><a href="erros.html">erros</a></li>
-          <li><a href="contato.html" aria-current="page">contato</a></li>
+          <li><a href="index.html" data-i18n="comum.menu_inicio">início</a></li>
+          <li><a href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a></li>
+          <li><a href="projetos.html" data-i18n="comum.menu_projetos">projetos</a></li>
+          <li><a href="trajetoria.html" data-i18n="comum.menu_trajetoria">estudos e trabalhos</a></li>
+          <li><a href="erros.html" data-i18n="comum.menu_erros">erros</a></li>
+          <li><a href="contato.html" aria-current="page" data-i18n="comum.menu_contato">contato</a></li>
         </ul>
       </nav>
+      <!-- Chavinha de idioma (js/idioma.js). aria-checked="true" = inglês -->
+      <button type="button" class="chave-idioma" role="switch" aria-checked="false" aria-label="English">
+        <svg class="bandeira-pt" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27.5 10 15 18 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>
+        <span class="chave-trilho" aria-hidden="true"><span class="chave-bolinha"></span></span>
+        <svg class="bandeira-en" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="conteudo" class="container pagina">
-    <p class="comentario" aria-hidden="true">// 06_contato</p>
-    <h1>Como me contatar</h1>
-    <p>
+    <div class="cine-abertura">
+      <p class="cine-rotulo" aria-hidden="true"><span data-i18n="contato.rotulo">// 06_contato</span><span data-i18n="comum.rotulo_dir">matheus dalmacio · portfólio</span></p>
+      <h1 class="cine-titulo"><span class="cine-mascara"><span data-i18n="contato.titulo_1">Como me</span></span><span class="cine-mascara"><span class="destaque" data-i18n-html="contato.titulo_2">contatar<b aria-hidden="true">_</b></span></span></h1>
+      <div class="cine-regua" aria-hidden="true"></div>
+    </div>
+    <p data-i18n="contato.intro">
       Procuro estágio em desenvolvimento e dados. Também estou aberto a projetos de extensão
       e a trocas sobre JavaScript, dados e IA. O jeito mais rápido de falar comigo é por e-mail
       ou pelo LinkedIn.
@@ -76,7 +102,7 @@
     <ul class="contatos">
       <li>
         <a class="painel contato" href="mailto:matdevdalma@gmail.com">
-          <span class="rotulo">e-mail</span>
+          <span class="rotulo" data-i18n="erros.l5_email">e-mail</span>
           <span class="contato-valor">matdevdalma@gmail.com</span>
         </a>
       </li>
@@ -94,14 +120,25 @@
       </li>
     </ul>
 
-    <p class="contagem">// localização: Niterói / RJ</p>
+    <p class="contagem" data-i18n="contato.local">// localização: Niterói / RJ</p>
     <p class="botoes">
-      <a class="botao botao-cheio" href="assets/curriculo-matheus-dalmacio.pdf" download>baixar currículo (PDF)</a>
+      <a class="botao botao-cheio" href="assets/curriculo-matheus-dalmacio.pdf" download data-i18n="comum.curriculo">baixar currículo (PDF)</a>
     </p>
+
+    <!-- Letreiro de "créditos finais": o texto se repete 2x para o loop não ter emenda -->
+    <div class="ct-letreiro" aria-hidden="true">
+      <div class="ct-trilha">
+        <span data-i18n-html="contato.letreiro">vamos conversar <i>·</i> estágio <i>·</i> javascript + IA <i>·</i> </span>
+        <span data-i18n-html="contato.letreiro">vamos conversar <i>·</i> estágio <i>·</i> javascript + IA <i>·</i> </span>
+      </div>
+    </div>
   </main>
 
   <footer class="rodape container">
-    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+    <p data-i18n="comum.rodape">© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
   </footer>
+  <!-- Idioma: no fim do body, para trocar os textos antes dos outros scripts rodarem -->
+  <script src="js/traducoes.js"></script>
+  <script src="js/idioma.js"></script>
 </body>
 </html>

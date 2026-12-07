@@ -25,7 +25,23 @@
     "imagem": "assets/painel-sangue.jpg",
     "imagemAlt": "Tela inicial do painel: título 'Painel de sazonalidade dos níveis de sangue' com ilustração de hemácias num microscópio.",
     "github": "https://github.com/matdevdalma/painel-sangue",
-    "demo": "https://matdevdalma.github.io/painel-sangue/"
+    "demo": "https://matdevdalma.github.io/painel-sangue/",
+    "en": {
+      "titulo": "Blood supply seasonality dashboard",
+      "descricao": "Interactive dashboard that shows in which months blood supplies get critical and which blood types run short the most. A GRAN Faculdade extension project with a partner blood center (UN SDG 3).",
+      "problema": "Donations tend to happen only in emergencies, but supplies drop in predictable periods: summer, Carnival, winter and the holidays.",
+      "solucao": "A month-by-month dashboard with the typical supply level and the reason behind it, levels by blood type, a seasonal comparison and donation guidance, encouraging people to donate ahead of time.",
+      "status": {
+        "texto": "waiting for data from the blood center"
+      },
+      "aprendizados": "Separating data from the interface (dados.js) so validated information can come in without touching the code; translating the page into three languages; accessibility with keyboard, screen reader and light/dark mode.",
+      "ia": {
+        "eu": "I brought the topic and the information from the extension project with the blood center and led the project: I picked the \"bio-tech\" look among the options, asked for the animated ECG and for splitting \"where I donated\" from \"where to donate\", tested every version and came back with what needed to change. I also decided what not to change: the data only changes once the blood center validates it.",
+        "fez": "Wrote the code (HTML, CSS and JavaScript), the copy and the Spanish and English translations, and proposed a few visual styles for me to choose from.",
+        "corrigi": "The \"g\" in the title got cut off at the line break; the ECG ran too fast and showed an exact bpm, which I removed so it wouldn't look like real patient data (and I added an \"illustrative\" caption); I swapped the fonts, which didn't match the theme. I turned down suggestions to change the data: that depends on the blood center's validation."
+      },
+      "imagemAlt": "Dashboard home screen: title 'Blood level seasonality dashboard' with an illustration of red blood cells under a microscope."
+    }
   },
   {
     "titulo": "Chef Dalma · sushi para eventos",
@@ -52,7 +68,23 @@
     "imagem": "assets/sushi-com-dalma.jpg",
     "imagemAlt": "Tela inicial do site Chef Dalma: título 'Sushi artesanal do seu jeito' ao lado de um dragão sobre um sol vermelho.",
     "github": "https://github.com/matdevdalma/sushi-com-dalma",
-    "demo": "https://matdevdalma.github.io/sushi-com-dalma/"
+    "demo": "https://matdevdalma.github.io/sushi-com-dalma/",
+    "en": {
+      "titulo": "Chef Dalma · sushi for events",
+      "descricao": "Sales website for my sushi service for dinners at home, parties and weddings, with packages, menu, FAQ and contact via WhatsApp.",
+      "problema": "Quotes for private events happened one conversation at a time, always repeating the same answers: price per number of guests, how far in advance to book and service area.",
+      "solucao": "A website that shows packages by number of guests or number of pieces, the menu and common questions, and takes the customer straight to WhatsApp. Prices and menu live in a single data file.",
+      "status": {
+        "texto": "waiting for real prices and photos"
+      },
+      "aprendizados": "Turning a real business into a web product; centralizing business data so prices can be updated without touching the HTML; a light/dark theme saved in the browser.",
+      "ia": {
+        "eu": "The business is mine: I defined the brand (@chef.dalma, \"Shokunin Sushiman\"), the menu and the packages, and chose what the site had to answer based on the questions I kept repeating to customers on WhatsApp. I decided the order of the sections and reviewed the site page by page with screenshots, pointing out each problem.",
+        "fez": "Converted the previous version of the site to JavaScript with comments at my level, built the interactive layout (dragon, photo carousels) and reorganized the code when I asked.",
+        "corrigi": "The tree was cut off on mobile; sections didn't fit the screen and got misaligned when scrolling with Page Down; there were too many contact options scattered around, so I simplified everything into a single path to WhatsApp."
+      },
+      "imagemAlt": "Chef Dalma website home screen: title 'Handmade sushi your way' next to a dragon over a red sun."
+    }
   },
   {
     "titulo": "Cartão de visita digital",
@@ -80,7 +112,23 @@
     "imagem": "assets/cartao-visita.jpg",
     "imagemAlt": "Cartão de visita digital: foto de Matheus Dalmacio, cargo 'Motorista executivo' e botões Ligar, WhatsApp, Copiar Pix e Salvar contato.",
     "github": "https://github.com/matdevdalma/cartao-matheus-dalmacio",
-    "demo": "https://matdevdalma.github.io/cartao-matheus-dalmacio/"
+    "demo": "https://matdevdalma.github.io/cartao-matheus-dalmacio/",
+    "en": {
+      "titulo": "Digital business card",
+      "descricao": "A one-page business card for my executive driver service. Customers can call, message on WhatsApp or copy the Pix payment key with one tap, and see the services offered.",
+      "problema": "Phone number, Pix key and the list of services were sent to each customer one by one, by message or on a paper card.",
+      "solucao": "A lightweight, mobile-first page shared by link or QR code, with quick-action buttons, a ready-made WhatsApp message, services and highlights, in Portuguese and English.",
+      "status": {
+        "texto": "published"
+      },
+      "aprendizados": "Copying text with the Clipboard API and having a plan B when it isn't available; switching language and theme without reloading, saving the choice in localStorage; applying the theme before the page is drawn so the screen doesn't 'flash'.",
+      "ia": {
+        "eu": "The service is mine: I defined the content, the services, the palette (emerald green with brass) and the buttons customers need. I always tested on my phone, on the live site, which is where the card is actually used, and came back with what didn't work.",
+        "fez": "Wrote the code, the language and theme switch and the copy-Pix button with a plan B for browsers without the Clipboard API.",
+        "corrigi": "The \"Save contact\" button downloaded a contact file that didn't work on phones: I removed it, and later it came back as a shortcut to the dialer. A gray block also showed up on the Pix button on mobile, and the photo shape went through a few attempts until it was round again."
+      },
+      "imagemAlt": "Digital business card: photo of Matheus Dalmacio, title 'Executive driver' and the buttons Call, WhatsApp, Copy Pix and Save contact."
+    }
   },
   {
     "titulo": "SecureLab · laboratório de segurança web",
@@ -109,6 +157,22 @@
     },
     "imagem": "assets/securelab.jpg",
     "imagemAlt": "Tela inicial do SecureLab: título 'Ataque. Veja quebrar. Veja a correção.', seletor Vulnerável/Seguro e os módulos Cadastro e login, Cofre de senhas e Painel admin com seus ataques.",
-    "github": "https://github.com/matdevdalma/securelab"
+    "github": "https://github.com/matdevdalma/securelab",
+    "en": {
+      "titulo": "SecureLab · web security lab",
+      "descricao": "A site where every feature exists in two versions: one with real OWASP Top 10 flaws and one that's fixed. You run the attack, watch it work, switch to secure mode and watch it get blocked.",
+      "problema": "Flaws like SQL injection, poorly stored passwords and broken access control are still among the most common, and just reading about them doesn't show how they happen or how to fix them.",
+      "solucao": "Three modules (login, password vault and admin panel), each with the vulnerable and the fixed version side by side, and a button that runs the attack from the browser. Every attack is also an automated test: it must work on the vulnerable version and fail on the secure one.",
+      "status": {
+        "texto": "3 of 5 modules done"
+      },
+      "aprendizados": "Password hashing with argon2id and salt; parameterized queries; JWT with a rotating refresh token in an httpOnly cookie; rate limiting and account lockout; AES-256-GCM encryption; RBAC and an audit log; 60 tests that prove each attack and each fix.",
+      "ia": {
+        "eu": "I asked for a project focused on back-end and security and decided the format: a single site with the vulnerable and the fixed version side by side. I defined the stack (TypeScript and React) and the scope in phases, tested every attack in the browser, and I study each part with lessons and flashcards so I can explain it.",
+        "fez": "Wrote the code for the API, the site and the 60 tests, proposed the attacks for each module and gave me a lesson on each concept, which became study material with flashcards.",
+        "corrigi": "The tests found a bug in the lab itself: the log didn't record when a regular account promoted itself to admin, because the role was checked after the change. One API error message came out in English and was translated."
+      },
+      "imagemAlt": "SecureLab home screen: title 'Attack. Watch it break. See the fix.', a Vulnerable/Secure switch and the modules Sign-up and login, Password vault and Admin panel with their attacks."
+    }
   }
 ]

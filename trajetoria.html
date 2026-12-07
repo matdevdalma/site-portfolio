@@ -30,119 +30,160 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/hud.js" defer></script>
   <script src="js/atualizacao.js" defer></script>
+  <!-- Kit cinema: marca o <html> antes de pintar, para nada "piscar" antes da animação -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine');
+      setTimeout(() => {
+        if (!window.cineIniciado) document.documentElement.classList.remove('cine');
+      }, 4000);
+    }
+  </script>
+  <link rel="stylesheet" href="css/cine.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/cine.js" defer></script>
+  <!-- Cena própria desta página (depois do cine.js, porque usa as ferramentas dele) -->
+  <link rel="stylesheet" href="css/cena-trajetoria.css">
+  <script src="js/cena-trajetoria.js" defer></script>
+  <link rel="stylesheet" href="css/idioma.css">
 </head>
-<body>
+<body data-pagina="trajetoria">
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="boot" class="boot" aria-hidden="true" hidden>
     <ol id="boot-linhas"></ol>
-    <button type="button" tabindex="-1">pular ⏎</button>
+    <button type="button" tabindex="-1" data-i18n="comum.pular_boot">pular ⏎</button>
   </div>
 
-  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-link" href="#conteudo" data-i18n="comum.pular">Pular para o conteúdo</a>
 
   <p class="aviso-construcao">
-    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+    <span class="ponto-status" aria-hidden="true"></span> <span data-i18n="comum.aviso">site em construção · conteúdo sendo atualizado</span>
   </p>
 
   <header class="barra-topo">
     <div class="container barra-topo-conteudo">
       <div class="marca-bloco">
-        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
-        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início" data-i18n-aria="comum.marca_aria">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado"><span data-i18n="comum.atualizado">última atualização:</span> <time id="ultima-atualizacao">carregando…</time></p>
       </div>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Navegação principal" data-i18n-aria="comum.nav_aria">
         <ul class="menu">
-          <li><a href="index.html">início</a></li>
-          <li><a href="sobre.html">sobre mim</a></li>
-          <li><a href="projetos.html">projetos</a></li>
-          <li><a href="trajetoria.html" aria-current="page">estudos e trabalhos</a></li>
-          <li><a href="erros.html">erros</a></li>
-          <li><a href="contato.html">contato</a></li>
+          <li><a href="index.html" data-i18n="comum.menu_inicio">início</a></li>
+          <li><a href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a></li>
+          <li><a href="projetos.html" data-i18n="comum.menu_projetos">projetos</a></li>
+          <li><a href="trajetoria.html" aria-current="page" data-i18n="comum.menu_trajetoria">estudos e trabalhos</a></li>
+          <li><a href="erros.html" data-i18n="comum.menu_erros">erros</a></li>
+          <li><a href="contato.html" data-i18n="comum.menu_contato">contato</a></li>
         </ul>
       </nav>
+      <!-- Chavinha de idioma (js/idioma.js). aria-checked="true" = inglês -->
+      <button type="button" class="chave-idioma" role="switch" aria-checked="false" aria-label="English">
+        <svg class="bandeira-pt" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27.5 10 15 18 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>
+        <span class="chave-trilho" aria-hidden="true"><span class="chave-bolinha"></span></span>
+        <svg class="bandeira-en" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>
+      </button>
     </div>
   </header>
 
   <!-- Currículo em formato de página. Sem telefone: contato só por e-mail e LinkedIn -->
   <main id="conteudo" class="container pagina">
-    <p class="comentario" aria-hidden="true">// 03_estudos_e_trabalhos</p>
-    <h1>Estudos e trabalhos</h1>
+    <div class="cine-abertura">
+      <p class="cine-rotulo" aria-hidden="true"><span data-i18n="trajetoria.rotulo">// 03_estudos_e_trabalhos</span><span data-i18n="comum.rotulo_dir">matheus dalmacio · portfólio</span></p>
+      <h1 class="cine-titulo"><span class="cine-mascara"><span data-i18n="trajetoria.titulo_1">Estudos e</span></span><span class="cine-mascara"><span class="destaque" data-i18n-html="trajetoria.titulo_2">trabalhos<b aria-hidden="true">_</b></span></span></h1>
+      <div class="cine-regua" aria-hidden="true"></div>
+    </div>
 
     <div class="painel painel-texto destaque-texto">
-      <p>
+      <p data-i18n="trajetoria.intro">
         Hoje divido a semana entre a faculdade, o volante, os eventos de sushi e os meus projetos.
         Não é a rotina mais fácil, mas é a que escolhi para chegar à tecnologia sem parar de trabalhar.
         Cada período da faculdade e cada projeto publicado aqui é um passo concreto nessa direção.
       </p>
     </div>
     <p class="botoes">
-      <a class="botao botao-cheio" href="assets/curriculo-matheus-dalmacio.pdf" download>baixar currículo (PDF)</a>
+      <a class="botao botao-cheio" href="assets/curriculo-matheus-dalmacio.pdf" download data-i18n="comum.curriculo">baixar currículo (PDF)</a>
     </p>
 
     <section aria-labelledby="titulo-experiencia">
-      <p class="comentario" aria-hidden="true">// experiencia</p>
-      <h2 id="titulo-experiencia">Experiência</h2>
+      <p class="comentario" aria-hidden="true" data-i18n="trajetoria.exp_comentario">// experiencia</p>
+      <h2 id="titulo-experiencia" data-i18n="trajetoria.exp_titulo">Experiência</h2>
+      <!-- CENA: palco da linha do tempo. À esquerda, o ano preso na tela (sticky);
+           à direita, a linha que se desenha com o scroll (o JS liga tudo) -->
+      <div class="tl-palco">
+        <div class="tl-ano" aria-hidden="true">
+          <span class="tl-ano-mascara"><span id="tl-ano" data-i18n="trajetoria.atual">atual</span></span>
+          <small id="tl-detalhe">atual · 01 / 04</small>
+        </div>
+        <div class="tl-trilho">
+          <span class="tl-progresso" aria-hidden="true"></span>
       <ol class="linha-tempo">
         <li class="painel">
-          <p class="periodo">atual</p>
-          <h3>Chef Dalma · sushiman e empreendedor</h3>
-          <p>Sushi para jantares em casa, festas e casamentos: orçamentos, planejamento dos eventos e atendimento direto ao cliente. Também fiz o site de vendas do serviço.</p>
+          <p class="periodo" data-i18n="trajetoria.atual">atual</p>
+          <h3 data-i18n="trajetoria.exp1_titulo">Chef Dalma · sushiman e empreendedor</h3>
+          <p data-i18n="trajetoria.exp1_texto">Sushi para jantares em casa, festas e casamentos: orçamentos, planejamento dos eventos e atendimento direto ao cliente. Também fiz o site de vendas do serviço.</p>
         </li>
         <li class="painel">
-          <p class="periodo">atual</p>
-          <h3>Motorista de aplicativo · Uber</h3>
-          <p>Trabalho pela cidade do Rio de Janeiro, conciliado com a faculdade e os projetos. Atendimento a passageiros, pontualidade e organização da própria agenda.</p>
+          <p class="periodo" data-i18n="trajetoria.atual">atual</p>
+          <h3 data-i18n="trajetoria.exp2_titulo">Motorista de aplicativo · Uber</h3>
+          <p data-i18n="trajetoria.exp2_texto">Trabalho pela cidade do Rio de Janeiro, conciliado com a faculdade e os projetos. Atendimento a passageiros, pontualidade e organização da própria agenda.</p>
         </li>
         <li class="painel">
           <p class="periodo">2018 – 2020</p>
-          <h3>Orikiro Sushi Delivery · assistente administrativo</h3>
-          <p>Controle operacional de pedidos, organização de rotinas administrativas, atendimento ao cliente e resolução ágil de imprevistos na operação diária.</p>
+          <h3 data-i18n="trajetoria.exp3_titulo">Orikiro Sushi Delivery · assistente administrativo</h3>
+          <p data-i18n="trajetoria.exp3_texto">Controle operacional de pedidos, organização de rotinas administrativas, atendimento ao cliente e resolução ágil de imprevistos na operação diária.</p>
         </li>
         <li class="painel">
           <p class="periodo">2016 – 2018</p>
-          <h3>Diex Comércio Exterior · assistente administrativo</h3>
-          <p>Conferência de documentos, alimentação de planilhas e sistemas internos, controle de arquivos e suporte às rotinas de comércio exterior.</p>
+          <h3 data-i18n="trajetoria.exp4_titulo">Diex Comércio Exterior · assistente administrativo</h3>
+          <p data-i18n="trajetoria.exp4_texto">Conferência de documentos, alimentação de planilhas e sistemas internos, controle de arquivos e suporte às rotinas de comércio exterior.</p>
         </li>
       </ol>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="titulo-formacao">
-      <p class="comentario" aria-hidden="true">// formacao</p>
-      <h2 id="titulo-formacao">Formação</h2>
+      <p class="comentario" aria-hidden="true" data-i18n="trajetoria.form_comentario">// formacao</p>
+      <h2 id="titulo-formacao" data-i18n="trajetoria.form_titulo">Formação</h2>
       <ul class="painel lista-estudos">
-        <li><span class="tag">cursando</span> Tecnólogo em Análise e Desenvolvimento de Sistemas · GRAN Faculdade (2025–2028)</li>
-        <li><span class="tag tag-ok">concluído</span> Ensino Médio Técnico em Estruturas Navais · ETE Henrique Lage – FAETEC (2014–2017)</li>
+        <li><span class="tag" data-i18n="trajetoria.tag_cursando">cursando</span> <span data-i18n="trajetoria.form1">Tecnólogo em Análise e Desenvolvimento de Sistemas · GRAN Faculdade (2025–2028)</span></li>
+        <li><span class="tag tag-ok" data-i18n="trajetoria.tag_concluido">concluído</span> <span data-i18n="trajetoria.form2">Ensino Médio Técnico em Estruturas Navais · ETE Henrique Lage – FAETEC (2014–2017)</span></li>
       </ul>
     </section>
 
     <section aria-labelledby="titulo-estudos">
-      <p class="comentario" aria-hidden="true">// estudos</p>
-      <h2 id="titulo-estudos">Estudos</h2>
+      <p class="comentario" aria-hidden="true" data-i18n="trajetoria.est_comentario">// estudos</p>
+      <h2 id="titulo-estudos" data-i18n="trajetoria.est_titulo">Estudos</h2>
       <ul class="painel lista-estudos">
-        <li><span class="tag">em andamento</span> JavaScript: lógica, DOM, eventos, fetch e async/await</li>
-        <li><span class="tag">em andamento</span> Python com Pandas para manipulação de dados</li>
-        <li><span class="tag">em andamento</span> Git e GitHub: versionamento e organização de repositórios</li>
-        <li><span class="tag">em andamento</span> Desenvolvimento assistido por IA: escrever instruções, revisar e testar o código gerado</li>
-        <li><span class="tag tag-neutra">estudado</span> Node.js: contador de palavras em linha de comando com leitura e escrita de arquivos (2025)</li>
-        <li><span class="tag tag-neutra">estudado</span> C#: noções de back-end</li>
+        <li><span class="tag" data-i18n="trajetoria.tag_andamento">em andamento</span> <span data-i18n="trajetoria.est1">JavaScript: lógica, DOM, eventos, fetch e async/await</span></li>
+        <li><span class="tag" data-i18n="trajetoria.tag_andamento">em andamento</span> <span data-i18n="trajetoria.est2">Python com Pandas para manipulação de dados</span></li>
+        <li><span class="tag" data-i18n="trajetoria.tag_andamento">em andamento</span> <span data-i18n="trajetoria.est3">Git e GitHub: versionamento e organização de repositórios</span></li>
+        <li><span class="tag" data-i18n="trajetoria.tag_andamento">em andamento</span> <span data-i18n="trajetoria.est4">Desenvolvimento assistido por IA: escrever instruções, revisar e testar o código gerado</span></li>
+        <li><span class="tag tag-neutra" data-i18n="trajetoria.tag_estudado">estudado</span> <span data-i18n="trajetoria.est5">Node.js: contador de palavras em linha de comando com leitura e escrita de arquivos (2025)</span></li>
+        <li><span class="tag tag-neutra" data-i18n="trajetoria.tag_estudado">estudado</span> <span data-i18n="trajetoria.est6">C#: noções de back-end</span></li>
       </ul>
     </section>
 
     <section aria-labelledby="titulo-competencias">
-      <p class="comentario" aria-hidden="true">// competencias</p>
-      <h2 id="titulo-competencias">Competências</h2>
+      <p class="comentario" aria-hidden="true" data-i18n="trajetoria.comp_comentario">// competencias</p>
+      <h2 id="titulo-competencias" data-i18n="trajetoria.comp_titulo">Competências</h2>
       <dl class="painel resumo">
-        <div><dt>javascript</dt><dd>DOM e eventos, fetch e async/await, arrays e objetos (map, filter, reduce), JSON, localStorage</dd></div>
-        <div><dt>front-end</dt><dd>HTML semântico, CSS (Grid, Flexbox, variáveis, temas claro/escuro), layout responsivo, acessibilidade, páginas em vários idiomas</dd></div>
-        <div><dt>dados</dt><dd>Python com Pandas (básico), organização de dados separada da interface</dd></div>
-        <div><dt>ferramentas</dt><dd>Git, GitHub, GitHub Pages, VS Code, Claude (IA)</dd></div>
-        <div><dt>além do código</dt><dd>atendimento ao cliente, rotinas administrativas, orçamentos e organização de eventos</dd></div>
+        <div><dt>javascript</dt><dd data-i18n="trajetoria.comp1">DOM e eventos, fetch e async/await, arrays e objetos (map, filter, reduce), JSON, localStorage</dd></div>
+        <div><dt>front-end</dt><dd data-i18n="trajetoria.comp2">HTML semântico, CSS (Grid, Flexbox, variáveis, temas claro/escuro), layout responsivo, acessibilidade, páginas em vários idiomas</dd></div>
+        <div><dt data-i18n="trajetoria.dt_dados">dados</dt><dd data-i18n="trajetoria.comp3">Python com Pandas (básico), organização de dados separada da interface</dd></div>
+        <div><dt data-i18n="trajetoria.dt_ferramentas">ferramentas</dt><dd data-i18n="trajetoria.comp4">Git, GitHub, GitHub Pages, VS Code, Claude (IA)</dd></div>
+        <div><dt data-i18n="trajetoria.dt_alem">além do código</dt><dd data-i18n="trajetoria.comp5">atendimento ao cliente, rotinas administrativas, orçamentos e organização de eventos</dd></div>
       </dl>
     </section>
   </main>
 
   <footer class="rodape container">
-    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+    <p data-i18n="comum.rodape">© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
   </footer>
+  <!-- Idioma: no fim do body, para trocar os textos antes dos outros scripts rodarem -->
+  <script src="js/traducoes.js"></script>
+  <script src="js/idioma.js"></script>
 </body>
 </html>

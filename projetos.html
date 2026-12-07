@@ -31,61 +31,92 @@
   <script src="js/main.js" defer></script>
   <script src="js/hud.js" defer></script>
   <script src="js/atualizacao.js" defer></script>
+  <!-- Kit cinema: marca o <html> antes de pintar, para nada "piscar" antes da animação -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine');
+      setTimeout(() => {
+        if (!window.cineIniciado) document.documentElement.classList.remove('cine');
+      }, 4000);
+    }
+  </script>
+  <link rel="stylesheet" href="css/cine.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/cine.js" defer></script>
+  <!-- Flip: plugin do GSAP que anima elementos de uma posição para outra -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <link rel="stylesheet" href="css/cena-projetos.css">
+  <script src="js/cena-projetos.js" defer></script>
+  <link rel="stylesheet" href="css/idioma.css">
 </head>
-<body>
+<body data-pagina="projetos">
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="boot" class="boot" aria-hidden="true" hidden>
     <ol id="boot-linhas"></ol>
-    <button type="button" tabindex="-1">pular ⏎</button>
+    <button type="button" tabindex="-1" data-i18n="comum.pular_boot">pular ⏎</button>
   </div>
 
-  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-link" href="#conteudo" data-i18n="comum.pular">Pular para o conteúdo</a>
 
   <p class="aviso-construcao">
-    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+    <span class="ponto-status" aria-hidden="true"></span> <span data-i18n="comum.aviso">site em construção · conteúdo sendo atualizado</span>
   </p>
 
   <header class="barra-topo">
     <div class="container barra-topo-conteudo">
       <div class="marca-bloco">
-        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
-        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início" data-i18n-aria="comum.marca_aria">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado"><span data-i18n="comum.atualizado">última atualização:</span> <time id="ultima-atualizacao">carregando…</time></p>
       </div>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Navegação principal" data-i18n-aria="comum.nav_aria">
         <ul class="menu">
-          <li><a href="index.html">início</a></li>
-          <li><a href="sobre.html">sobre mim</a></li>
-          <li><a href="projetos.html" aria-current="page">projetos</a></li>
-          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
-          <li><a href="erros.html">erros</a></li>
-          <li><a href="contato.html">contato</a></li>
+          <li><a href="index.html" data-i18n="comum.menu_inicio">início</a></li>
+          <li><a href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a></li>
+          <li><a href="projetos.html" aria-current="page" data-i18n="comum.menu_projetos">projetos</a></li>
+          <li><a href="trajetoria.html" data-i18n="comum.menu_trajetoria">estudos e trabalhos</a></li>
+          <li><a href="erros.html" data-i18n="comum.menu_erros">erros</a></li>
+          <li><a href="contato.html" data-i18n="comum.menu_contato">contato</a></li>
         </ul>
       </nav>
+      <!-- Chavinha de idioma (js/idioma.js). aria-checked="true" = inglês -->
+      <button type="button" class="chave-idioma" role="switch" aria-checked="false" aria-label="English">
+        <svg class="bandeira-pt" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27.5 10 15 18 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>
+        <span class="chave-trilho" aria-hidden="true"><span class="chave-bolinha"></span></span>
+        <svg class="bandeira-en" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="conteudo" class="container pagina">
-    <p class="comentario" aria-hidden="true">// 02_projetos</p>
-    <h1>Projetos</h1>
-    <p>
+    <div class="cine-abertura">
+      <p class="cine-rotulo" aria-hidden="true"><span data-i18n="projetos.rotulo">// 02_projetos</span><span data-i18n="comum.rotulo_dir">matheus dalmacio · portfólio</span></p>
+      <h1 class="cine-titulo"><span class="cine-mascara"><span class="destaque" data-i18n-html="projetos.titulo">Projetos<b aria-hidden="true">_</b></span></span></h1>
+      <div class="cine-regua" aria-hidden="true"></div>
+    </div>
+    <p data-i18n="projetos.p1">
       Cada projeto mostra o problema, a solução e o que aprendi. Clique na imagem ou no título
       para abrir o projeto publicado, ou em "código" para ver o repositório no GitHub.
     </p>
-    <p>
+    <p data-i18n="projetos.p2">
       Construo com IA como ferramenta: eu defino o problema e o que construir, guio cada versão,
       testo e aponto o que corrigir. O código foi escrito pela IA, e cada card conta qual foi a
       parte de cada um. Hoje estudo o código de cada projeto para conseguir explicar cada parte.
     </p>
 
     <!-- O main.js cria os botões de filtro e os cards a partir de data/projetos.json -->
-    <div id="filtros" class="filtros" role="group" aria-label="Filtrar projetos por categoria"></div>
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar projetos por categoria" data-i18n-aria="projetos.filtros_aria"></div>
     <!-- aria-live: o leitor de tela anuncia quando esse texto muda (ex.: ao filtrar) -->
     <p id="contagem" class="contagem" aria-live="polite"></p>
     <div id="lista-projetos" class="grade-projetos"></div>
   </main>
 
   <footer class="rodape container">
-    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+    <p data-i18n="comum.rodape">© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
   </footer>
+  <!-- Idioma: no fim do body, para trocar os textos antes dos outros scripts rodarem -->
+  <script src="js/traducoes.js"></script>
+  <script src="js/idioma.js"></script>
 </body>
 </html>

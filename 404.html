@@ -31,54 +31,82 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/hud.js" defer></script>
   <script src="js/atualizacao.js" defer></script>
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine');
+      setTimeout(() => {
+        if (!window.cineIniciado) document.documentElement.classList.remove('cine');
+      }, 4000);
+    }
+  </script>
+  <link rel="stylesheet" href="css/cine.css">
+  <link rel="stylesheet" href="css/cena-404.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/cine.js" defer></script>
+  <script src="js/cena-404.js" defer></script>
+  <link rel="stylesheet" href="css/idioma.css">
 </head>
-<body>
+<body data-pagina="404">
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="boot" class="boot" aria-hidden="true" hidden>
     <ol id="boot-linhas"></ol>
-    <button type="button" tabindex="-1">pular ⏎</button>
+    <button type="button" tabindex="-1" data-i18n="comum.pular_boot">pular ⏎</button>
   </div>
 
-  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-link" href="#conteudo" data-i18n="comum.pular">Pular para o conteúdo</a>
 
   <header class="barra-topo">
     <div class="container barra-topo-conteudo">
       <div class="marca-bloco">
-        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
-        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início" data-i18n-aria="comum.marca_aria">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado"><span data-i18n="comum.atualizado">última atualização:</span> <time id="ultima-atualizacao">carregando…</time></p>
       </div>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Navegação principal" data-i18n-aria="comum.nav_aria">
         <ul class="menu">
-          <li><a href="index.html">início</a></li>
-          <li><a href="sobre.html">sobre mim</a></li>
-          <li><a href="projetos.html">projetos</a></li>
-          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
-          <li><a href="erros.html">erros</a></li>
-          <li><a href="contato.html">contato</a></li>
+          <li><a href="index.html" data-i18n="comum.menu_inicio">início</a></li>
+          <li><a href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a></li>
+          <li><a href="projetos.html" data-i18n="comum.menu_projetos">projetos</a></li>
+          <li><a href="trajetoria.html" data-i18n="comum.menu_trajetoria">estudos e trabalhos</a></li>
+          <li><a href="erros.html" data-i18n="comum.menu_erros">erros</a></li>
+          <li><a href="contato.html" data-i18n="comum.menu_contato">contato</a></li>
         </ul>
       </nav>
+      <!-- Chavinha de idioma (js/idioma.js). aria-checked="true" = inglês -->
+      <button type="button" class="chave-idioma" role="switch" aria-checked="false" aria-label="English">
+        <svg class="bandeira-pt" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27.5 10 15 18 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>
+        <span class="chave-trilho" aria-hidden="true"><span class="chave-bolinha"></span></span>
+        <svg class="bandeira-en" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="conteudo" class="container erro-404">
-    <p class="comentario" aria-hidden="true">// erro: HTTP 404</p>
-    <p class="codigo" aria-hidden="true">404</p>
-    <h1>Página não encontrada</h1>
-    <p>O endereço <span class="caminho" id="caminho">que você abriu</span> não existe por aqui. Pode ser um link antigo ou um erro de digitação.</p>
+    <p class="comentario" aria-hidden="true" data-i18n="404.comentario">// erro: HTTP 404</p>
+    <div class="sinal" aria-hidden="true">
+      <p class="codigo" data-text="404">404</p>
+      <p class="sinal-status" data-i18n-html="404.status">sinal perdido · procurando rota<span>...</span></p>
+    </div>
+    <h1 data-i18n="404.titulo">Página não encontrada</h1>
+    <p><span data-i18n="404.endereco_a">O endereço</span> <span class="caminho" id="caminho">que você abriu</span> <span data-i18n="404.endereco_b">não existe por aqui. Pode ser um link antigo ou um erro de digitação.</span></p>
     <p class="botoes">
-      <a class="botao botao-cheio" href="index.html">voltar ao início</a>
-      <a class="botao" href="projetos.html">ver projetos</a>
-      <a class="botao" href="erros.html">ver outros erros tratados</a>
+      <a class="botao botao-cheio" href="index.html" data-i18n="404.voltar">voltar ao início</a>
+      <a class="botao" href="projetos.html" data-i18n="comum.ver_projetos">ver projetos</a>
+      <a class="botao" href="erros.html" data-i18n="404.outros">ver outros erros tratados</a>
     </p>
   </main>
 
   <footer class="rodape container">
-    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+    <p data-i18n="comum.rodape">© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
   </footer>
 
   <script>
     // Mostra o endereço que a pessoa tentou abrir. textContent: nunca interpreta como HTML
     document.getElementById('caminho').textContent = '"' + decodeURIComponent(location.pathname) + '"';
   </script>
+  <!-- Idioma: no fim do body, para trocar os textos antes dos outros scripts rodarem -->
+  <script src="js/traducoes.js"></script>
+  <script src="js/idioma.js"></script>
 </body>
 </html>

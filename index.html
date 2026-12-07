@@ -19,92 +19,172 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Matheus Dalmacio · Portfólio</title>
 
-  <!-- Fontes: Oswald (títulos) e JetBrains Mono (detalhes/código) -->
+  <!-- Antes de tudo: marca o <html> com "cine" para o CSS esconder o que vai ser revelado.
+       Assim o título não "pisca" visível antes da animação começar.
+       Se em 4s a animação não tiver iniciado (CDN fora do ar), mostra tudo de volta. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine');
+      setTimeout(() => {
+        if (!window.cineIniciado) document.documentElement.classList.remove('cine');
+      }, 4000);
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oswald:wght@500;700&display=swap">
-
-  <!-- Ícone da aba do navegador (MD_) e do atalho na tela inicial do celular -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icone-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icone-512.png">
   <link rel="apple-touch-icon" href="assets/icone-180.png">
   <link rel="stylesheet" href="css/style.css">
-  <!-- defer: os scripts só rodam depois que o HTML inteiro foi lido -->
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/cine.css">
+  <link rel="stylesheet" href="css/cena-hero.css">
+
+  <!-- Bibliotecas de animação (CDN). defer = executam em ordem, depois do HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
   <script src="js/hud.js" defer></script>
   <script src="js/atualizacao.js" defer></script>
+  <script src="js/cine.js" defer></script>
+  <script src="js/cena-hero.js" defer></script>
+  <link rel="stylesheet" href="css/idioma.css">
 </head>
-<body>
+<body data-pagina="hero">
   <canvas id="fundo" aria-hidden="true"></canvas>
   <div id="boot" class="boot" aria-hidden="true" hidden>
     <ol id="boot-linhas"></ol>
-    <button type="button" tabindex="-1">pular ⏎</button>
+    <button type="button" tabindex="-1" data-i18n="comum.pular_boot">pular ⏎</button>
   </div>
 
-  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular-link" href="#conteudo" data-i18n="comum.pular">Pular para o conteúdo</a>
 
   <p class="aviso-construcao">
-    <span class="ponto-status" aria-hidden="true"></span> site em construção · conteúdo sendo atualizado
+    <span class="ponto-status" aria-hidden="true"></span> <span data-i18n="comum.aviso">site em construção · conteúdo sendo atualizado</span>
   </p>
 
-  <!-- Cabeçalho repetido em todas as páginas. aria-current="page" marca onde a pessoa está -->
   <header class="barra-topo">
     <div class="container barra-topo-conteudo">
       <div class="marca-bloco">
-        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início">MD<span aria-hidden="true">_</span></a>
-        <p class="atualizado">última atualização: <time id="ultima-atualizacao">carregando…</time></p>
+        <a class="marca" href="index.html" aria-label="Matheus Dalmacio, início" data-i18n-aria="comum.marca_aria">MD<span aria-hidden="true">_</span></a>
+        <p class="atualizado"><span data-i18n="comum.atualizado">última atualização:</span> <time id="ultima-atualizacao">carregando…</time></p>
       </div>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Navegação principal" data-i18n-aria="comum.nav_aria">
         <ul class="menu">
-          <li><a href="index.html" aria-current="page">início</a></li>
-          <li><a href="sobre.html">sobre mim</a></li>
-          <li><a href="projetos.html">projetos</a></li>
-          <li><a href="trajetoria.html">estudos e trabalhos</a></li>
-          <li><a href="erros.html">erros</a></li>
-          <li><a href="contato.html">contato</a></li>
+          <li><a href="index.html" aria-current="page" data-i18n="comum.menu_inicio">início</a></li>
+          <li><a href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a></li>
+          <li><a href="projetos.html" data-i18n="comum.menu_projetos">projetos</a></li>
+          <li><a href="trajetoria.html" data-i18n="comum.menu_trajetoria">estudos e trabalhos</a></li>
+          <li><a href="erros.html" data-i18n="comum.menu_erros">erros</a></li>
+          <li><a href="contato.html" data-i18n="comum.menu_contato">contato</a></li>
         </ul>
       </nav>
+      <!-- Chavinha de idioma (js/idioma.js). aria-checked="true" = inglês -->
+      <button type="button" class="chave-idioma" role="switch" aria-checked="false" aria-label="English">
+        <svg class="bandeira-pt" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2 27.5 10 15 18 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg>
+        <span class="chave-trilho" aria-hidden="true"><span class="chave-bolinha"></span></span>
+        <svg class="bandeira-en" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.5h30M0 14.6h30M0 17.7h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.8" fill="#3c3b6e"/></svg>
+      </button>
     </div>
   </header>
 
+  <!-- ============ CENA 1: HERO ============ -->
+  <section class="hc" aria-labelledby="titulo-hero">
+    <!-- Camadas decorativas: luz que segue o mouse e vinheta (o grão vem do cine.css) -->
+    <div class="hc-luz" aria-hidden="true"></div>
+    <div class="hc-vinheta" aria-hidden="true"></div>
+
+    <!-- 4 cantoneiras do HUD -->
+    <div class="hc-moldura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="hc-conteudo">
+      <div class="hc-topo hc-revela" aria-hidden="true">
+        <span>// hello_world</span>
+        <span data-i18n="hero.local">rio de janeiro · br</span>
+      </div>
+
+      <!-- Cada linha tem uma "máscara" (overflow: hidden) e o texto sobe de baixo dela -->
+      <h1 id="titulo-hero" class="hc-titulo">
+        <span class="hc-mascara"><span>Matheus</span></span>
+        <span class="hc-mascara"><span class="destaque">Dalmacio<b aria-hidden="true">_</b></span></span>
+      </h1>
+
+      <div class="hc-regua" aria-hidden="true">
+        <span data-i18n="hero.regua">01 — portfólio</span>
+        <span>2026</span>
+      </div>
+
+      <div class="hc-base">
+        <div>
+          <!-- Leitor de tela lê o texto limpo; o visual embaralhado fica escondido dele -->
+          <p class="hc-papel hc-revela">
+            <span class="sr-only" data-i18n="hero.papel_sr">Estudante de ADS, JavaScript e IA</span>
+            <span aria-hidden="true" data-embaralhar data-i18n="hero.papel">estudante de ADS / javascript + IA</span>
+          </p>
+          <p class="hc-texto hc-revela" data-i18n="hero.texto">
+            Aprendo construindo. Dois dos meus projetos nasceram da rotina:
+            sushi para eventos e corridas pelo Rio.
+          </p>
+        </div>
+
+        <div class="hc-acoes">
+          <p class="hc-status hc-revela"><span class="ponto-ok" aria-hidden="true"></span> <span data-i18n="hero.status">procurando primeiro estágio</span></p>
+          <p class="botoes hc-revela">
+            <a class="botao botao-cheio" href="projetos.html" data-i18n="comum.ver_projetos">ver projetos</a>
+            <a class="botao" href="sobre.html" data-i18n="comum.menu_sobre">sobre mim</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CENA 2: CARROSSEL DE PROJETOS (no mesmo palco) ============ -->
+    <!-- No computador fica por cima do hero e entra com o scroll; no celular aparece logo abaixo -->
+    <div class="hc-projetos" role="region" aria-labelledby="titulo-projetos">
+      <div class="hcp-topo">
+        <div>
+          <p class="comentario" aria-hidden="true" data-i18n="hero.projetos_comentario">// projetos_em_destaque</p>
+          <h2 id="titulo-projetos" data-i18n="hero.projetos_titulo">Projetos</h2>
+        </div>
+        <div class="hcp-lado">
+          <p class="hcp-contador" aria-hidden="true"><b id="hcp-atual">01</b> / <span id="hcp-total">00</span></p>
+          <a class="hcp-mais" href="projetos.html" data-i18n="hero.projetos_mais">todos, com filtro →</a>
+        </div>
+      </div>
+
+      <!-- O JS preenche o trilho com os projetos de data/projetos.json -->
+      <div class="hcp-trilho" id="hcp-trilho">
+        <p class="aviso" data-i18n="hero.carregando">// carregando projetos...</p>
+      </div>
+
+      <div class="hcp-progresso" aria-hidden="true"><i></i></div>
+      <p class="hcp-numero" aria-hidden="true">01</p>
+    </div>
+
+    <div class="hc-rolar hc-revela" aria-hidden="true">
+      <span data-i18n="hero.rolar">role</span><i></i>
+    </div>
+  </section>
+
+  <!-- Resto da página igual ao index atual, só para ver a transição -->
   <main id="conteudo" class="container">
-    <section class="hero" aria-labelledby="titulo-hero">
-      <p class="comentario" aria-hidden="true">// hello_world</p>
-      <h1 id="titulo-hero">Matheus <span class="destaque">Dalmacio</span></h1>
-      <p class="subtitulo">Estudante de ADS | JavaScript e IA</p>
-      <p class="hero-texto">
-        Aprendo construindo projetos reais. Além da faculdade, faço sushi para eventos
-        e dirijo pelo Rio de Janeiro, e dois dos projetos daqui nasceram dessa rotina.
-        Procuro meu primeiro estágio em desenvolvimento e dados.
-      </p>
-      <p class="botoes">
-        <a class="botao botao-cheio" href="projetos.html">ver projetos</a>
-        <a class="botao" href="sobre.html">sobre mim</a>
-      </p>
-    </section>
-
-    <section aria-labelledby="titulo-destaques">
-      <p class="comentario" aria-hidden="true">// projetos_em_destaque</p>
-      <h2 id="titulo-destaques">Projetos</h2>
-      <!-- Sem filtros aqui: o main.js só monta os cards (os filtros ficam em projetos.html) -->
-      <p id="contagem" class="contagem" aria-live="polite"></p>
-      <div id="lista-projetos" class="grade-projetos"></div>
-      <p class="mais"><a href="projetos.html">todos os projetos, com filtro →</a></p>
-    </section>
-
     <section class="chamada" aria-labelledby="titulo-chamada">
-      <p class="comentario" aria-hidden="true">// vamos_conversar</p>
-      <h2 id="titulo-chamada">Tem uma vaga ou um projeto?</h2>
-      <p>Estou aberto a estágio, projetos de extensão e conversas sobre JavaScript, dados e IA.</p>
+      <p class="comentario" aria-hidden="true" data-i18n="hero.chamada_comentario">// vamos_conversar</p>
+      <h2 id="titulo-chamada" data-i18n="hero.chamada_titulo">Tem uma vaga ou um projeto?</h2>
+      <p data-i18n="hero.chamada_texto">Estou aberto a estágio, projetos de extensão e conversas sobre JavaScript, dados e IA.</p>
       <p class="botoes">
-        <a class="botao botao-cheio" href="contato.html">como me contatar</a>
-        <a class="botao" href="trajetoria.html">ver estudos e trabalhos</a>
+        <a class="botao botao-cheio" href="contato.html" data-i18n="hero.chamada_contato">como me contatar</a>
+        <a class="botao" href="trajetoria.html" data-i18n="hero.chamada_trajetoria">ver estudos e trabalhos</a>
       </p>
     </section>
   </main>
 
   <footer class="rodape container">
-    <p>© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
+    <p data-i18n="comum.rodape">© 2026 Matheus Dalmacio · feito com HTML, CSS e JS puro</p>
   </footer>
+  <!-- Idioma: no fim do body, para trocar os textos antes dos outros scripts rodarem -->
+  <script src="js/traducoes.js"></script>
+  <script src="js/idioma.js"></script>
 </body>
 </html>

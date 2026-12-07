@@ -18,7 +18,10 @@ function iniciarBoot() {
   boot.hidden = false;
 
   const lista = document.getElementById('boot-linhas');
-  const linhas = ['> iniciando sistema...', '> carregando projetos', '> calibrando painéis', '> pronto.'];
+  // Idioma vem do <html lang> (o idioma.js troca); sem ele, português
+  const linhas = document.documentElement.lang.startsWith('en')
+    ? ['> booting system...', '> loading projects', '> calibrating panels', '> ready.']
+    : ['> iniciando sistema...', '> carregando projetos', '> calibrando painéis', '> pronto.'];
   const intervalo = 220; // ms entre linhas
   const timers = linhas.map((texto, i) =>
     setTimeout(() => lista.insertAdjacentHTML('beforeend', `<li>${texto}</li>`), i * intervalo)
