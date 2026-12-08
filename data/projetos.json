@@ -1,5 +1,54 @@
 [
   {
+    "titulo": "Rota Firme · transportadora cinematográfica",
+    "descricao": "Site de uma transportadora fictícia, montado como produto para vender a transportadoras de verdade. Vídeo de rodovia com um farol que segue o mouse, serviços que passam de lado com a rolagem, mapa de rotas e selos de seguro que \"carimbam\" na tela. Tem cotação, rastreio e cadastro de motoristas agregados.",
+    "problema": "Quem contrata frete pesquisa pelo celular antes de ligar. Site de transportadora costuma ser lento, sem prova de seguro ou registro na ANTT e sem um jeito rápido de pedir cotação, e ainda deixa de fora o recrutamento de motoristas, que é uma dor constante do setor.",
+    "solucao": "Uma página em cenas, com cotação validada que envia o pedido por e-mail (Web3Forms), selos de RNTRC, RCTR-C, RCF-DC, SASSMAQ e ISO, e um formulário de Trabalhe conosco que muda entre agregado e equipe. Por baixo: LGPD (aviso de cookies, consentimento e política), SEO com dados estruturados e prévia de link, e Google Analytics só depois do aceite, contando cada pedido. Um config.js guarda os dados do cliente e o build gera a versão minificada.",
+    "stack": [
+      "JavaScript",
+      "GSAP + ScrollTrigger",
+      "Lenis",
+      "HTML",
+      "CSS",
+      "esbuild",
+      "Playwright",
+      "GitHub Actions",
+      "Open Graph",
+      "ffmpeg"
+    ],
+    "categoria": "web",
+    "status": {
+      "texto": "publicado",
+      "progresso": 100
+    },
+    "aprendizados": "Animações ligadas ao scroll com ScrollTrigger (cenas fixas, scroll horizontal e tracejos que se desenham com máscara SVG); LGPD na prática (consentimento antes do Analytics, checkbox nos formulários, política de privacidade); SEO técnico com JSON-LD, canonical, sitemap e Open Graph; eventos de conversão no GA4; build com esbuild que junta, minifica e grava os dados do config no HTML; deploy pelo GitHub Actions; imagens responsivas com WebP e srcset; medir performance com Lighthouse e traces do navegador, achar layout forçado e tirar o título do hero da dependência do JavaScript; testar no Edge e no WebKit (Safari), no PC e no celular, com Playwright.",
+    "ia": {
+      "eu": "Pedi um site de transportadora cinematográfico e escrevi o roteiro das seis cenas, da abertura em vídeo até a cotação, e troquei o laranja pelo azul. Depois pedi uma revisão do que faltava para o site ser digno de venda. Avisei que dados inventados não eram problema, por ser um site ilustrativo, escolhi quais melhorias entravam (frota e garantias, trabalhe conosco, LGPD, SEO, analytics, performance e empacotamento como produto) e autorizei a publicação.",
+      "fez": "Escreveu o código, as seções novas, o config, o build e o deploy. Escolheu as fotos no Unsplash e tratou vídeo e imagens com ffmpeg. Gerou a imagem de prévia e os ícones com um navegador automatizado, escreveu a política de privacidade modelo e uma proposta comercial com pacotes. Testou tudo por script no Edge e no WebKit, no PC e no celular, e mediu com Lighthouse.",
+      "corrigi": "A revisão apontou dados fictícios como problema e eu corrigi o rumo: num site ilustrativo isso é esperado. Os testes pegaram o alternador do formulário vazando por cima da tela de sucesso, uma foto com a marca de uma empresa real no baú (descartada) e a pasta dist travada pelo servidor no Windows. O Lighthouse mostrou mais de 3 s de bloqueio no celular: o layout forçado na inicialização foi reorganizado, 120 ícones SVG viraram máscara CSS e o título do hero passou a entrar só com CSS. O bloqueio caiu para menos de 0,5 s nas melhores rodadas."
+    },
+    "imagem": "assets/site-transportadora.jpg",
+    "imagemAlt": "Tela inicial da Rota Firme: título 'Sua carga não para. Nós também.' com 'também' em azul, sobre a vista aérea de uma rodovia com caminhões, e os botões Solicitar cotação e Rastrear carga.",
+    "github": "https://github.com/matdevdalma/site-transportadora",
+    "demo": "https://matdevdalma.github.io/site-transportadora/",
+    "en": {
+      "titulo": "Rota Firme · cinematic freight carrier",
+      "descricao": "Website for a fictional freight carrier, built as a product to sell to real trucking companies. Highway video with a headlight that follows the mouse, services that slide sideways as you scroll, a route map and insurance seals that \"stamp\" onto the screen. It has quotes, tracking and sign-up for owner-operator drivers.",
+      "problema": "People who hire freight research on their phones before calling. Carrier websites tend to be slow, show no proof of insurance or ANTT registration, offer no quick way to request a quote, and leave out driver recruiting, a constant pain in the industry.",
+      "solucao": "A page told in scenes, with a validated quote form that emails the request (Web3Forms), RNTRC, RCTR-C, RCF-DC, SASSMAQ and ISO seals, and a careers form that switches between owner-operators and staff. Underneath: LGPD privacy compliance (cookie notice, consent and policy), SEO with structured data and link previews, and Google Analytics only after consent, counting every request. One config.js holds the client's data and the build produces the minified version.",
+      "status": {
+        "texto": "published"
+      },
+      "aprendizados": "Scroll-driven animation with ScrollTrigger (pinned scenes, horizontal scroll and dashed lines drawn with SVG masks); LGPD in practice (consent before Analytics, form checkboxes, privacy policy); technical SEO with JSON-LD, canonical, sitemap and Open Graph; GA4 conversion events; an esbuild build that bundles, minifies and writes the config data into the HTML; deploying with GitHub Actions; responsive images with WebP and srcset; measuring performance with Lighthouse and browser traces, finding forced layouts and freeing the hero title from JavaScript; testing in Edge and WebKit (Safari), desktop and mobile, with Playwright.",
+      "ia": {
+        "eu": "I asked for a cinematic trucking website and wrote the script for its six scenes, from the video opening to the quote form, and swapped orange for blue. Then I asked for a review of what was missing for it to be sellable. I pointed out that made-up data was fine for an illustrative site, chose which improvements went in (fleet and guarantees, careers, LGPD, SEO, analytics, performance and packaging as a product) and approved publishing.",
+        "fez": "Wrote the code, the new sections, the config, the build and the deploy. Picked photos on Unsplash and processed video and images with ffmpeg. Generated the preview image and icons with an automated browser, wrote a template privacy policy and a sales proposal with packages. Tested everything by script in Edge and WebKit, on desktop and mobile, and measured with Lighthouse.",
+        "corrigi": "The review flagged fictional data as a problem and I corrected course: on an illustrative site that is expected. Tests caught the form toggle showing through the success screen, a photo with a real company's brand on the trailer (dropped) and the dist folder locked by the server on Windows. Lighthouse showed over 3 s of blocking on mobile: startup forced layouts were reorganized, 120 SVG icons became a CSS mask and the hero title now enters with CSS alone. Blocking fell below 0.5 s in the best runs."
+      },
+      "imagemAlt": "Rota Firme home screen: the title 'Sua carga não para. Nós também.' with 'também' in blue, over an aerial view of a highway with trucks, and the Solicitar cotação and Rastrear carga buttons."
+    }
+  },
+  {
     "titulo": "Navalha Dourada · barbearia cinematográfica",
     "descricao": "Modelo de site para vender a barbearias. O topo tem vídeo e uma poeira dourada que reage ao mouse; os serviços passam de lado conforme a rolagem; e a agenda monta, em quatro toques, a mensagem do WhatsApp com serviço, barbeiro, dia e horário. Cada cliente novo muda um único arquivo de configuração.",
     "problema": "Barbearia pequena vive de agendamento pelo WhatsApp: o cliente pergunta preço, horário livre e endereço, e o barbeiro responde no meio do corte. Site sob medida costuma ser caro demais para esse público.",
