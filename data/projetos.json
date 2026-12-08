@@ -1,15 +1,18 @@
 [
   {
     "titulo": "John Burgers · hamburgueria cinematográfica",
-    "descricao": "Site de uma hamburgueria fictícia contado como um filme: ao rolar, um vídeo real do burger sendo virado na grelha avança quadro a quadro, a fumaça conta a história do blend e os clássicos passam numa galeria horizontal. O cardápio vira um app de delivery com pedido pelo WhatsApp.",
+    "descricao": "Site de uma hamburgueria fictícia, pronto para ser vendido a uma de verdade. Ao rolar, um vídeo real do burger sendo virado na grelha avança quadro a quadro. O cardápio vira um app de delivery que o dono edita numa planilha do Google, com Pix por QR, entrega cobrada por km e o pedido pronto no WhatsApp.",
     "problema": "Sites de restaurante costumam ser uma lista de fotos e um telefone: não passam a sensação do produto, e o pedido ainda depende de conversa no WhatsApp para acertar itens, endereço e pagamento.",
-    "solucao": "Uma home em cenas controladas pelo scroll, que vira carrossel no celular, e um cardápio separado, objetivo como um app de delivery: sacola que não se perde ao recarregar, entrega ou retirada, pedido mínimo e a mensagem do pedido pronta no WhatsApp.",
+    "solucao": "Uma home em cenas controladas pelo scroll, que vira carrossel no celular, e um cardápio objetivo como um app de delivery. O dono muda preço, esgota item e ajusta a tabela de entrega na planilha, sem mexer em código. O cliente informa o CEP ou a localização, a taxa sai da tabela por km, paga com Pix por QR já com o valor e envia o pedido pronto no WhatsApp. Sem gateway, sem servidor e sem comissão de app.",
     "stack": [
-      "HTML",
-      "CSS",
       "JavaScript",
       "GSAP + ScrollTrigger",
       "Canvas",
+      "Google Sheets (CSV)",
+      "Pix BR Code",
+      "ViaCEP + OpenStreetMap",
+      "HTML",
+      "CSS",
       "View Transitions API",
       "localStorage"
     ],
@@ -18,11 +21,11 @@
       "texto": "publicado",
       "progresso": 100
     },
-    "aprendizados": "Animar vídeo pelo scroll desenhando frames num canvas (preparados com ffmpeg); travar seções e transformar o scroll vertical em horizontal; carregar dados com fetch e tratar o erro; salvar a sacola no localStorage; validar formulários com mensagens acessíveis; transição entre páginas com a View Transitions API.",
+    "aprendizados": "Animar vídeo pelo scroll desenhando frames num canvas (preparados com ffmpeg), com tela de carregamento, metade dos frames no celular e modo economia de dados; ler uma planilha do Google como CSV com parser próprio e escapar textos contra XSS; gerar o Pix copia-e-cola (campos EMV + CRC16); calcular distância com Haversine a partir de CEP ou GPS; deixar o site reaproveitável com um arquivo de configuração; SEO (Open Graph, Schema.org) e política de privacidade conforme a LGPD; testar o site dirigindo o navegador pelo protocolo DevTools.",
     "ia": {
-      "eu": "Criei o conceito e dirigi cada cena: pedi o fundo preto com fogo, a espátula virando o burger e as abas da hamburgueria. Quando a primeira versão desenhada não pareceu real, pedi cinema de verdade e escolhi o vídeo no Pexels. Escolhi as ideias das cenas seguintes (a fumaça, o letreiro entre as cenas, a galeria), pedi o burger fritando com a página parada, as chamas no fundo e a troca de abas em carrossel, e decidi o que o cardápio precisava ter.",
-      "fez": "Escreveu o código, extraiu e tratou os frames do vídeo com ffmpeg, propôs opções para cada cena para eu escolher, montou o cardápio com sacola e pedido no WhatsApp e testou cada etapa com capturas de tela automáticas.",
-      "corrigi": "O vídeo não aparecia na primeira versão (o canvas era medido escondido, com tamanho zero); tirei o aviso \"role para virar o burger\"; as cenas ficavam grudadas uma na outra, então entrou o letreiro entre elas; o título da cena 2 sumia ao rolar e pedi que ficasse fixo, em branco e laranja; o final da página estava sem fundo e ganhou as chamas. Os testes ainda pegaram acentos cortados nos títulos e uma foto que deixava de aparecer na galeria."
+      "eu": "Criei o conceito e dirigi cada cena: pedi o fundo preto com fogo, a espátula virando o burger e as abas da hamburgueria. Quando a primeira versão desenhada não pareceu real, pedi cinema de verdade e escolhi o vídeo no Pexels. Para tornar o site vendável, escolhi a planilha do Google com pedido pelo WhatsApp em vez de um gateway pago, pedi uma revisão do que faltava e decidi item por item o que entrava: entrega cobrada km a km pela planilha, tela de carregamento, aviso de projeto de estudo, LGPD, SEO e a página com a oferta. Também decidi o que ficava de fora, como mapa e telefone das lojas e domínio próprio.",
+      "fez": "Escreveu o código, extraiu e tratou os frames do vídeo com ffmpeg, propôs opções para cada cena, listou o que faltava para o site ser vendável, montou o cardápio com planilha, Pix e entrega por km e testou tudo dirigindo o navegador por script (CEP, GPS simulado, mensagem do pedido) e com capturas de tela.",
+      "corrigi": "O vídeo não aparecia na primeira versão (o canvas era medido escondido, com tamanho zero); as cenas ficavam grudadas, então entrou o letreiro entre elas; o título da cena 2 sumia ao rolar e pedi que ficasse fixo. Na revisão para venda, os horários se contradiziam entre rodapé, lojas e cardápio e passaram a vir de um lugar só. Os testes pegaram a barra da sacola aparecendo vazia (o CSS anulava o atributo hidden) e uma caixa escura atrás do nome na tela de carregamento."
     },
     "imagem": "assets/site-burger.jpg",
     "imagemAlt": "Tela inicial do John Burgers: título 'John Burgers' sobre um close de burger na grelha em chamas, com os botões Ver cardápio e Nossas lojas.",
@@ -30,17 +33,17 @@
     "demo": "https://matdevdalma.github.io/site-burger/",
     "en": {
       "titulo": "John Burgers · cinematic burger joint",
-      "descricao": "Website for a fictional burger joint told like a film: as you scroll, real footage of a burger being flipped on the grill moves frame by frame, smoke tells the story of the blend and the classics glide through a horizontal gallery. The menu turns into a delivery app with ordering via WhatsApp.",
+      "descricao": "Website for a fictional burger joint, ready to be sold to a real one. As you scroll, real footage of a burger being flipped on the grill moves frame by frame. The menu turns into a delivery app the owner edits in a Google Sheet, with Pix QR payments, delivery priced per km and the order ready to send on WhatsApp.",
       "problema": "Restaurant websites are usually a list of photos and a phone number: they don't convey how the food feels, and ordering still depends on a WhatsApp chat to sort out items, address and payment.",
-      "solucao": "A home page made of scroll-driven scenes that becomes a carousel on mobile, and a separate menu as straightforward as a delivery app: a bag that survives a page reload, delivery or pickup, a minimum order and the order message ready to send on WhatsApp.",
+      "solucao": "A home page made of scroll-driven scenes that becomes a carousel on mobile, and a menu as straightforward as a delivery app. The owner changes prices, marks items as sold out and adjusts the delivery table in the spreadsheet, without touching code. Customers enter their ZIP code or share their location, the fee comes from the per-km table, they pay with a Pix QR code that already carries the amount, and send the order ready-made on WhatsApp. No payment gateway, no server and no delivery-app commission.",
       "status": {
         "texto": "published"
       },
-      "aprendizados": "Driving video with scroll by drawing frames on a canvas (prepared with ffmpeg); pinning sections and turning vertical scroll into horizontal movement; loading data with fetch and handling errors; saving the bag in localStorage; validating forms with accessible messages; page-to-page transitions with the View Transitions API.",
+      "aprendizados": "Driving video with scroll by drawing frames on a canvas (prepared with ffmpeg), with a loading screen, half the frames on mobile and a data-saver mode; reading a Google Sheet as CSV with a hand-written parser and escaping text against XSS; generating Pix copy-and-paste codes (EMV fields + CRC16); computing distance with Haversine from a ZIP code or GPS; making the site reusable through a single config file; SEO (Open Graph, Schema.org) and a privacy policy under Brazil's LGPD; testing the site by driving the browser through the DevTools protocol.",
       "ia": {
-        "eu": "I came up with the concept and directed every scene: I asked for the black background with fire, the spatula flipping the burger and the restaurant's tabs. When the first hand-drawn version didn't look real, I asked for real cinema and picked the footage on Pexels. I chose the ideas for the next scenes (the smoke, the marquee between scenes, the gallery), asked for the burger sizzling while the page sits still, the flames in the background and the carousel-style tab switch, and decided what the menu needed.",
-        "fez": "Wrote the code, extracted and color-graded the video frames with ffmpeg, proposed options for each scene for me to choose from, built the menu with the bag and WhatsApp ordering, and tested each step with automated screenshots.",
-        "corrigi": "The video didn't show up in the first version (the canvas was measured while hidden, at zero size); I removed the \"scroll to flip the burger\" hint; the scenes were stuck to each other, so the marquee went in between; the scene 2 title disappeared while scrolling and I asked for it to stay, in white and orange; the end of the page had no background and got the flames. The tests also caught accents cut off in titles and a photo that stopped rendering in the gallery."
+        "eu": "I came up with the concept and directed every scene: I asked for the black background with fire, the spatula flipping the burger and the restaurant's tabs. When the first hand-drawn version didn't look real, I asked for real cinema and picked the footage on Pexels. To make the site sellable, I chose a Google Sheet with WhatsApp ordering over a paid gateway, asked for a review of what was missing and decided item by item what went in: delivery priced km by km from the sheet, a loading screen, a study-project notice, LGPD, SEO and a page with the offer. I also decided what stayed out, like store maps and phone numbers and a custom domain.",
+        "fez": "Wrote the code, extracted and color-graded the video frames with ffmpeg, proposed options for each scene, listed what the site needed to be sellable, built the menu with the spreadsheet, Pix and per-km delivery, and tested everything by driving the browser with a script (ZIP code, simulated GPS, order message) and with screenshots.",
+        "corrigi": "The video didn't show up in the first version (the canvas was measured while hidden, at zero size); the scenes were stuck to each other, so the marquee went in between; the scene 2 title disappeared while scrolling and I asked for it to stay. In the sellable-version review, opening hours contradicted each other across the footer, stores and menu, and now come from a single place. The tests caught the bag bar showing while empty (CSS was overriding the hidden attribute) and a dark box behind the name on the loading screen."
       },
       "imagemAlt": "John Burgers home screen: the title 'John Burgers' over a close-up of a burger on a flaming grill, with the buttons See menu and Our stores."
     }
