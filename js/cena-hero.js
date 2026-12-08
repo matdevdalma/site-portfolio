@@ -88,7 +88,7 @@
 
   async function montarSlides() {
     try {
-      const resposta = await fetch('data/projetos.json');
+      const resposta = await fetch('data/projetos.json', { cache: 'no-cache' }); // confere se mudou
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
       projetosCarregados = await resposta.json();
       trilho.innerHTML = projetosCarregados.map(criarSlide).join('');

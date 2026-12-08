@@ -54,7 +54,7 @@ function campo(p, ...caminho) {
 
 async function carregarProjetos() {
   try {
-    const resposta = await fetch(CAMINHO_DADOS);
+    const resposta = await fetch(CAMINHO_DADOS, { cache: 'no-cache' }); // confere se mudou (projeto novo aparece na hora)
     // fetch não dá erro em 404 sozinho: é preciso checar resposta.ok
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
 
