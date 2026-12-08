@@ -1,5 +1,52 @@
 [
   {
+    "titulo": "Navalha Dourada · barbearia cinematográfica",
+    "descricao": "Modelo de site para vender a barbearias. O topo tem vídeo e uma poeira dourada que reage ao mouse; os serviços passam de lado conforme a rolagem; e a agenda monta, em quatro toques, a mensagem do WhatsApp com serviço, barbeiro, dia e horário. Cada cliente novo muda um único arquivo de configuração.",
+    "problema": "Barbearia pequena vive de agendamento pelo WhatsApp: o cliente pergunta preço, horário livre e endereço, e o barbeiro responde no meio do corte. Site sob medida costuma ser caro demais para esse público.",
+    "solucao": "Um site de uma página que mostra preços e durações, gera só os horários que cabem no expediente (pulando dias fechados e horários que já passaram) e entrega a mensagem pronta no WhatsApp, sem servidor e sem mensalidade de app. Como tudo sai de um config.js, cada novo cliente leva minutos, e isso permite cobrar um preço que barbearia pequena paga.",
+    "stack": [
+      "JavaScript",
+      "GSAP + ScrollTrigger",
+      "Lenis",
+      "Canvas",
+      "HTML",
+      "CSS",
+      "Open Graph",
+      "ffmpeg"
+    ],
+    "categoria": "web",
+    "status": {
+      "texto": "publicado",
+      "progresso": 100
+    },
+    "aprendizados": "Gerar horários de agenda a partir do expediente e da duração do serviço; montar mensagem do WhatsApp com wa.me; derivar tons claro e escuro de uma cor com JavaScript e variáveis CSS; scroll horizontal travado com ScrollTrigger (pin + containerAnimation); partículas em canvas que reagem ao mouse e à velocidade da rolagem; ajustar um texto à largura da tela com regra de três; escapar dados contra XSS; Open Graph para a prévia do link; testar o site dirigindo o navegador pelo protocolo DevTools (PC, celular e menos movimento); adequar o escopo ao bolso do cliente.",
+    "ia": {
+      "eu": "Pedi um site de barbearia vendável, interativo e cinematográfico, e escolhi o caminho: um modelo para revender, agenda que termina no WhatsApp e visual preto e dourado. Pedi para chegar logo no modo de vendas com um prompt automático por cliente. Quando a versão completa ficou grande demais, percebi que barbeiro pequeno não pagaria caro e decidi deixar só o essencial (topo, serviços, agenda e endereço). Pedi o código compactado e revisado e decidi a hora de publicar.",
+      "fez": "Escreveu o código, escolheu e tratou o vídeo e as fotos do Pexels com ffmpeg, montou a agenda com a geração de horários, criou o kit de venda (ficha do cliente, prompt e script que copia o modelo para cada cliente) e testou tudo dirigindo o navegador por script, com capturas de tela no PC e no celular.",
+      "corrigi": "Reduzi o escopo: a versão com manifesto, antes/depois, cards de barbeiros e depoimentos saiu, e ficou o que o barbeiro paga. Os testes pegaram o nome do rodapé cortado (agora a fonte se ajusta ao tamanho do nome), o botão Voltar aparecendo na primeira etapa (o CSS anulava o atributo hidden) e a cor de um cliente misturada com o dourado fixo. O número de WhatsApp de exemplo podia ser de alguém real, então a demo pública mostra a mensagem na tela em vez de enviá-la."
+    },
+    "imagem": "assets/site-barbearia.jpg",
+    "imagemAlt": "Tela inicial da Navalha Dourada: título 'Corte que fala por você' com a palavra 'você' em dourado, sobre o close de um barbeiro cortando cabelo, com os botões Agendar horário e Ver serviços.",
+    "github": "https://github.com/matdevdalma/site-barbearia",
+    "demo": "https://matdevdalma.github.io/site-barbearia/",
+    "en": {
+      "titulo": "Navalha Dourada · cinematic barbershop",
+      "descricao": "A website template to sell to barbershops. The top has video and golden dust that reacts to the mouse; services slide sideways as you scroll; and the booking flow builds, in four taps, the WhatsApp message with service, barber, day and time. Each new client changes a single config file.",
+      "problema": "Small barbershops live on WhatsApp bookings: customers ask about prices, free slots and the address, and the barber answers in the middle of a haircut. Custom websites are usually too expensive for this audience.",
+      "solucao": "A one-page site that shows prices and durations, generates only the time slots that fit the opening hours (skipping closed days and times already past) and delivers a ready-made WhatsApp message, with no server and no booking-app fee. Since everything comes from one config.js, each new client takes minutes, which allows a price a small barbershop can pay.",
+      "status": {
+        "texto": "published"
+      },
+      "aprendizados": "Generating booking slots from opening hours and service length; building WhatsApp messages with wa.me; deriving light and dark shades from one color with JavaScript and CSS variables; pinned horizontal scroll with ScrollTrigger (pin + containerAnimation); canvas particles that react to the mouse and scroll speed; fitting text to the screen width with a rule of three; escaping data against XSS; Open Graph for link previews; testing the site by driving the browser through the DevTools protocol (desktop, mobile and reduced motion); fitting the scope to the client's budget.",
+      "ia": {
+        "eu": "I asked for a sellable, interactive and cinematic barbershop website, and chose the direction: a template to resell, booking that ends on WhatsApp and a black-and-gold look. I asked to get to sales mode quickly with an automatic prompt per client. When the full version grew too big, I realized a small barbershop wouldn't pay much and decided to keep only the essentials (top, services, booking and address). I asked for the code to be trimmed and reviewed, and chose when to publish.",
+        "fez": "Wrote the code, picked and color-graded the Pexels video and photos with ffmpeg, built the booking flow and slot generation, created the sales kit (client form, prompt and a script that copies the template for each client) and tested everything by driving the browser with a script, with screenshots on desktop and mobile.",
+        "corrigi": "I cut the scope: the version with a manifesto, before/after, barber cards and testimonials was removed, keeping what a barber will pay for. Tests caught the footer name being cut off (the font now adapts to the name's length), the Back button showing on the first step (CSS overrode the hidden attribute) and a client's color mixing with the fixed gold. The sample WhatsApp number could belong to a real person, so the public demo shows the message on screen instead of sending it."
+      },
+      "imagemAlt": "Navalha Dourada home screen: the title 'Corte que fala por você' with 'você' in gold, over a close-up of a barber cutting hair, with the Agendar horário and Ver serviços buttons."
+    }
+  },
+  {
     "titulo": "John Burgers · hamburgueria cinematográfica",
     "descricao": "Site de uma hamburgueria fictícia, pronto para ser vendido a uma de verdade. Ao rolar, um vídeo real do burger sendo virado na grelha avança quadro a quadro. O cardápio vira um app de delivery que o dono edita numa planilha do Google, com Pix por QR, entrega cobrada por km e o pedido pronto no WhatsApp.",
     "problema": "Sites de restaurante costumam ser uma lista de fotos e um telefone: não passam a sensação do produto, e o pedido ainda depende de conversa no WhatsApp para acertar itens, endereço e pagamento.",
