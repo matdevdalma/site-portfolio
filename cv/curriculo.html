@@ -21,7 +21,7 @@
       padding: 1.5rem;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
       font-size: 10pt;
-      line-height: 1.45;
+      line-height: 1.4;
       color: #1b1f24;
     }
     @media print { body { padding: 0; max-width: none; } }
@@ -30,7 +30,7 @@
     .contato { margin: 0; color: #444; font-size: 9.5pt; }
     .contato a { color: inherit; text-decoration: none; }
     h2 {
-      margin: 1.1rem 0 0.45rem;
+      margin: 0.95rem 0 0.4rem;
       padding-bottom: 0.2rem;
       font-size: 10.5pt;
       text-transform: uppercase;
@@ -42,7 +42,9 @@
     p { margin: 0 0 0.35rem; }
     ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
     li { margin-bottom: 0.15rem; }
-    .item { margin-bottom: 0.65rem; break-inside: avoid; }
+    .item { margin-bottom: 0.55rem; }
+    li, .item p { break-inside: avoid; }
+    .linha, .meta { break-after: avoid; }
     .linha { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
     .data { font-size: 9.5pt; color: #555; white-space: nowrap; }
     .meta { font-size: 9.5pt; color: #555; margin: 0.05rem 0 0.2rem; }
@@ -67,9 +69,9 @@
     <h2>Perfil</h2>
     <p>
       Estudante de Análise e Desenvolvimento de Sistemas (GRAN Faculdade) que aprende construindo e
-      publicando projetos: um laboratório de segurança web com ataques e correções testados, um painel
-      de dados para um projeto de extensão com hemocentro e sites completos para pequenos negócios,
-      com animação por scroll, LGPD, SEO e testes automatizados no navegador. Trabalho principalmente
+      publicando projetos: um sistema de agendamento full-stack no ar, um laboratório de segurança web
+      com ataques e correções testados, um painel
+      de dados para um hemocentro e sites para pequenos negócios. Trabalho principalmente
       com JavaScript, HTML e CSS, e tenho noções de TypeScript, React, Node.js e PostgreSQL. Uso IA
       (Claude) como assistente de desenvolvimento e mantenho comigo as decisões, os testes e a
       validação. Concilio a faculdade com trabalho como motorista e sushiman, o que me deu disciplina,
@@ -79,6 +81,16 @@
 
   <section>
     <h2>Projetos</h2>
+    <div class="item">
+      <div class="linha"><h3>Agenda da Barbearia · sistema de agendamento (SaaS)</h3><span class="data">2026 · publicado</span></div>
+      <p class="meta">Projeto próprio · demo no ar · github.com/matdevdalma/agenda-barbearia</p>
+      <ul>
+        <li>API REST e painel do dono para várias barbearias num servidor só: agenda do dia, baixa de atendido ou falta, serviços, equipe, horários e faturamento do mês por barbeiro.</li>
+        <li>Dois clientes nunca ficam no mesmo horário: a regra está no próprio banco (restrição EXCLUDE com intervalos de tempo) e vale até com pedidos simultâneos. Os horários livres saem de uma única consulta SQL com expediente, duração e fuso.</li>
+        <li>Cada barbearia só enxerga os próprios dados: o id vem do token de login (JWT), nunca da URL. 56 testes da API e painel testado no navegador, no GitHub Actions; deploy em Neon, Render e GitHub Pages.</li>
+      </ul>
+      <p class="stack">TypeScript · Node.js · Express · PostgreSQL (SQL puro) · React · Vite · Vitest · Playwright</p>
+    </div>
     <div class="item">
       <div class="linha"><h3>SecureLab · laboratório de segurança web</h3><span class="data">2026 · em andamento</span></div>
       <p class="meta">Projeto próprio · 3 de 5 módulos prontos · github.com/matdevdalma/securelab</p>
@@ -93,9 +105,7 @@
       <div class="linha"><h3>Painel de Sazonalidade do Sangue · projeto de extensão</h3><span class="data">2026</span></div>
       <p class="meta">GRAN Faculdade · parceria com hemocentro · ODS 3 · github.com/matdevdalma/painel-sangue</p>
       <ul>
-        <li>Painel interativo com o nível típico dos estoques mês a mês, níveis por tipo sanguíneo e comparativo sazonal, para incentivar a doação preventiva.</li>
-        <li>Dados separados da interface, prontos para receber as informações validadas pelo hemocentro sem alterar o código.</li>
-        <li>Três idiomas (PT/ES/EN), modo claro/escuro, navegação por teclado e suporte a leitor de tela.</li>
+        <li>Painel com o nível típico dos estoques mês a mês e por tipo sanguíneo, para incentivar a doação preventiva. Três idiomas, modo claro/escuro e acessível por teclado e leitor de tela.</li>
       </ul>
       <p class="stack">HTML · CSS · JavaScript puro</p>
     </div>
@@ -103,19 +113,17 @@
       <div class="linha"><h3>Sites cinematográficos para pequenos negócios · 3 modelos</h3><span class="data">2026</span></div>
       <p class="meta">Empresas fictícias, feitas como modelos para vender a negócios reais · github.com/matdevdalma</p>
       <ul>
-        <li><strong>Rota Firme (transportadora):</strong> cotação validada enviada por e-mail, LGPD (consentimento antes do Google Analytics), SEO com JSON-LD e Open Graph, build com esbuild e deploy pelo GitHub Actions. O Lighthouse apontou mais de 3 s de bloqueio no celular, e a otimização reduziu para menos de 0,5 s.</li>
+        <li><strong>Rota Firme (transportadora):</strong> cotação por e-mail, LGPD (consentimento antes do Google Analytics), SEO com JSON-LD, build com esbuild e deploy pelo GitHub Actions. O bloqueio no celular caiu de mais de 3 s para menos de 0,5 s (Lighthouse).</li>
         <li><strong>John Burgers (hamburgueria):</strong> vídeo que avança quadro a quadro com o scroll (canvas). Cardápio editado pelo dono numa planilha do Google, frete por km (CEP ou GPS, fórmula de Haversine), Pix copia-e-cola gerado no navegador e pedido pronto no WhatsApp, sem servidor.</li>
-        <li><strong>Navalha Dourada (barbearia):</strong> agenda que gera só os horários livres do expediente e monta a mensagem do WhatsApp. Cada cliente novo muda apenas um arquivo de configuração.</li>
-        <li>Testes automatizados no navegador (Playwright e protocolo DevTools) no PC e no celular, incluindo o Safari (WebKit).</li>
+        <li><strong>Navalha Dourada (barbearia):</strong> modelo enxuto para vender a barbearias pequenas: cada serviço abre o WhatsApp com o pedido já escrito (serviço e preço). Cada cliente novo muda apenas um arquivo de configuração.</li>
       </ul>
-      <p class="stack">JavaScript · GSAP + ScrollTrigger · Canvas · HTML · CSS · esbuild · Playwright · GitHub Actions</p>
+      <p class="stack">JavaScript · GSAP + ScrollTrigger · Canvas · HTML · CSS · esbuild · Playwright (PC, celular e WebKit) · GitHub Actions</p>
     </div>
     <div class="item">
       <div class="linha"><h3>Chef Dalma · site de vendas de sushi para eventos</h3><span class="data">2026</span></div>
       <p class="meta">Projeto próprio · github.com/matdevdalma/sushi-com-dalma</p>
       <ul>
-        <li>Pacotes por número de pessoas ou de peças, cardápio, perguntas frequentes e contato direto pelo WhatsApp.</li>
-        <li>Preços e cardápio centralizados em um único arquivo de dados: atualizar o negócio não exige mexer no HTML.</li>
+        <li>Pacotes por pessoas ou por peças, cardápio e contato pelo WhatsApp; preços e cardápio num único arquivo de dados.</li>
       </ul>
       <p class="stack">HTML · CSS · JavaScript · localStorage</p>
     </div>
@@ -124,8 +132,7 @@
       <p class="meta">matdevdalma.github.io/site-portfolio</p>
       <ul>
         <li>Projetos gerados a partir de um JSON com fetch e filtro por categoria; seção "como usei IA" em cada projeto.</li>
-        <li>Laboratório de erros interativo: falha de rede (404), JSON inválido, timeout com AbortController, novas tentativas com espera crescente, validação de formulário e captura global de erros.</li>
-        <li>Também no portfólio: cartão de visita digital para celular (Clipboard API com plano B, PT/EN).</li>
+        <li>Laboratório de erros interativo: 404, JSON inválido, timeout com AbortController e novas tentativas com espera crescente.</li>
       </ul>
       <p class="stack">HTML · CSS · JavaScript (fetch, async/await) · JSON · GitHub Pages</p>
     </div>
@@ -136,7 +143,8 @@
     <p><strong>JavaScript:</strong> DOM e eventos, fetch e async/await, tratamento de erros (try/catch, AbortController), arrays e objetos (map, filter, reduce), JSON, localStorage; noções de Node.js.</p>
     <p><strong>Front-end:</strong> HTML semântico, CSS (Grid, Flexbox, variáveis, temas), layout responsivo, acessibilidade, páginas em vários idiomas.</p>
     <p><strong>Animação e interação:</strong> GSAP + ScrollTrigger, Lenis, Canvas, View Transitions API.</p>
-    <p><strong>Back-end e segurança (noções):</strong> TypeScript, Node.js com Express, PostgreSQL, React; autenticação com JWT, OWASP Top 10, LGPD na prática.</p>
+    <p><strong>Back-end e segurança (noções):</strong> TypeScript, Node.js com Express, API REST, PostgreSQL e SQL (consultas, restrições, transações), autenticação com JWT, OWASP Top 10, LGPD na prática.</p>
+    <p><strong>React (noções):</strong> componentes com TypeScript, hooks, Context, Vite.</p>
     <p><strong>Qualidade e entrega:</strong> testes com Vitest e Playwright, Lighthouse, SEO técnico (JSON-LD, Open Graph), esbuild, Git e GitHub, GitHub Actions, GitHub Pages.</p>
     <p><strong>IA:</strong> desenvolvimento assistido por IA (Claude): escrever instruções, revisar e testar o código gerado.</p>
     <p><strong>Outros:</strong> Python com Pandas (básico), noções de C#, VS Code.</p>
