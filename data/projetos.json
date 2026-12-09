@@ -296,8 +296,8 @@
     },
     "aprendizados": "Hash de senha com argon2id e salt; queries parametrizadas; JWT com refresh token rotativo em cookie httpOnly; rate limit e bloqueio de conta; criptografia AES-256-GCM; RBAC e log de auditoria; 60 testes que provam cada ataque e cada correção.",
     "ia": {
-      "eu": "Pedi um projeto focado em back-end e segurança e decidi o formato: um site só, com a versão vulnerável e a corrigida lado a lado. Defini a stack (TypeScript e React) e o escopo em fases, testei cada ataque no navegador e estudo cada parte com aulas e flashcards para saber explicar.",
-      "fez": "Escreveu o código da API, do site e dos 60 testes, propôs os ataques de cada módulo e me deu uma aula sobre cada conceito, que virou um material de estudo com flashcards.",
+      "eu": "Pedi um projeto focado em back-end e segurança e decidi o formato: um site só, com a versão vulnerável e a corrigida lado a lado. Defini a stack (TypeScript e React) e o escopo em fases, testei cada ataque no navegador.",
+      "fez": "Escreveu o código da API, do site e dos 60 testes, propôs os ataques de cada módulo e me explicou cada conceito.",
       "corrigi": "Os testes acharam um bug no próprio laboratório: o log não registrava quando uma conta comum se promovia a admin, porque o papel era conferido depois da mudança. Uma mensagem de erro da API saía em inglês e foi traduzida."
     },
     "imagem": "assets/securelab.jpg",
@@ -313,8 +313,8 @@
       },
       "aprendizados": "Password hashing with argon2id and salt; parameterized queries; JWT with a rotating refresh token in an httpOnly cookie; rate limiting and account lockout; AES-256-GCM encryption; RBAC and an audit log; 60 tests that prove each attack and each fix.",
       "ia": {
-        "eu": "I asked for a project focused on back-end and security and decided the format: a single site with the vulnerable and the fixed version side by side. I defined the stack (TypeScript and React) and the scope in phases, tested every attack in the browser, and I study each part with lessons and flashcards so I can explain it.",
-        "fez": "Wrote the code for the API, the site and the 60 tests, proposed the attacks for each module and gave me a lesson on each concept, which became study material with flashcards.",
+        "eu": "I asked for a project focused on back-end and security and decided the format: a single site with the vulnerable and the fixed version side by side. I defined the stack (TypeScript and React) and the scope in phases, tested every attack in the browser.",
+        "fez": "Wrote the code for the API, the site and the 60 tests, proposed the attacks for each module and explained each concept to me.",
         "corrigi": "The tests found a bug in the lab itself: the log didn't record when a regular account promoted itself to admin, because the role was checked after the change. One API error message came out in English and was translated."
       },
       "imagemAlt": "SecureLab home screen: title 'Attack. Watch it break. See the fix.', a Vulnerable/Secure switch and the modules Sign-up and login, Password vault and Admin panel with their attacks."
