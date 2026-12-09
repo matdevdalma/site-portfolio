@@ -66,18 +66,29 @@
   <section>
     <h2>Perfil</h2>
     <p>
-      Estudante de Análise e Desenvolvimento de Sistemas (GRAN Faculdade) que aprende construindo
-      projetos reais: um painel web para um projeto de extensão com hemocentro, o site de vendas do
-      meu serviço de sushi para eventos e um cartão de visita digital. Desenvolvo em HTML, CSS e
-      JavaScript puro, com foco em acessibilidade, tratamento de erros e separação entre dados e
-      interface. Uso IA (Claude) como assistente de desenvolvimento e mantenho comigo as decisões,
-      os testes e a validação. Concilio a faculdade com trabalho como motorista e sushiman, o que me
-      deu disciplina, organização e experiência de atendimento ao cliente.
+      Estudante de Análise e Desenvolvimento de Sistemas (GRAN Faculdade) que aprende construindo e
+      publicando projetos: um laboratório de segurança web com ataques e correções testados, um painel
+      de dados para um projeto de extensão com hemocentro e sites completos para pequenos negócios,
+      com animação por scroll, LGPD, SEO e testes automatizados no navegador. Trabalho principalmente
+      com JavaScript, HTML e CSS, e tenho noções de TypeScript, React, Node.js e PostgreSQL. Uso IA
+      (Claude) como assistente de desenvolvimento e mantenho comigo as decisões, os testes e a
+      validação. Concilio a faculdade com trabalho como motorista e sushiman, o que me deu disciplina,
+      organização e experiência de atendimento ao cliente.
     </p>
   </section>
 
   <section>
     <h2>Projetos</h2>
+    <div class="item">
+      <div class="linha"><h3>SecureLab · laboratório de segurança web</h3><span class="data">2026 · em andamento</span></div>
+      <p class="meta">Projeto próprio · 3 de 5 módulos prontos · github.com/matdevdalma/securelab</p>
+      <ul>
+        <li>Cada funcionalidade (login, cofre de senhas, painel admin) existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida, com um botão que executa o ataque pelo navegador.</li>
+        <li>Correções: hash de senha com argon2id, queries parametrizadas, JWT com refresh token rotativo em cookie httpOnly, rate limit, criptografia AES-256-GCM, controle de acesso por perfil (RBAC) e log de auditoria.</li>
+        <li>60 testes automatizados: cada ataque precisa funcionar na versão vulnerável e falhar na segura. CI no GitHub Actions.</li>
+      </ul>
+      <p class="stack">TypeScript · Node.js · Express · PostgreSQL · React · Vitest</p>
+    </div>
     <div class="item">
       <div class="linha"><h3>Painel de Sazonalidade do Sangue · projeto de extensão</h3><span class="data">2026</span></div>
       <p class="meta">GRAN Faculdade · parceria com hemocentro · ODS 3 · github.com/matdevdalma/painel-sangue</p>
@@ -89,6 +100,17 @@
       <p class="stack">HTML · CSS · JavaScript puro</p>
     </div>
     <div class="item">
+      <div class="linha"><h3>Sites cinematográficos para pequenos negócios · 3 modelos</h3><span class="data">2026</span></div>
+      <p class="meta">Empresas fictícias, feitas como modelos para vender a negócios reais · github.com/matdevdalma</p>
+      <ul>
+        <li><strong>Rota Firme (transportadora):</strong> cotação validada enviada por e-mail, LGPD (consentimento antes do Google Analytics), SEO com JSON-LD e Open Graph, build com esbuild e deploy pelo GitHub Actions. O Lighthouse apontou mais de 3 s de bloqueio no celular, e a otimização reduziu para menos de 0,5 s.</li>
+        <li><strong>John Burgers (hamburgueria):</strong> vídeo que avança quadro a quadro com o scroll (canvas). Cardápio editado pelo dono numa planilha do Google, frete por km (CEP ou GPS, fórmula de Haversine), Pix copia-e-cola gerado no navegador e pedido pronto no WhatsApp, sem servidor.</li>
+        <li><strong>Navalha Dourada (barbearia):</strong> agenda que gera só os horários livres do expediente e monta a mensagem do WhatsApp. Cada cliente novo muda apenas um arquivo de configuração.</li>
+        <li>Testes automatizados no navegador (Playwright e protocolo DevTools) no PC e no celular, incluindo o Safari (WebKit).</li>
+      </ul>
+      <p class="stack">JavaScript · GSAP + ScrollTrigger · Canvas · HTML · CSS · esbuild · Playwright · GitHub Actions</p>
+    </div>
+    <div class="item">
       <div class="linha"><h3>Chef Dalma · site de vendas de sushi para eventos</h3><span class="data">2026</span></div>
       <p class="meta">Projeto próprio · github.com/matdevdalma/sushi-com-dalma</p>
       <ul>
@@ -98,20 +120,12 @@
       <p class="stack">HTML · CSS · JavaScript · localStorage</p>
     </div>
     <div class="item">
-      <div class="linha"><h3>Cartão de visita digital</h3><span class="data">2026</span></div>
-      <p class="meta">Projeto próprio · github.com/matdevdalma/cartao-matheus-dalmacio</p>
-      <ul>
-        <li>Página para celular com ações rápidas (ligar, WhatsApp com mensagem pronta, copiar Pix), em português e inglês.</li>
-        <li>Clipboard API com plano B para navegadores sem suporte; tema e idioma salvos no navegador.</li>
-      </ul>
-      <p class="stack">HTML · CSS · JavaScript · Clipboard API</p>
-    </div>
-    <div class="item">
       <div class="linha"><h3>Portfólio pessoal</h3><span class="data">2026</span></div>
-      <p class="meta">github.com/matdevdalma/site-portfolio</p>
+      <p class="meta">matdevdalma.github.io/site-portfolio</p>
       <ul>
         <li>Projetos gerados a partir de um JSON com fetch e filtro por categoria; seção "como usei IA" em cada projeto.</li>
         <li>Laboratório de erros interativo: falha de rede (404), JSON inválido, timeout com AbortController, novas tentativas com espera crescente, validação de formulário e captura global de erros.</li>
+        <li>Também no portfólio: cartão de visita digital para celular (Clipboard API com plano B, PT/EN).</li>
       </ul>
       <p class="stack">HTML · CSS · JavaScript (fetch, async/await) · JSON · GitHub Pages</p>
     </div>
@@ -121,8 +135,11 @@
     <h2>Competências técnicas</h2>
     <p><strong>JavaScript:</strong> DOM e eventos, fetch e async/await, tratamento de erros (try/catch, AbortController), arrays e objetos (map, filter, reduce), JSON, localStorage; noções de Node.js.</p>
     <p><strong>Front-end:</strong> HTML semântico, CSS (Grid, Flexbox, variáveis, temas), layout responsivo, acessibilidade, páginas em vários idiomas.</p>
+    <p><strong>Animação e interação:</strong> GSAP + ScrollTrigger, Lenis, Canvas, View Transitions API.</p>
+    <p><strong>Back-end e segurança (noções):</strong> TypeScript, Node.js com Express, PostgreSQL, React; autenticação com JWT, OWASP Top 10, LGPD na prática.</p>
+    <p><strong>Qualidade e entrega:</strong> testes com Vitest e Playwright, Lighthouse, SEO técnico (JSON-LD, Open Graph), esbuild, Git e GitHub, GitHub Actions, GitHub Pages.</p>
     <p><strong>IA:</strong> desenvolvimento assistido por IA (Claude): escrever instruções, revisar e testar o código gerado.</p>
-    <p><strong>Outros:</strong> Python com Pandas (básico), noções de C#, Git e GitHub, GitHub Pages, VS Code.</p>
+    <p><strong>Outros:</strong> Python com Pandas (básico), noções de C#, VS Code.</p>
   </section>
 
   <section>
