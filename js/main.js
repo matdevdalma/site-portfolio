@@ -20,7 +20,7 @@ const TEXTOS = {
     ia: 'como trabalhei com IA', eu: 'minha parte', fez: 'o que a IA fez', corrigi: 'o que encontrei e corrigi',
     vazio: '// nenhum projeto nesta categoria ainda.',
     erro: '// erro: não foi possível carregar os projetos.',
-    categorias: { todos: 'todos', dados: 'dados', web: 'web', 'back-end': 'back-end' },
+    categorias: { todos: 'todos', dados: 'dados', web: 'web', 'back-end': 'back-end', 'full-stack': 'full-stack' },
   },
   en: {
     projeto: 'project', projetos: 'projects',
@@ -30,7 +30,7 @@ const TEXTOS = {
     ia: 'how I worked with AI', eu: 'my part', fez: 'what the AI did', corrigi: 'what I found and fixed',
     vazio: '// no projects in this category yet.',
     erro: '// error: could not load the projects.',
-    categorias: { todos: 'all', dados: 'data', web: 'web', 'back-end': 'back-end' },
+    categorias: { todos: 'all', dados: 'data', web: 'web', 'back-end': 'back-end', 'full-stack': 'full-stack' },
   },
 };
 

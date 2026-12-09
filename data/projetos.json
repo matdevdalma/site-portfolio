@@ -1,5 +1,58 @@
 [
   {
+    "titulo": "Agenda da Barbearia · sistema de agendamento (SaaS)",
+    "descricao": "Sistema completo de agendamento para barbearias, feito para atender várias barbearias num servidor só. O cliente escolhe serviço, barbeiro e horário; o dono gerencia a agenda, dá baixa em quem foi atendido ou faltou, edita serviços, equipe e horários e vê o faturamento do mês por barbeiro. Entre com o login de demonstração.",
+    "problema": "Barbearia pequena ainda marca horário pelo WhatsApp e no caderno: dois clientes no mesmo horário, ninguém sabe quanto cada barbeiro faturou e o dono perde tempo respondendo mensagem. O site da barbearia do meu portfólio só montava o pedido no WhatsApp, sem guardar nada.",
+    "solucao": "Uma API REST em Node + TypeScript com PostgreSQL e um painel do dono em React, pensado para o celular. A regra de não marcar dois clientes no mesmo horário fica no próprio banco (restrição EXCLUDE com intervalos de tempo) e vale até com cliques simultâneos. Os horários livres saem de uma única consulta SQL que respeita expediente, duração, intervalo, antecedência e fuso. Cada barbearia só enxerga os próprios dados, porque o id vem do token de login, nunca da URL.",
+    "stack": [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "SQL",
+      "React",
+      "Vite",
+      "Zod",
+      "JWT",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+      "Render",
+      "Neon"
+    ],
+    "categoria": "full-stack",
+    "status": {
+      "texto": "publicado",
+      "progresso": 100
+    },
+    "aprendizados": "Modelar um banco relacional multi-tenant com chaves estrangeiras; SQL puro sem ORM (CTEs, generate_series, fuso com AT TIME ZONE, ROLLUP); garantir regra de negócio no banco com EXCLUDE USING gist e tratar o conflito como 409; transações; senha com scrypt, JWT e limite de tentativas; validação com Zod; injeção de dependência para testar com banco em memória e relógio fixo; 56 testes da API, teste de fumaça num PostgreSQL real com 5 pedidos simultâneos e o painel testado num navegador de verdade no PC e no celular, tudo no CI; React com TypeScript, Context e hooks próprios; deploy separado de banco (Neon), API (Render) e painel (GitHub Pages).",
+    "ia": {
+      "eu": "Montei com a IA um plano do que faltava no meu portfólio para estágio (back-end com SQL, React com TypeScript e Git bem usado) e escolhi um projeto que continua o site da barbearia. Pedi a API completa, com comentários de como funcionaria como produto vendável, depois pedi o painel inteiro, revisei e fiz o merge de cada pull request e criei as contas do banco e do servidor para colocar no ar.",
+      "fez": "Escreveu a API, o banco, o painel, os testes e o CI, organizou o trabalho em branches e pull requests, escreveu a documentação da API, do produto e um roteiro de estudo, e preparou o deploy em Neon, Render e GitHub Pages.",
+      "corrigi": "O CI pegou o build quebrando porque o modo produção pulava as ferramentas de desenvolvimento. O teste no navegador achou o painel deslogando ao apertar F5 (o modo estrito do React limpava o token) e telas estourando a largura no celular. Achei o painel complexo demais para eu montar sozinho de primeira, então mudei o plano: a IA fez o código e eu estudo cada parte pelo roteiro."
+    },
+    "imagem": "assets/agenda-barbearia.jpg",
+    "imagemAlt": "Painel da Agenda da Barbearia no PC: menu lateral com Agenda, Resumo, Serviços, Equipe, Horários e Ajustes; agenda de quinta-feira com 6 agendados, 2 atendidos e R$ 410,00 previstos, e a lista de clientes com horário, serviço, barbeiro e os botões Atendido e Faltou.",
+    "github": "https://github.com/matdevdalma/agenda-barbearia",
+    "demo": "https://matdevdalma.github.io/agenda-barbearia/",
+    "en": {
+      "titulo": "Barbershop Scheduling · booking system (SaaS)",
+      "descricao": "A complete booking system for barbershops, built so one server serves many shops. Customers pick a service, barber and time; the owner manages the schedule, marks who showed up or missed, edits services, staff and hours, and sees each barber's monthly revenue. Sign in with the demo login.",
+      "problema": "Small barbershops still book through WhatsApp and a notebook: two customers at the same time, nobody knows how much each barber earned and the owner wastes time answering messages. The barbershop website in my portfolio only drafted a WhatsApp message and stored nothing.",
+      "solucao": "A REST API in Node + TypeScript with PostgreSQL and an owner's panel in React, designed for phones. The rule that two customers can never get the same slot lives in the database itself (an EXCLUDE constraint over time ranges) and holds even with simultaneous clicks. Free slots come from a single SQL query that respects opening hours, duration, buffer, lead time and time zone. Each shop only sees its own data, because its id comes from the login token, never from the URL.",
+      "status": {
+        "texto": "published"
+      },
+      "aprendizados": "Modeling a multi-tenant relational database with foreign keys; plain SQL without an ORM (CTEs, generate_series, time zones with AT TIME ZONE, ROLLUP); enforcing a business rule in the database with EXCLUDE USING gist and returning the conflict as 409; transactions; scrypt passwords, JWT and rate limiting; validation with Zod; dependency injection to test with an in-memory database and a fixed clock; 56 API tests, a smoke test on real PostgreSQL with 5 simultaneous requests and the panel tested in a real browser on desktop and mobile, all in CI; React with TypeScript, Context and custom hooks; separate deploys for the database (Neon), API (Render) and panel (GitHub Pages).",
+      "ia": {
+        "eu": "I worked out with the AI what my portfolio was missing for internships (back-end with SQL, React with TypeScript and good Git habits) and chose a project that extends the barbershop website. I asked for the complete API, with comments on how it would work as a sellable product, then for the whole panel, reviewed and merged each pull request and created the database and server accounts to put it online.",
+        "fez": "Wrote the API, database, panel, tests and CI, organized the work in branches and pull requests, wrote the API and product docs plus a study guide, and set up the deploy on Neon, Render and GitHub Pages.",
+        "corrigi": "CI caught the build failing because production mode skipped the dev tools. The browser test found the panel logging out on F5 (React's strict mode was clearing the token) and screens overflowing on mobile. I found the panel too complex to build alone on a first try, so I changed the plan: the AI wrote the code and I study each part with the guide."
+      },
+      "imagemAlt": "Barbershop Scheduling panel on desktop: side menu with Agenda, Resumo, Serviços, Equipe, Horários and Ajustes; Thursday's schedule with 6 booked, 2 served and R$ 410.00 expected, and the customer list with time, service, barber and the Atendido and Faltou buttons."
+    }
+  },
+  {
     "titulo": "Rota Firme · transportadora cinematográfica",
     "descricao": "Site de uma transportadora fictícia, montado como produto para vender a transportadoras de verdade. Vídeo de rodovia com um farol que segue o mouse, serviços que passam de lado com a rolagem, mapa de rotas e selos de seguro que \"carimbam\" na tela. Tem cotação, rastreio e cadastro de motoristas agregados.",
     "problema": "Quem contrata frete pesquisa pelo celular antes de ligar. Site de transportadora costuma ser lento, sem prova de seguro ou registro na ANTT e sem um jeito rápido de pedir cotação, e ainda deixa de fora o recrutamento de motoristas, que é uma dor constante do setor.",
