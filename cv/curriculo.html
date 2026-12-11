@@ -93,11 +93,11 @@
     </div>
     <div class="item">
       <div class="linha"><h3>SecureLab · laboratório de segurança web</h3><span class="data">2026 · em andamento</span></div>
-      <p class="meta">Projeto próprio · 3 de 5 módulos prontos · github.com/matdevdalma/securelab</p>
+      <p class="meta">Projeto próprio · 5 módulos · github.com/matdevdalma/securelab</p>
       <ul>
-        <li>Cada funcionalidade (login, cofre de senhas, painel admin) existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida, com um botão que executa o ataque pelo navegador.</li>
-        <li>Correções: hash de senha com argon2id, queries parametrizadas, JWT com refresh token rotativo em cookie httpOnly, rate limit, criptografia AES-256-GCM, controle de acesso por perfil (RBAC) e log de auditoria.</li>
-        <li>60 testes automatizados: cada ataque precisa funcionar na versão vulnerável e falhar na segura. CI no GitHub Actions.</li>
+        <li>Cada funcionalidade (login, cofre, painel admin, monitoramento, OAuth2) existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida, com um botão que executa o ataque pelo navegador.</li>
+        <li>Correções: hash de senha com argon2id, queries parametrizadas, JWT com refresh token rotativo em cookie httpOnly, rate limit, criptografia AES-256-GCM, controle de acesso por perfil (RBAC), log de auditoria e OAuth2 com PKCE.</li>
+        <li>96 testes automatizados: cada ataque precisa funcionar na versão vulnerável e falhar na segura. CI no GitHub Actions.</li>
       </ul>
       <p class="stack">TypeScript · Node.js · Express · PostgreSQL · React · Vitest</p>
     </div>
