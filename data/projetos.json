@@ -1,7 +1,7 @@
 [
   {
     "titulo": "Agenda da Barbearia · sistema de agendamento (SaaS)",
-    "descricao": "Sistema completo de agendamento para barbearias, feito para atender várias barbearias num servidor só. O cliente escolhe serviço, barbeiro e horário; o dono gerencia a agenda, dá baixa em quem foi atendido ou faltou, edita serviços, equipe e horários e vê o faturamento do mês por barbeiro. Entre com o login de demonstração.",
+    "descricao": "Sistema completo de agendamento para barbearias, feito para atender várias barbearias num servidor só. O cliente escolhe serviço, barbeiro e horário; o dono gerencia a agenda, dá baixa em quem foi atendido ou faltou, edita serviços, equipe e horários e vê o faturamento do mês por barbeiro. Entre com o login de demonstração. A API fica num servidor gratuito que dorme quando ninguém usa: o primeiro acesso pode levar até 1 minuto.",
     "problema": "Barbearia pequena ainda marca horário pelo WhatsApp e no caderno: dois clientes no mesmo horário, ninguém sabe quanto cada barbeiro faturou e o dono perde tempo respondendo mensagem. O site da barbearia do meu portfólio só montava o pedido no WhatsApp, sem guardar nada.",
     "solucao": "Uma API REST em Node + TypeScript com PostgreSQL e um painel do dono em React, pensado para o celular. A regra de não marcar dois clientes no mesmo horário fica no próprio banco (restrição EXCLUDE com intervalos de tempo) e vale até com cliques simultâneos. Os horários livres saem de uma única consulta SQL que respeita expediente, duração, intervalo, antecedência e fuso. Cada barbearia só enxerga os próprios dados, porque o id vem do token de login, nunca da URL.",
     "stack": [
@@ -35,9 +35,10 @@
     "imagemAlt": "Painel da Agenda da Barbearia no PC: menu lateral com Agenda, Resumo, Serviços, Equipe, Horários e Ajustes; agenda de quinta-feira com 6 agendados, 2 atendidos e R$ 410,00 previstos, e a lista de clientes com horário, serviço, barbeiro e os botões Atendido e Faltou.",
     "github": "https://github.com/matdevdalma/agenda-barbearia",
     "demo": "https://matdevdalma.github.io/agenda-barbearia/",
+    "acordar": "https://agenda-barbearia-api-zi8m.onrender.com/api/b/navalha-dourada/servicos",
     "en": {
       "titulo": "Barbershop Scheduling · booking system (SaaS)",
-      "descricao": "A complete booking system for barbershops, built so one server serves many shops. Customers pick a service, barber and time; the owner manages the schedule, marks who showed up or missed, edits services, staff and hours, and sees each barber's monthly revenue. Sign in with the demo login.",
+      "descricao": "A complete booking system for barbershops, built so one server serves many shops. Customers pick a service, barber and time; the owner manages the schedule, marks who showed up or missed, edits services, staff and hours, and sees each barber's monthly revenue. Sign in with the demo login. The API runs on a free server that sleeps when idle: the first visit can take up to 1 minute.",
       "problema": "Small barbershops still book through WhatsApp and a notebook: two customers at the same time, nobody knows how much each barber earned and the owner wastes time answering messages. The barbershop website in my portfolio only drafted a WhatsApp message and stored nothing.",
       "solucao": "A REST API in Node + TypeScript with PostgreSQL and an owner's panel in React, designed for phones. The rule that two customers can never get the same slot lives in the database itself (an EXCLUDE constraint over time ranges) and holds even with simultaneous clicks. Free slots come from a single SQL query that respects opening hours, duration, buffer, lead time and time zone. Each shop only sees its own data, because its id comes from the login token, never from the URL.",
       "status": {

@@ -52,6 +52,16 @@ function campo(p, ...caminho) {
   return (idiomaPagina() === 'en' && ler(p.en)) || ler(p);
 }
 
+// Servidores grátis (Render) dormem depois de 15 min parados e levam ~1 min para acordar.
+// Quem abre a página de projetos já "cutuca" esses servidores em segundo plano: quando a pessoa
+// clicar em "ver demo", a API provavelmente já está de pé. mode 'no-cors': não lemos a resposta,
+// só queremos que o pedido chegue; qualquer erro é ignorado (é só um empurrãozinho).
+function acordarServidores(projetos) {
+  projetos.forEach((p) => {
+    if (p.acordar) fetch(p.acordar, { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+  });
+}
+
 async function carregarProjetos() {
   try {
     const resposta = await fetch(CAMINHO_DADOS, { cache: 'no-cache' }); // confere se mudou (projeto novo aparece na hora)
@@ -61,6 +71,7 @@ async function carregarProjetos() {
     const projetos = await resposta.json();
     // Guarda a posição original para o "// projeto_01" não mudar ao filtrar
     todosProjetos = projetos.map((projeto, i) => ({ ...projeto, numero: i + 1 }));
+    acordarServidores(projetos);
 
     if (filtrosEl) {
       montarFiltros();
