@@ -355,7 +355,7 @@
       "corrigi": "Os testes acharam um bug no próprio laboratório: o log não registrava quando uma conta comum se promovia a admin, porque o papel era conferido depois da mudança. Uma mensagem de erro da API saía em inglês e foi traduzida."
     },
     "imagem": "assets/securelab.jpg",
-    "imagemAlt": "Tela inicial do SecureLab: título 'Ataque. Veja quebrar. Veja a correção.', seletor Vulnerável/Seguro e os módulos Cadastro e login, Cofre de senhas e Painel admin com seus ataques.",
+    "imagemAlt": "Tela inicial do SecureLab: título 'Ataque. Veja quebrar. Veja a correção.', seletor Vulnerável/Seguro e os módulos com seus ataques: Cadastro e login, Cofre de senhas e Painel admin, e embaixo Central de monitoramento e Login social (OAuth2), todos disponíveis.",
     "github": "https://github.com/matdevdalma/securelab",
     "en": {
       "titulo": "SecureLab · web security lab",
@@ -371,7 +371,7 @@
         "fez": "Wrote the code for the API, the site and the 96 tests, proposed the attacks for each module and explained each concept to me.",
         "corrigi": "The tests found a bug in the lab itself: the log didn't record when a regular account promoted itself to admin, because the role was checked after the change. One API error message came out in English and was translated."
       },
-      "imagemAlt": "SecureLab home screen: title 'Attack. Watch it break. See the fix.', a Vulnerable/Secure switch and the modules Sign-up and login, Password vault and Admin panel with their attacks."
+      "imagemAlt": "SecureLab home screen: title 'Attack. Watch it break. See the fix.', a Vulnerable/Secure switch and the modules with their attacks: Sign-up and login, Password vault and Admin panel, with Security monitoring and Social login (OAuth2) below, all available."
     }
   }
 ]
