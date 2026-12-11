@@ -122,3 +122,120 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   Cabeçalho compacto no celular (js/menu-compacto.js)
+   Ao rolar, vira UMA linha: [ MD_ ........ [☰] 🇧🇷●🇺🇸 ]
+   O ☰ abre o menu embaixo, em lista.
+   ========================================================= */
+.botao-menu {
+  display: none; /* só aparece no cabeçalho compacto */
+}
+
+@media (max-width: 70rem) {
+  .barra-topo.compacta .barra-topo-conteudo {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 0.5rem;
+    padding-block: 0.35rem;
+  }
+
+  .barra-topo.compacta .atualizado {
+    display: none;
+  }
+
+  .barra-topo.compacta .marca {
+    font-size: 1.25rem;
+  }
+
+  .barra-topo.compacta .chave-idioma {
+    grid-column: 3;
+  }
+
+  /* Botão ☰: três linhas que viram um X quando o menu abre */
+  .barra-topo.compacta .botao-menu {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: rgba(63, 216, 255, 0.06);
+    border: 1px solid var(--cor-hud-fraca);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .botao-menu span,
+  .botao-menu span::before,
+  .botao-menu span::after {
+    display: block;
+    width: 1.15rem;
+    height: 2px;
+    background: var(--cor-hud);
+    border-radius: 2px;
+    transition: transform 0.25s, background 0.25s;
+  }
+
+  .botao-menu span {
+    position: relative;
+  }
+
+  .botao-menu span::before,
+  .botao-menu span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .botao-menu span::before { transform: translateY(-6px); }
+  .botao-menu span::after  { transform: translateY(6px); }
+
+  .menu-aberto .botao-menu span { background: transparent; }
+  .menu-aberto .botao-menu span::before { transform: rotate(45deg); }
+  .menu-aberto .botao-menu span::after  { transform: rotate(-45deg); }
+
+  /* Menu escondido no modo compacto; o ☰ mostra em lista, um link por linha */
+  .barra-topo.compacta nav {
+    display: none;
+  }
+
+  .barra-topo.compacta.menu-aberto nav {
+    display: block;
+    width: 100%;
+    padding-block: 0.25rem 0.5rem;
+    border-top: 1px solid var(--cor-hud-fraca);
+    margin-top: 0.35rem;
+    animation: menu-descer 0.2s ease-out;
+  }
+
+  .barra-topo.compacta.menu-aberto .menu {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .barra-topo.compacta.menu-aberto .menu a {
+    display: block;
+    padding-block: 0.6rem;
+  }
+
+  .barra-topo.compacta.menu-aberto .menu a[aria-current="page"] {
+    box-shadow: inset 2px 0 0 var(--cor-hud);
+    padding-left: 0.6rem;
+  }
+}
+
+@keyframes menu-descer {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao-menu span,
+  .botao-menu span::before,
+  .botao-menu span::after {
+    transition: none;
+  }
+  .barra-topo.compacta.menu-aberto nav {
+    animation: none;
+  }
+}
