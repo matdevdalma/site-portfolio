@@ -19,6 +19,17 @@ const PROJETOS = [
     andamento: null,
   },
   {
+    titulo: 'SecureLab',
+    resumo: 'Laboratório de segurança web: cada funcionalidade tem uma versão com falhas reais do OWASP Top 10 e outra corrigida, com testes que provam cada ataque.',
+    categoria: 'sistema',
+    stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'React'],
+    imagem: 'assets/securelab.jpg',
+    imagemAlt: 'Tela inicial do SecureLab: seletor Vulnerável/Seguro e os módulos de ataque.',
+    demo: null, // roda só no computador; o card leva ao código
+    github: 'https://github.com/matdevdalma/securelab',
+    andamento: null,
+  },
+  {
     titulo: 'John Burgers',
     resumo: 'Site de hamburgueria com vídeo que avança junto com a rolagem e cardápio estilo delivery que fecha o pedido no WhatsApp.',
     categoria: 'site',

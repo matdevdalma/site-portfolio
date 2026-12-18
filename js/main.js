@@ -35,7 +35,7 @@ function criarCard(p) {
   const img = card.querySelector('img');
   img.src = p.imagem;
   img.alt = p.imagemAlt;
-  card.querySelector('.card-imagem').href = p.demo;
+  card.querySelector('.card-imagem').href = p.demo || p.github;
   card.querySelector('.card-imagem').setAttribute('aria-label', `Abrir ${p.titulo}`);
   card.querySelector('.chip').textContent = NOMES_CATEGORIA[p.categoria];
   card.querySelector('h3').textContent = p.titulo;
@@ -56,8 +56,14 @@ function criarCard(p) {
   }
 
   const [demo, codigo] = card.querySelectorAll('.card-botoes a');
-  demo.href = p.demo;
   codigo.href = p.github;
+  if (p.demo) {
+    demo.href = p.demo;
+  } else {
+    // Sem site no ar: fica só um botão, que leva ao código.
+    demo.remove();
+    codigo.textContent = 'Ver código';
+  }
 
   if (p.aviso) {
     const aviso = document.createElement('p');

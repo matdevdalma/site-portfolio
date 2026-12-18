@@ -69,8 +69,8 @@
     <h2>Perfil</h2>
     <p>
       Estudante de Análise e Desenvolvimento de Sistemas (GRAN Faculdade) que aprende construindo e
-      publicando projetos: um sistema de agendamento full-stack no ar, um painel de dados para um
-      hemocentro e sites para pequenos negócios. Trabalho principalmente
+      publicando projetos: um sistema de agendamento full-stack no ar, um laboratório de segurança web
+      com ataques e correções testados, um painel de dados para um hemocentro e sites para pequenos negócios. Trabalho principalmente
       com JavaScript, HTML e CSS, e tenho noções de TypeScript, React, Node.js e PostgreSQL. Uso IA
       (Claude) como assistente de desenvolvimento e mantenho comigo as decisões, os testes e a
       validação. Concilio a faculdade com trabalho como motorista e sushiman, o que me deu disciplina,
@@ -89,6 +89,16 @@
         <li>Cada barbearia só enxerga os próprios dados: o id vem do token de login (JWT), nunca da URL. 56 testes da API e painel testado no navegador, no GitHub Actions; deploy em Neon, Render e GitHub Pages.</li>
       </ul>
       <p class="stack">TypeScript · Node.js · Express · PostgreSQL (SQL puro) · React · Vite · Vitest · Playwright</p>
+    </div>
+    <div class="item">
+      <div class="linha"><h3>SecureLab · laboratório de segurança web</h3><span class="data">2026 · 5 módulos prontos</span></div>
+      <p class="meta">Projeto próprio · github.com/matdevdalma/securelab</p>
+      <ul>
+        <li>Cada funcionalidade (login, cofre, painel admin, monitoramento, OAuth2) existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida, com um botão que executa o ataque pelo navegador.</li>
+        <li>Correções: hash de senha com argon2id, queries parametrizadas, JWT com refresh token rotativo em cookie httpOnly, rate limit, criptografia AES-256-GCM, controle de acesso por perfil (RBAC), log de auditoria e OAuth2 com PKCE.</li>
+        <li>96 testes automatizados: cada ataque precisa funcionar na versão vulnerável e falhar na segura. CI no GitHub Actions.</li>
+      </ul>
+      <p class="stack">TypeScript · Node.js · Express · PostgreSQL · React · Vitest</p>
     </div>
     <div class="item">
       <div class="linha"><h3>Painel de Sazonalidade do Sangue · projeto de extensão</h3><span class="data">2026</span></div>
@@ -130,7 +140,7 @@
     <p><strong>JavaScript:</strong> DOM e eventos, fetch e async/await, tratamento de erros (try/catch), arrays e objetos (map, filter, reduce), JSON, localStorage; noções de Node.js.</p>
     <p><strong>Front-end:</strong> HTML semântico, CSS (Grid, Flexbox, variáveis, temas), layout responsivo, acessibilidade, páginas em vários idiomas.</p>
     <p><strong>Animação e interação:</strong> GSAP + ScrollTrigger, Lenis, Canvas, View Transitions API.</p>
-    <p><strong>Back-end (noções):</strong> TypeScript, Node.js com Express, API REST, PostgreSQL e SQL (consultas, restrições, transações), autenticação com JWT.</p>
+    <p><strong>Back-end e segurança (noções):</strong> TypeScript, Node.js com Express, API REST, PostgreSQL e SQL (consultas, restrições, transações), autenticação com JWT, OWASP Top 10.</p>
     <p><strong>React (noções):</strong> componentes com TypeScript, hooks, Context, Vite.</p>
     <p><strong>Qualidade e entrega:</strong> testes com Vitest e Playwright, Open Graph, Git e GitHub, GitHub Actions, GitHub Pages.</p>
     <p><strong>IA:</strong> desenvolvimento assistido por IA (Claude): escrever instruções, revisar e testar o código gerado.</p>
