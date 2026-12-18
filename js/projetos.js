@@ -62,15 +62,4 @@ const PROJETOS = [
     github: 'https://github.com/matdevdalma/sushi-com-dalma',
     andamento: 'aguardando preços e fotos reais',
   },
-  {
-    titulo: 'Cartão de visita',
-    resumo: 'Cartão digital do meu serviço de motorista executivo: orçamento no WhatsApp, ligar e copiar o Pix com um toque.',
-    categoria: 'site',
-    stack: ['JavaScript', 'HTML', 'CSS'],
-    imagem: 'assets/cartao-visita.jpg',
-    imagemAlt: 'Cartão de visita digital em grafite e champanhe, com foto, botão de orçamento no WhatsApp, Ligar e Copiar Pix.',
-    demo: 'https://matdevdalma.github.io/cartao-matheus-dalmacio/',
-    github: 'https://github.com/matdevdalma/cartao-matheus-dalmacio',
-    andamento: null,
-  },
 ];

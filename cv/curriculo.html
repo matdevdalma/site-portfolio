@@ -69,9 +69,8 @@
     <h2>Perfil</h2>
     <p>
       Estudante de Análise e Desenvolvimento de Sistemas (GRAN Faculdade) que aprende construindo e
-      publicando projetos: um sistema de agendamento full-stack no ar, um laboratório de segurança web
-      com ataques e correções testados, um painel
-      de dados para um hemocentro e sites para pequenos negócios. Trabalho principalmente
+      publicando projetos: um sistema de agendamento full-stack no ar, um painel de dados para um
+      hemocentro e sites para pequenos negócios. Trabalho principalmente
       com JavaScript, HTML e CSS, e tenho noções de TypeScript, React, Node.js e PostgreSQL. Uso IA
       (Claude) como assistente de desenvolvimento e mantenho comigo as decisões, os testes e a
       validação. Concilio a faculdade com trabalho como motorista e sushiman, o que me deu disciplina,
@@ -92,16 +91,6 @@
       <p class="stack">TypeScript · Node.js · Express · PostgreSQL (SQL puro) · React · Vite · Vitest · Playwright</p>
     </div>
     <div class="item">
-      <div class="linha"><h3>SecureLab · laboratório de segurança web</h3><span class="data">2026 · em andamento</span></div>
-      <p class="meta">Projeto próprio · 5 módulos · github.com/matdevdalma/securelab</p>
-      <ul>
-        <li>Cada funcionalidade (login, cofre, painel admin, monitoramento, OAuth2) existe em duas versões: uma com falhas reais do OWASP Top 10 e outra corrigida, com um botão que executa o ataque pelo navegador.</li>
-        <li>Correções: hash de senha com argon2id, queries parametrizadas, JWT com refresh token rotativo em cookie httpOnly, rate limit, criptografia AES-256-GCM, controle de acesso por perfil (RBAC), log de auditoria e OAuth2 com PKCE.</li>
-        <li>96 testes automatizados: cada ataque precisa funcionar na versão vulnerável e falhar na segura. CI no GitHub Actions.</li>
-      </ul>
-      <p class="stack">TypeScript · Node.js · Express · PostgreSQL · React · Vitest</p>
-    </div>
-    <div class="item">
       <div class="linha"><h3>Painel de Sazonalidade do Sangue · projeto de extensão</h3><span class="data">2026</span></div>
       <p class="meta">GRAN Faculdade · parceria com hemocentro · ODS 3 · github.com/matdevdalma/painel-sangue</p>
       <ul>
@@ -110,14 +99,13 @@
       <p class="stack">HTML · CSS · JavaScript puro</p>
     </div>
     <div class="item">
-      <div class="linha"><h3>Sites cinematográficos para pequenos negócios · 3 modelos</h3><span class="data">2026</span></div>
+      <div class="linha"><h3>Sites cinematográficos para pequenos negócios · 2 modelos</h3><span class="data">2026</span></div>
       <p class="meta">Empresas fictícias, feitas como modelos para vender a negócios reais · github.com/matdevdalma</p>
       <ul>
-        <li><strong>Rota Firme (transportadora):</strong> cotação por e-mail, LGPD (consentimento antes do Google Analytics), SEO com JSON-LD, build com esbuild e deploy pelo GitHub Actions. O bloqueio no celular caiu de mais de 3 s para menos de 0,5 s (Lighthouse).</li>
         <li><strong>John Burgers (hamburgueria):</strong> vídeo que avança quadro a quadro com o scroll (canvas). Cardápio editado pelo dono numa planilha do Google, frete por km (CEP ou GPS, fórmula de Haversine), Pix copia-e-cola gerado no navegador e pedido pronto no WhatsApp, sem servidor.</li>
         <li><strong>Navalha Dourada (barbearia):</strong> modelo enxuto para vender a barbearias pequenas: cada serviço abre o WhatsApp com o pedido já escrito (serviço e preço). Cada cliente novo muda apenas um arquivo de configuração.</li>
       </ul>
-      <p class="stack">JavaScript · GSAP + ScrollTrigger · Canvas · HTML · CSS · esbuild · Playwright (PC, celular e WebKit) · GitHub Actions</p>
+      <p class="stack">JavaScript · GSAP + ScrollTrigger · Lenis · Canvas · HTML · CSS · Google Sheets (CSV)</p>
     </div>
     <div class="item">
       <div class="linha"><h3>Chef Dalma · site de vendas de sushi para eventos</h3><span class="data">2026</span></div>
@@ -131,21 +119,20 @@
       <div class="linha"><h3>Portfólio pessoal</h3><span class="data">2026</span></div>
       <p class="meta">matdevdalma.github.io/site-portfolio</p>
       <ul>
-        <li>Projetos gerados a partir de um JSON com fetch e filtro por categoria; seção "como usei IA" em cada projeto.</li>
-        <li>Laboratório de erros interativo: 404, JSON inválido, timeout com AbortController e novas tentativas com espera crescente.</li>
+        <li>Página única em JavaScript puro: os cards saem de uma lista de projetos, com filtro por categoria (View Transitions) e animações que respeitam o "reduzir movimento" do sistema.</li>
       </ul>
-      <p class="stack">HTML · CSS · JavaScript (fetch, async/await) · JSON · GitHub Pages</p>
+      <p class="stack">HTML · CSS · JavaScript · GitHub Pages</p>
     </div>
   </section>
 
   <section class="competencias">
     <h2>Competências técnicas</h2>
-    <p><strong>JavaScript:</strong> DOM e eventos, fetch e async/await, tratamento de erros (try/catch, AbortController), arrays e objetos (map, filter, reduce), JSON, localStorage; noções de Node.js.</p>
+    <p><strong>JavaScript:</strong> DOM e eventos, fetch e async/await, tratamento de erros (try/catch), arrays e objetos (map, filter, reduce), JSON, localStorage; noções de Node.js.</p>
     <p><strong>Front-end:</strong> HTML semântico, CSS (Grid, Flexbox, variáveis, temas), layout responsivo, acessibilidade, páginas em vários idiomas.</p>
     <p><strong>Animação e interação:</strong> GSAP + ScrollTrigger, Lenis, Canvas, View Transitions API.</p>
-    <p><strong>Back-end e segurança (noções):</strong> TypeScript, Node.js com Express, API REST, PostgreSQL e SQL (consultas, restrições, transações), autenticação com JWT, OWASP Top 10, LGPD na prática.</p>
+    <p><strong>Back-end (noções):</strong> TypeScript, Node.js com Express, API REST, PostgreSQL e SQL (consultas, restrições, transações), autenticação com JWT.</p>
     <p><strong>React (noções):</strong> componentes com TypeScript, hooks, Context, Vite.</p>
-    <p><strong>Qualidade e entrega:</strong> testes com Vitest e Playwright, Lighthouse, SEO técnico (JSON-LD, Open Graph), esbuild, Git e GitHub, GitHub Actions, GitHub Pages.</p>
+    <p><strong>Qualidade e entrega:</strong> testes com Vitest e Playwright, Open Graph, Git e GitHub, GitHub Actions, GitHub Pages.</p>
     <p><strong>IA:</strong> desenvolvimento assistido por IA (Claude): escrever instruções, revisar e testar o código gerado.</p>
     <p><strong>Outros:</strong> Python com Pandas (básico), noções de C#, VS Code.</p>
   </section>
