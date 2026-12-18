@@ -1,1144 +1,266 @@
-/* =========================================================
-   Identidade "HUD": painéis holográficos sobre fundo escuro.
-   Variáveis: mude a cor/fonte aqui e ela muda no site todo.
-   ========================================================= */
+/* Portfólio simples: uma página, fundo claro com luz suave, cards com filtro. */
+
 :root {
-  --cor-fundo: #05080d;
-  --cor-superficie: rgba(10, 22, 34, 0.72); /* translúcido: o fundo animado aparece */
-  --cor-texto: #e6f1f7;
-  --cor-texto-2: #8aa3b3;
-  --cor-hud: #3fd8ff;                       /* ciano "holográfico" */
-  --cor-hud-fraca: rgba(63, 216, 255, 0.25);
-  --cor-alerta: #ffb547;                    /* status em andamento */
-  --cor-ok: #5ef2a6;                        /* status concluído */
-  --cor-erro: #ff6b7d;                      /* mensagens de erro */
-
-  --fonte-titulo: "Oswald", "Arial Narrow", sans-serif;
-  --fonte-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --largura-max: 68rem;
+  --tinta: #1d1b19;
+  --tinta-suave: #5b5650;
+  --linha: rgba(29, 27, 25, 0.12);
+  --papel: #f6f3ee;
+  --cartao: rgba(255, 255, 255, 0.72);
+  --destaque: #c2410c;        /* laranja queimado */
+  --destaque-claro: #fde6d6;
+  --raio: 18px;
+  --sombra: 0 1px 2px rgba(29, 27, 25, 0.06), 0 12px 32px -12px rgba(29, 27, 25, 0.18);
+  --luz-x: 70vw;
+  --luz-y: 10vh;
 }
 
-/* ---------- Base ---------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-/* Rolagem suave só para quem não pediu "reduzir movimento" no sistema */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
   margin: 0;
-  background: var(--cor-fundo);
-  color: var(--cor-texto);
-  font-family: var(--fonte-texto);
-  font-size: 1rem;
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: var(--tinta);
   line-height: 1.6;
+  background:
+    radial-gradient(600px circle at var(--luz-x) var(--luz-y), rgba(251, 191, 140, 0.35), transparent 60%),
+    radial-gradient(900px circle at 0% 0%, rgba(253, 230, 214, 0.9), transparent 55%),
+    radial-gradient(800px circle at 100% 100%, rgba(214, 226, 240, 0.8), transparent 55%),
+    linear-gradient(180deg, #faf8f4, var(--papel));
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-  margin: 0 0 1rem;
-}
-
-p {
-  margin: 0 0 1rem;
-  max-width: 65ch; /* linhas longas demais cansam a leitura */
-}
-
-a {
-  color: var(--cor-hud);
-  text-underline-offset: 0.2em;
-}
-
-a:hover {
-  color: var(--cor-texto);
-}
-
-/* Foco visível para quem navega pelo teclado */
-:focus-visible {
-  outline: 2px solid var(--cor-hud);
-  outline-offset: 3px;
-}
-
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* Largura máxima centralizada + respiro nas laterais */
-.container {
-  max-width: var(--largura-max);
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-}
-
-/* ---------- Fundo animado ---------- */
-/* fixed + z-index -1: fica atrás de tudo e não rola junto */
-#fundo {
+/* Grão bem leve por cima do fundo, para não parecer cor chapada. */
+body::before {
+  content: '';
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
-
-/* ---------- Abertura (boot) ---------- */
-.boot {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: grid;
-  place-content: center;
-  gap: 1rem;
-  background: var(--cor-fundo);
-  font-family: var(--fonte-mono);
-  color: var(--cor-hud);
-  cursor: pointer;
-  transition: opacity 0.4s;
-}
-
-.boot[hidden] {
-  display: none;
-}
-
-.boot.saindo {
-  opacity: 0;
   pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  z-index: 0;
 }
 
-.boot ol {
-  min-height: 6.5em; /* reserva o espaço das 4 linhas: o botão não "pula" */
-}
+main, .rodape, .barra { position: relative; z-index: 1; }
 
-.boot button {
-  justify-self: start;
-  font: inherit;
-  font-size: 0.8rem;
-  color: var(--cor-texto-2);
-  background: none;
-  border: 1px solid var(--cor-hud-fraca);
-  padding: 0.4rem 0.9rem;
-  cursor: pointer;
-}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
 
-/* ---------- Pular para o conteúdo ---------- */
-.pular-link {
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+
+.pular {
   position: absolute;
   left: 1rem;
-  top: -100px;
-  z-index: 10;
+  top: -3rem;
+  background: var(--tinta);
+  color: #fff;
   padding: 0.5rem 1rem;
-  background: var(--cor-hud);
-  color: var(--cor-fundo);
-  font-family: var(--fonte-mono);
-  font-weight: 500;
+  border-radius: 8px;
+  z-index: 10;
 }
+.pular:focus { top: 1rem; }
 
-.pular-link:focus {
-  top: 1rem;
-}
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
 
-/* ---------- Aviso "em construção" (remover quando o site estiver pronto) ---------- */
-.aviso-construcao {
-  margin: 0;
-  max-width: none;
-  padding: 0.5rem 1.25rem;
-  border-bottom: 1px solid var(--cor-hud-fraca);
-  background: rgba(5, 8, 13, 0.8);
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-alerta);
-  text-align: center;
-}
+/* ---------- Barra do topo ---------- */
 
-/* Bolinha piscando, como um LED de status */
-.ponto-status {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-right: 0.4rem;
-  border-radius: 50%;
-  background: var(--cor-alerta);
-  box-shadow: 0 0 6px var(--cor-alerta);
-  vertical-align: middle;
-  animation: piscar 1.6s ease-in-out infinite;
-}
-
-@keyframes piscar {
-  50% { opacity: 0.3; }
-}
-
-/* ---------- Detalhes reaproveitados ---------- */
-.comentario {
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-  color: var(--cor-hud);
-  margin-bottom: 0.5rem;
-}
-
-.destaque {
-  color: var(--cor-hud);
-  text-shadow: 0 0 24px rgba(63, 216, 255, 0.45);
-}
-
-.tag {
-  display: inline-block;
-  font-family: var(--fonte-mono);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--cor-hud-fraca);
-  color: var(--cor-hud);
-  white-space: nowrap;
-}
-
-.tag-neutra {
-  border-color: rgba(138, 163, 179, 0.35);
-  color: var(--cor-texto-2);
-}
-
-.tag-ok {
-  border-color: rgba(94, 242, 166, 0.35);
-  color: var(--cor-ok);
-}
-
-/* ---------- Painel holográfico (base de cards e blocos) ---------- */
-.painel {
-  /* --mx/--my: posição do mouse; --rx/--ry: inclinação (o hud.js atualiza) */
-  --mx: 50%;
-  --my: 50%;
-  --rx: 0deg;
-  --ry: 0deg;
-
-  position: relative;
-  padding: 1.5rem;
-  background: var(--cor-superficie);
-  border: 1px solid var(--cor-hud-fraca);
-  backdrop-filter: blur(4px);
-  box-shadow: 0 0 24px rgba(63, 216, 255, 0.06);
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.2s ease-out, border-color 0.2s, box-shadow 0.2s;
-}
-
-.painel:hover,
-.painel:focus-within {
-  border-color: var(--cor-hud);
-  box-shadow: 0 0 0 1px var(--cor-hud-fraca), 0 0 32px rgba(63, 216, 255, 0.2);
-}
-
-/* Brilho que segue o mouse */
-.painel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(63, 216, 255, 0.12), transparent 45%);
-  opacity: 0;
-  transition: opacity 0.2s;
-  pointer-events: none; /* não atrapalha clicar nos links */
-}
-
-.painel:hover::before {
-  opacity: 1;
-}
-
-/* Cantoneiras de HUD: os 4 cantos feitos só com gradientes, sem imagem */
-.painel::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  --c: var(--cor-hud);
-  --t: 14px; /* tamanho da cantoneira */
-  background:
-    linear-gradient(var(--c), var(--c)) top left / var(--t) 2px,
-    linear-gradient(var(--c), var(--c)) top left / 2px var(--t),
-    linear-gradient(var(--c), var(--c)) top right / var(--t) 2px,
-    linear-gradient(var(--c), var(--c)) top right / 2px var(--t),
-    linear-gradient(var(--c), var(--c)) bottom left / var(--t) 2px,
-    linear-gradient(var(--c), var(--c)) bottom left / 2px var(--t),
-    linear-gradient(var(--c), var(--c)) bottom right / var(--t) 2px,
-    linear-gradient(var(--c), var(--c)) bottom right / 2px var(--t);
-  background-repeat: no-repeat;
-}
-
-.painel-texto p:last-child {
-  margin-bottom: 0;
-}
-
-/* ---------- Barra de navegação (igual em todas as páginas) ---------- */
-/* sticky: fica presa no topo ao rolar, sem sair do fluxo da página */
-.barra-topo {
+.barra {
   position: sticky;
   top: 0;
-  z-index: 5;
-  background: rgba(5, 8, 13, 0.85);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--cor-hud-fraca);
-}
-
-.barra-topo-conteudo {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 0.75rem;
+  align-items: center;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  transition: background 0.3s, box-shadow 0.3s;
 }
+.barra.rolou {
+  background: rgba(246, 243, 238, 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--linha);
+}
+.marca { font-weight: 800; text-decoration: none; }
+.barra nav { display: flex; gap: 1.25rem; }
+.barra nav a { text-decoration: none; color: var(--tinta-suave); font-weight: 600; font-size: 0.95rem; }
+.barra nav a:hover { color: var(--destaque); }
 
-.marca {
-  font-family: var(--fonte-titulo);
-  font-size: 1.5rem;
+/* ---------- Apresentação ---------- */
+
+main, .rodape { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+
+.intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(2rem, 7vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+.foto {
+  width: clamp(120px, 18vw, 190px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  box-shadow: var(--sombra), 0 0 0 6px rgba(255, 255, 255, 0.7);
+}
+.sobretitulo {
+  margin: 0 0 0.5rem;
+  color: var(--destaque);
   font-weight: 700;
-  color: var(--cor-texto);
-  text-decoration: none;
-  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
+h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 800; }
+.lead { max-width: 60ch; color: var(--tinta-suave); font-size: 1.1rem; margin: 1rem 0 1.5rem; }
 
-/* Cursor piscando depois do "MD" */
-.marca span {
-  color: var(--cor-hud);
-  animation: piscar 1.2s steps(1) infinite;
-}
+.intro-botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-.menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-}
-
-.menu a {
-  display: inline-block;
-  padding-block: 0.5rem; /* área de toque maior no celular */
-  color: var(--cor-texto-2);
-  text-decoration: none;
-}
-
-.menu a::before {
-  content: "./";
-  color: var(--cor-hud-fraca);
-}
-
-.menu a:hover {
-  color: var(--cor-texto);
-}
-
-/* Página atual: o navegador e o leitor de tela sabem pelo aria-current */
-.menu a[aria-current="page"] {
-  color: var(--cor-hud);
-  box-shadow: inset 0 -2px 0 var(--cor-hud);
-}
-
-/* ---------- Página inicial ---------- */
-.hero {
-  padding-top: 4.5rem;
-  padding-bottom: 3.5rem;
-  border-top: 0 !important; /* é a primeira seção: não precisa de linha em cima */
-}
-
-.hero h1 {
-  font-size: clamp(2.75rem, 11vw, 5.5rem);
-  margin-bottom: 0.5rem;
-}
-
-.subtitulo {
-  font-family: var(--fonte-mono);
-  color: var(--cor-texto-2);
-  margin-bottom: 1.5rem;
-}
-
-.hero-texto {
-  font-size: 1.1rem;
-}
-
-.botoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
+/* ---------- Botões ---------- */
 
 .botao {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.9rem;
-  color: var(--cor-hud);
+  justify-content: center;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
   text-decoration: none;
-  border: 1px solid var(--cor-hud);
-  background: rgba(5, 8, 13, 0.6);
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
 }
+.botao:hover { transform: translateY(-2px); }
+.botao-cheio { background: var(--tinta); color: #fff; }
+.botao-cheio:hover { background: var(--destaque); }
+.botao-linha { border: 1.5px solid var(--linha); background: rgba(255, 255, 255, 0.5); }
+.botao-linha:hover { border-color: var(--destaque); color: var(--destaque); }
 
-.botao:hover {
-  color: var(--cor-texto);
-  box-shadow: 0 0 16px rgba(63, 216, 255, 0.3);
-}
+/* ---------- Projetos e filtro ---------- */
 
-.botao-cheio {
-  color: var(--cor-fundo);
-  background: var(--cor-hud);
-}
-
-.botao-cheio:hover {
-  color: var(--cor-fundo);
-}
-
-.mais {
-  margin-top: 1.5rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.9rem;
-}
-
-/* ---------- Seções ---------- */
-main section {
-  padding-block: 3.5rem;
-  border-top: 1px solid var(--cor-hud-fraca);
-}
-
-main h2 {
-  font-size: clamp(2rem, 7vw, 3rem);
-}
-
-/* Páginas internas: título grande no topo, seções logo abaixo */
-.pagina {
-  padding-top: 3.5rem;
-  padding-bottom: 2rem;
-}
-
-.pagina > h1 {
-  font-size: clamp(2.5rem, 9vw, 4.5rem);
-}
-
-/* ---------- Sobre mim ---------- */
-/* Foto ao lado do texto no computador; empilha sozinho no celular */
-.sobre {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1.5rem;
-  align-items: start;
-}
-
-@media (min-width: 52rem) {
-  .sobre {
-    grid-template-columns: 18rem 1fr;
-  }
-}
-
-.foto-perfil {
-  margin: 0;
-  padding: 0.75rem;
-}
-
-.foto-perfil img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-}
-
-.foto-perfil figcaption {
-  margin-top: 0.75rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.75rem;
-  color: var(--cor-texto-2);
-}
-
-.texto-longo p {
-  max-width: 62ch;
-}
-
-.texto-longo p:first-child::first-letter {
-  font-family: var(--fonte-titulo);
-  font-size: 2.6em;
-  float: left;
-  line-height: 0.9;
-  margin: 0.1em 0.12em 0 0;
-  color: var(--cor-hud);
-}
-
-/* Lista "rótulo: valor" usada em "Em poucas palavras" e "Competências" */
-.resumo {
-  margin: 0;
-  display: grid;
-  gap: 0;
-}
-
-.resumo div {
-  display: grid;
-  grid-template-columns: minmax(7rem, 10rem) 1fr;
-  gap: 1rem;
-  padding-block: 0.75rem;
-  border-bottom: 1px dashed var(--cor-hud-fraca);
-}
-
-.resumo div:last-child {
-  border-bottom: 0;
-}
-
-.resumo dt {
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-hud);
-  padding-top: 0.15rem;
-}
-
-.resumo dd {
-  margin: 0;
-}
-
-/* No celular, rótulo em cima e valor embaixo */
-@media (max-width: 30rem) {
-  .resumo div {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-  }
-}
-
-/* ---------- Estudos e trabalhos ---------- */
-.destaque-texto {
-  border-left: 3px solid var(--cor-hud);
-}
-
-.destaque-texto p {
-  font-size: 1.05rem;
-}
-
-.linha-tempo {
-  margin: 0;
-  padding: 0 0 0 1.5rem;
-  list-style: none;
-  display: grid;
-  gap: 1.25rem;
-  /* A linha vertical da "linha do tempo" */
-  border-left: 1px solid var(--cor-hud-fraca);
-}
-
-.linha-tempo > li {
-  position: relative;
-}
-
-/* Bolinha de cada item, em cima da linha vertical */
-.linha-tempo > li > .periodo::before {
-  content: "";
-  position: absolute;
-  left: calc(-1.5rem - 5px);
-  top: 1.85rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--cor-hud);
-  box-shadow: 0 0 8px var(--cor-hud);
-}
-
-.linha-tempo h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.linha-tempo p {
-  margin: 0;
-}
-
-.periodo {
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-alerta);
-  margin-bottom: 0.4rem !important;
-}
-
-/* ---------- Contato ---------- */
-.contatos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.25rem;
-  margin-block: 2rem;
-}
-
-.contato {
+.projetos-cabeca {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  height: 100%;
-  text-decoration: none;
-  color: var(--cor-texto);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; }
 
-.contato-valor {
-  font-family: var(--fonte-titulo);
-  font-size: 1.25rem;
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere; /* e-mail comprido não estoura o card no celular */
-}
-
-/* ---------- Chamada final da página inicial ---------- */
-.chamada h2 {
-  max-width: 20ch;
-}
-
-/* ---------- Filtros ---------- */
 .filtros {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--linha);
 }
-
 .filtros button {
-  min-height: 2.75rem; /* ~44px: área de toque confortável no celular */
-  padding: 0.5rem 1rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-  text-transform: lowercase;
-  color: var(--cor-texto-2);
-  background: rgba(5, 8, 13, 0.6);
-  border: 1px solid var(--cor-hud-fraca);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--tinta-suave);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
   cursor: pointer;
+  transition: background 0.2s, color 0.2s;
 }
+.filtros button:hover { color: var(--tinta); }
+.filtros button[aria-pressed='true'] { background: var(--tinta); color: #fff; }
+.conta { opacity: 0.6; font-weight: 600; margin-left: 0.15rem; }
 
-.filtros button:hover {
-  color: var(--cor-texto);
-  border-color: var(--cor-hud);
-}
-
-.filtros button[aria-pressed="true"] {
-  color: var(--cor-fundo);
-  background: var(--cor-hud);
-  border-color: var(--cor-hud);
-}
-
-.contagem {
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-texto-2);
-}
-
-/* ---------- Grade e cards de projeto ---------- */
-/* Sem media query: o navegador cabe quantas colunas de 20rem couberem */
-.grade-projetos {
+.grade {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem;
-  perspective: 1000px; /* faz a inclinação dos cards parecer 3D */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 4rem;
 }
+
+/* ---------- Card ---------- */
 
 .card {
+  --gx: 0deg;
+  --gy: 0deg;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.card .comentario,
-.card h3,
-.card p {
-  margin: 0;
-}
-
-.card h3 {
-  font-size: 1.5rem;
-}
-
-.card-titulo {
-  color: var(--cor-texto);
-  text-decoration: none;
-}
-
-.card-titulo:hover {
-  color: var(--cor-hud);
-}
-
-/* "Mini tela": captura do projeto que abre o site ao clicar */
-.card-tela {
-  position: relative;
-  display: block;
+  background: var(--cartao);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--raio);
   overflow: hidden;
-  border: 1px solid var(--cor-hud-fraca);
+  box-shadow: var(--sombra);
+  transform: perspective(900px) rotateX(var(--gx)) rotateY(var(--gy));
+  transition: transform 0.25s ease-out, box-shadow 0.25s;
 }
+.card:hover { box-shadow: 0 1px 2px rgba(29, 27, 25, 0.06), 0 24px 48px -16px rgba(29, 27, 25, 0.28); }
+.card[hidden] { display: none; }
 
-.card-tela img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top;
-  transition: transform 0.4s ease-out;
-}
+.card-imagem { overflow: hidden; aspect-ratio: 16 / 9; background: #e9e4dc; }
+.card-imagem img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.card:hover .card-imagem img { transform: scale(1.04); }
 
-/* Linhas horizontais finas por cima da imagem, como uma tela antiga */
-.card-tela::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: repeating-linear-gradient(0deg, rgba(5, 8, 13, 0.18) 0 1px, transparent 1px 3px);
-  pointer-events: none;
-}
-
-/* Faixa de luz descendo pela tela */
-.card-tela::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  z-index: 1;
-  height: 30%;
-  background: linear-gradient(transparent, rgba(63, 216, 255, 0.14), transparent);
-  animation: varredura 3.5s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes varredura {
-  from { transform: translateY(-100%); }
-  to   { transform: translateY(400%); }
-}
-
-.card-tela-rotulo {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
-  z-index: 2;
-  padding: 0.2rem 0.6rem;
-  font-family: var(--fonte-mono);
+.card-corpo { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1.2rem 1.25rem; flex: 1; }
+.card-topo { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.chip, .andamento {
   font-size: 0.75rem;
-  color: var(--cor-fundo);
-  background: var(--cor-hud);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s, transform 0.2s;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
 }
+.chip { background: var(--destaque-claro); color: var(--destaque); }
+.andamento { background: rgba(29, 27, 25, 0.06); color: var(--tinta-suave); }
 
-.card-tela:hover img {
-  transform: scale(1.04);
-}
+.card h3 { font-size: 1.25rem; font-weight: 800; }
+.resumo { margin: 0; color: var(--tinta-suave); font-size: 0.95rem; }
+.aviso { margin: 0; font-size: 0.8rem; color: var(--tinta-suave); font-style: italic; }
 
-.card-tela:hover .card-tela-rotulo {
-  opacity: 1;
-  transform: none;
-}
-
-/* No celular não existe "passar o mouse": o rótulo fica sempre visível */
-@media (hover: none) {
-  .card-tela-rotulo {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.card-descricao {
-  color: var(--cor-texto-2);
-}
-
-.card-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-/* Barra de progresso fina e brilhante */
-.barra {
-  height: 3px;
-  background: var(--cor-hud-fraca);
-}
-
-.barra-preenchida {
-  height: 100%;
-  background: var(--cor-hud);
-  box-shadow: 0 0 8px var(--cor-hud);
-}
-
-.status-texto {
-  margin-top: 0.5rem !important;
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-alerta);
-}
-
-.status-texto.status-ok {
-  color: var(--cor-ok);
-}
-
-/* "Ver detalhes" usa <details>: abre/fecha sem JavaScript */
-.card details summary {
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-  color: var(--cor-texto-2);
-  cursor: pointer;
-}
-
-.card details summary:hover {
-  color: var(--cor-texto);
-}
-
-.card dl {
-  margin: 1rem 0 0;
-}
-
-.card dt {
-  font-family: var(--fonte-mono);
+.stack { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; }
+.stack li {
   font-size: 0.75rem;
-  color: var(--cor-hud);
-  text-transform: lowercase;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  color: var(--tinta-suave);
 }
 
-.card dd {
-  margin: 0 0 0.75rem;
-  font-size: 0.95rem;
-}
+.card-botoes { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; }
+.card-botoes .botao { flex: 1; padding: 0.55rem 0.8rem; font-size: 0.9rem; }
 
-.card-links {
-  display: flex;
-  gap: 1.25rem;
-  margin-top: auto !important; /* empurra os links para o fim do card */
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-}
-
-.aviso {
-  font-family: var(--fonte-mono);
-  color: var(--cor-texto-2);
-}
-
-/* ---------- Estudos e contato ---------- */
-.lista-estudos,
-.lista-contato {
-  padding-block: 0.5rem;
-}
-
-.lista-estudos li,
-.lista-contato li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding-block: 0.75rem;
-  border-bottom: 1px dashed var(--cor-hud-fraca);
-}
-
-.lista-estudos li:last-child,
-.lista-contato li:last-child {
-  border-bottom: 0;
-}
-
-.rotulo {
-  min-width: 5rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-texto-2);
-}
+/* Entrada ao rolar (a classe "entrar" só é posta pelo JS, então sem JS tudo aparece). */
+.card.entrar { opacity: 0; translate: 0 24px; transition: opacity 0.6s ease var(--atraso), translate 0.6s ease var(--atraso), transform 0.25s ease-out, box-shadow 0.25s; }
+.card.entrar.visivel { opacity: 1; translate: 0 0; }
 
 /* ---------- Rodapé ---------- */
+
 .rodape {
-  padding-block: 2rem;
-  border-top: 1px solid var(--cor-hud-fraca);
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-texto-2);
+  text-align: center;
+  padding-top: 3rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--linha);
 }
+.rodape > p { color: var(--tinta-suave); margin: 0.75rem auto 1.5rem; max-width: 50ch; }
+.rodape .intro-botoes { justify-content: center; }
+.rodape .assinatura { font-size: 0.85rem; margin-top: 2.5rem; margin-bottom: 0; }
 
-/* ---------- Quem pediu "reduzir movimento" no sistema ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .ponto-status,
-  .marca span,
-  .card-tela::after {
-    animation: none;
-  }
+/* ---------- Celular ---------- */
 
-  .card-tela::after {
-    display: none;
-  }
-
-  .painel,
-  .card-tela img {
-    transition: none;
-    transform: none !important;
-  }
-}
-
-/* ---------- "Como usei IA" nos cards ---------- */
-.card details.card-ia {
-  margin-top: auto; /* fica preso no fim do card, logo acima dos links */
-  padding: 0.6rem 0.75rem;
-  border: 1px dashed var(--cor-hud-fraca);
-  background: rgba(63, 216, 255, 0.03);
-  interpolate-size: allow-keywords; /* permite animar a altura até "auto" */
-}
-
-/* Com o bloco de IA presente, é ele que empurra tudo para baixo */
-.card details.card-ia + .card-links {
-  margin-top: 0 !important;
-}
-
-/* Abrir/fechar: o conteúdo cresce de 0 até a altura real. Como o bloco
-   está preso embaixo, o crescimento acontece para cima ("subindo") */
-.card details.card-ia::details-content {
-  block-size: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: block-size 0.4s ease, opacity 0.3s ease, content-visibility 0.4s allow-discrete;
-}
-
-.card details.card-ia[open]::details-content {
-  block-size: auto;
-  opacity: 1;
-}
-
-/* Navegadores sem ::details-content: o texto ao menos entra subindo */
-@supports not selector(::details-content) {
-  .card details.card-ia[open] dl {
-    animation: ia-subir 0.4s ease;
-  }
-}
-
-@keyframes ia-subir {
-  from { opacity: 0; transform: translateY(0.75rem); }
-  to   { opacity: 1; transform: none; }
+@media (max-width: 640px) {
+  .intro { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .intro .intro-botoes { justify-content: center; }
+  .projetos-cabeca { flex-direction: column; align-items: stretch; }
+  .filtros { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  .filtros button { padding: 0.45rem 0.6rem; font-size: 0.85rem; white-space: nowrap; }
+  .grade { grid-template-columns: 1fr; }
+  .barra nav { gap: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card details.card-ia::details-content { transition: none; }
-  .card details.card-ia[open] dl { animation: none; }
-}
-
-.card details.card-ia summary {
-  color: var(--cor-hud);
-}
-
-.card details.card-ia summary::before {
-  content: "◆ ";
-  font-size: 0.7em;
-}
-
-/* ---------- Laboratório de erros ---------- */
-.placar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
-}
-
-.placar div {
-  display: flex;
-  flex-direction: column-reverse; /* número em cima, rótulo embaixo */
-}
-
-.placar dt {
-  font-family: var(--fonte-mono);
-  font-size: 0.75rem;
-  color: var(--cor-texto-2);
-}
-
-.placar dd {
-  margin: 0;
-  font-family: var(--fonte-titulo);
-  font-size: 2.25rem;
-  line-height: 1.1;
-  color: var(--cor-hud);
-}
-
-.grade-lab {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  gap: 1.5rem;
-}
-
-.lab {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.lab h2 {
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-.lab p {
-  margin: 0;
-}
-
-.lab code,
-.lab-saida {
-  font-family: var(--fonte-mono);
-}
-
-.lab-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.lab .botao {
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.lab .botao:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
-.botao-perigo {
-  color: var(--cor-alerta);
-  border-color: var(--cor-alerta);
-}
-
-.rotulo-campo {
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-texto-2);
-}
-
-.campo {
-  width: 100%;
-  padding: 0.6rem 0.75rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.85rem;
-  color: var(--cor-texto);
-  background: rgba(5, 8, 13, 0.8);
-  border: 1px solid var(--cor-hud-fraca);
-  resize: vertical;
-}
-
-.campo[aria-invalid="true"] {
-  border-color: var(--cor-erro);
-}
-
-.campo-erro {
-  min-height: 1.2em;
-  font-family: var(--fonte-mono);
-  font-size: 0.75rem;
-  color: var(--cor-erro);
-}
-
-.faixa {
-  width: 100%;
-  accent-color: var(--cor-hud);
-}
-
-/* Quadro de resultado de cada teste */
-.lab-saida {
-  display: block;
-  min-height: 3.2em;
-  padding: 0.6rem 0.75rem;
-  font-size: 0.8rem;
-  white-space: pre-line; /* respeita as quebras de linha do teste de retry */
-  border-left: 3px solid var(--cor-hud-fraca);
-  background: rgba(5, 8, 13, 0.6);
-  color: var(--cor-texto-2);
-}
-
-.lab-ok { color: var(--cor-ok); border-left-color: var(--cor-ok); }
-.lab-erro { color: var(--cor-erro); border-left-color: var(--cor-erro); }
-.lab-info { color: var(--cor-hud); border-left-color: var(--cor-hud); }
-
-.lab details summary {
-  font-family: var(--fonte-mono);
-  font-size: 0.8rem;
-  color: var(--cor-texto-2);
-  cursor: pointer;
-}
-
-.lab pre {
-  margin: 0.75rem 0 0;
-  padding: 0.75rem;
-  overflow-x: auto; /* código comprido rola em vez de estourar no celular */
-  font-size: 0.75rem;
-  line-height: 1.5;
-  background: rgba(5, 8, 13, 0.85);
-  border: 1px solid var(--cor-hud-fraca);
-  color: var(--cor-texto);
-}
-
-/* Console estilo terminal */
-.console-lista {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-  max-height: 16rem;
-  overflow-y: auto;
-  font-family: var(--fonte-mono);
-  font-size: 0.75rem;
-  line-height: 1.7;
-}
-
-.console-ok { color: var(--cor-ok); }
-.console-erro { color: var(--cor-erro); }
-.console-info { color: var(--cor-texto-2); }
-
-/* ---------- Página 404 ---------- */
-.erro-404 {
-  padding-block: 5rem 3rem;
-}
-
-.erro-404 .codigo {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(6rem, 30vw, 12rem);
-  line-height: 0.9;
-  margin: 0;
-  color: var(--cor-hud);
-  text-shadow: 0 0 40px rgba(63, 216, 255, 0.45);
-}
-
-.erro-404 .caminho {
-  font-family: var(--fonte-mono);
-  color: var(--cor-erro);
-  overflow-wrap: anywhere;
-}
-
-/* ---------- Última atualização (cabeçalho) ---------- */
-.marca-bloco {
-  display: flex;
-  flex-direction: column;
-}
-
-.atualizado {
-  margin: 0;
-  font-family: var(--fonte-mono);
-  font-size: 0.7rem;
-  color: var(--cor-texto-2);
-}
-
-.atualizado time {
-  color: var(--cor-hud);
-}
-
-/* ---------- Ajustes depois de ver o site publicado ---------- */
-/* Celular: a foto não precisa ocupar a tela inteira */
-.foto-perfil {
-  max-width: 18rem;
-}
-
-/* 404: espaço entre o número grande e o título */
-.erro-404 .codigo {
-  margin-bottom: 1.25rem;
-}
-
-/* Laboratório: quadro de resultado vazio mostra que está esperando o teste */
-.lab-saida:empty::before {
-  content: "// aguardando teste";
-  color: rgba(138, 163, 179, 0.6);
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
